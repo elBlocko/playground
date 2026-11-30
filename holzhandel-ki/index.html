@@ -141,6 +141,55 @@ footer{color:var(--muted);font-size:.83rem;padding:2rem 1.25rem 3rem;max-width:1
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 .flowdot{animation:flow 3.2s linear infinite}
 @keyframes flow{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+
+/* Grafiken vergrößern */
+.fig.zoomable svg{cursor:zoom-in}
+.fig .zhint{display:none;align-items:center;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--oak);margin-top:.5rem;background:none;border:0;padding:0;font-family:inherit;cursor:pointer}
+.fig.small .zhint{display:inline-flex}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(20,17,14,.92);display:none;flex-direction:column}
+.lb.open{display:flex}
+.lb .lbbar{display:flex;align-items:center;gap:.5rem;padding:.6rem .8rem;color:#e9e0d4;font-size:.85rem}
+.lb .lbbar span{flex:1;opacity:.8}
+.lb button{font:inherit;font-size:1rem;background:#3a342d;color:#fff;border:0;border-radius:10px;min-width:44px;height:44px;padding:0 .8rem;cursor:pointer}
+.lb .lbstage{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:1rem}
+.lb .lbstage svg{display:block;margin:auto;background:var(--card);border-radius:14px;padding:12px;height:auto}
+body.lbopen{overflow:hidden}
+
+/* Handy */
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 1rem}
+  .hero{padding:3rem 0 2.5rem}
+  .hero p.lead{font-size:1.05rem}
+  .hero .rings{width:420px;right:-200px}
+  .kpis{grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.8rem}
+  .kpi{padding:.8rem .85rem}
+  .kpi b{font-size:1.5rem}
+  .kpi span{font-size:.82rem;line-height:1.4;display:block}
+  nav.toc div{gap:1rem;padding:.65rem 1rem}
+  section{padding:2.8rem 0 .5rem}
+  section .intro{font-size:1rem}
+  .g2,.g3{grid-template-columns:1fr}
+  .card{padding:1.1rem}
+  .fig{padding:.7rem;border-radius:14px}
+  .app{font-size:13px}
+  .app .search,.app .bar .dots{display:none}
+  .app .col{padding:.75rem}
+  .app td,.app th{padding:.38rem .2rem}
+  .res .row{grid-template-columns:1fr auto;gap:.2rem .6rem}
+  .res .row .k{grid-column:1/-1}
+  table.cmp{font-size:.88rem;display:block}
+  table.cmp thead,table.cmp tbody{display:block}
+  table.cmp tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+  table.cmp tr:last-child{border-bottom:0}
+  table.cmp th,table.cmp td{padding:.5rem .7rem;border-bottom:0}
+  table.cmp thead th:first-child{display:none}
+  table.cmp td:first-child{grid-column:1/-1;width:auto;padding-bottom:0}
+  .out .big{font-size:2.1rem}
+  .cta{padding:1.8rem 1.2rem;border-radius:18px}
+  details{padding:.85rem 1rem}
+}
+@media (max-width:360px){.kpis{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -152,11 +201,11 @@ footer{color:var(--muted);font-size:.83rem;padding:2rem 1.25rem 3rem;max-width:1
   <div class="wrap">
     <div class="eyebrow">Vorschlag für einen Holzhandel im Osterzgebirge</div>
     <h1>Weniger Klicken. <em>Mehr Holz verkaufen.</em></h1>
-    <p class="lead">Eine eigene, für euren Betrieb gebaute Software ersetzt SelectLine – schnell, übersichtlich, ohne Schulungsmarathon. Darüber eine KI-Schicht mit Claude, die Kasse, Zahlungen, Belege, Bank und Buchhaltung miteinander verbindet. Das Steuerbüro für die laufende Buchhaltung wird überflüssig; die rechtliche Absicherung übernimmt eine Kanzlei.</p>
+    <p class="lead">Eine eigene, für Ihren Betrieb gebaute Software ersetzt SelectLine – schnell, übersichtlich, ohne Schulungsmarathon. Darüber eine KI-Schicht mit Claude, die Kasse, Zahlungen, Belege, Bank und Buchhaltung miteinander verbindet. Das Steuerbüro für die laufende Buchhaltung wird überflüssig; die rechtliche Absicherung übernimmt eine Kanzlei.</p>
     <div class="kpis">
       <div class="kpi"><b>0 Klicks</b><span>für Skonto, Rabatt und Zahlungsziel – kommen automatisch aus dem Kundenstamm</span></div>
       <div class="kpi"><b>&lt; 1 Sek.</b><span>Ziel für die Suche über alle Vorgänge seit 2006</span></div>
-      <div class="kpi"><b>1 Zahlung</b><span>= 1 Buchung: EC-Terminal, Beleg und Server sind sofort abgeglichen</span></div>
+      <div class="kpi"><b>1 Zahlung</b><span>= 1 Buchung: An der Kasse sind EC-Terminal, Beleg und Server sofort abgeglichen</span></div>
       <div class="kpi"><b>100 %</b><span>Quellcode gehört dem Betrieb – kein Lizenz- oder Anbieterzwang</span></div>
     </div>
     <small class="note">Zielwerte für das neue System; sie werden in der Analysephase gemeinsam festgelegt und im Parallelbetrieb gemessen.</small>
@@ -164,7 +213,7 @@ footer{color:var(--muted);font-size:.83rem;padding:2rem 1.25rem 3rem;max-width:1
 </header>
 
 <nav class="toc"><div>
-  <a href="#heute">Ausgangslage</a><a href="#kasse">Kasse &amp; Skonto</a><a href="#software">Neue Software</a><a href="#suche">Suche</a>
+  <a href="#heute">Ausgangslage</a><a href="#kasse">Kasse &amp; Rechnung</a><a href="#software">Neue Software</a><a href="#suche">Suche</a>
   <a href="#daten">Daten seit 2006</a><a href="#ki">KI-Automatisierung</a><a href="#buchhaltung">Buchhaltung</a>
   <a href="#recht">Rechtssicherheit</a><a href="#fahrplan">Fahrplan</a><a href="#rechner">Rechner</a><a href="#faq">Fragen</a>
 </div></nav>
@@ -177,8 +226,8 @@ footer{color:var(--muted);font-size:.83rem;padding:2rem 1.25rem 3rem;max-width:1
   <h2>Wo es im Alltag heute hakt</h2>
   <p class="intro">Dachdecker, Tischler, Zimmerer und Privatkunden – alle wollen schnell bedient werden. Die heutige Einrichtung bremst genau dort, wo es zählt: an der Kasse und bei der Suche.</p>
   <div class="grid g3" style="margin-top:1.5rem">
-    <div class="card pain"><div class="ico">💳</div><h3>Skonto wird nicht automatisch gezogen</h3><p>Die beim Kunden hinterlegten Konditionen greifen beim Bezahlen nicht von selbst. Das kostet Zeit, führt zu Nachfragen und zu Korrekturbuchungen.</p></div>
-    <div class="card pain"><div class="ico">🔌</div><h3>EC-Terminal läuft nebenher</h3><p>Nach der Kartenzahlung wird nicht automatisch mit dem Server abgeglichen. Offene Posten, Kassenbuch und Bank müssen von Hand zusammengeführt werden.</p></div>
+    <div class="card pain"><div class="ico">💳</div><h3>Konditionen greifen nicht von selbst</h3><p>Rabatt, Skonto und Zahlungsziel der Handwerksbetriebe sind hinterlegt, werden auf der Rechnung und beim Zahlungseingang aber nicht automatisch angewendet und geprüft. Das kostet Zeit, führt zu Nachfragen und zu Korrekturbuchungen.</p></div>
+    <div class="card pain"><div class="ico">🔌</div><h3>EC-Terminal läuft nebenher</h3><p>Zahlt ein Privatkunde an der Kasse mit Karte, wird danach nicht automatisch mit dem Server abgeglichen. Offene Posten, Kassenbuch und Bank müssen von Hand zusammengeführt werden.</p></div>
     <div class="card pain"><div class="ico">🧩</div><h3>Starr und unübersichtlich</h3><p>Einfache Abläufe funktionieren nur, wenn man sich im Programm auskennt. Neue oder Aushilfskräfte brauchen lange Einarbeitung.</p></div>
     <div class="card pain"><div class="ico">🔎</div><h3>Suche über alle Vorgänge ist umständlich</h3><p>„Welches Angebot hatte Dachdecker X im Frühjahr für Lärche?“ – solche Fragen kosten heute mehrere Masken und Filter.</p></div>
     <div class="card pain"><div class="ico">🐢</div><h3>Alles wird geladen – seit 2006</h3><p>Erledigte Datensätze werden bei der Bedienung mitgeladen. Je größer der Bestand, desto zäher wird jede Maske.</p></div>
@@ -188,48 +237,46 @@ footer{color:var(--muted);font-size:.83rem;padding:2rem 1.25rem 3rem;max-width:1
 
 <!-- KASSE -->
 <section id="kasse" class="reveal">
-  <span class="tag">Kassiervorgang</span>
+  <span class="tag">Kasse &amp; Rechnung</span>
   <h2>Vom Tresen bis zur Buchung – in einem Zug</h2>
-  <p class="intro">Der wichtigste Ablauf im Haus: Ein Kunde kommt, kauft, bezahlt. So sieht er heute aus – und so mit dem neuen System.</p>
+  <p class="intro">Zwei Wege, ein System: Privatkunden bezahlen an der Kasse, Handwerksbetriebe kaufen auf Lieferschein und Rechnung. So sieht der Kassiervorgang heute aus – und so mit dem neuen System.</p>
 
   <figure class="fig">
-    <svg viewBox="0 0 1000 430" role="img" aria-label="Vergleich Kassiervorgang heute und künftig">
+    <svg viewBox="0 0 1000 430" role="img" aria-label="Vergleich Kassiervorgang Privatkunde heute und künftig">
       <defs>
         <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#8a8178"/></marker>
         <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2e5c49"/></marker>
       </defs>
-      <text x="10" y="28" font-family="Georgia" font-size="20" fill="#b4442e">Heute</text>
+      <text x="10" y="28" font-family="Georgia" font-size="20" fill="#b4442e">Heute · Privatkunde an der Kasse</text>
       <g font-family="Segoe UI,sans-serif" font-size="13" fill="#221f1b">
-        <rect x="10" y="45" width="140" height="70" rx="10" fill="#fff" stroke="#e3d9cb"/><text x="80" y="76" text-anchor="middle">Artikel</text><text x="80" y="94" text-anchor="middle">erfassen</text>
-        <rect x="175" y="45" width="140" height="70" rx="10" fill="#f6e1db" stroke="#b4442e"/><text x="245" y="72" text-anchor="middle">Skonto/Konditionen</text><text x="245" y="90" text-anchor="middle">nachsehen &amp; manuell</text><text x="245" y="106" text-anchor="middle" font-size="11" fill="#b4442e">Fehlerquelle</text>
-        <rect x="340" y="45" width="140" height="70" rx="10" fill="#f6e1db" stroke="#b4442e"/><text x="410" y="76" text-anchor="middle">Betrag am EC-</text><text x="410" y="94" text-anchor="middle">Terminal eintippen</text>
-        <rect x="505" y="45" width="140" height="70" rx="10" fill="#fff" stroke="#e3d9cb"/><text x="575" y="76" text-anchor="middle">Kunde zahlt</text><text x="575" y="94" text-anchor="middle">mit Karte</text>
-        <rect x="670" y="45" width="140" height="70" rx="10" fill="#f6e1db" stroke="#b4442e"/><text x="740" y="72" text-anchor="middle">Zahlung im System</text><text x="740" y="90" text-anchor="middle">nachtragen /</text><text x="740" y="106" text-anchor="middle">abgleichen</text>
-        <rect x="835" y="45" width="150" height="70" rx="10" fill="#f6e1db" stroke="#b4442e"/><text x="910" y="72" text-anchor="middle">Abends: Kasse,</text><text x="910" y="90" text-anchor="middle">Terminal &amp; Bank</text><text x="910" y="106" text-anchor="middle">händisch abstimmen</text>
-        <g stroke="#8a8178" stroke-width="2" marker-end="url(#ar)"><line x1="150" y1="80" x2="172" y2="80"/><line x1="315" y1="80" x2="337" y2="80"/><line x1="480" y1="80" x2="502" y2="80"/><line x1="645" y1="80" x2="667" y2="80"/><line x1="810" y1="80" x2="832" y2="80"/></g>
-        <text x="10" y="148" font-size="13" fill="#6a625a">6 Schritte · 3 manuelle Eingriffe · Abstimmung erst am Abend</text>
+        <rect x="10" y="45" width="165" height="70" rx="10" fill="#fff" stroke="#e3d9cb"/><text x="92" y="76" text-anchor="middle">Artikel</text><text x="92" y="94" text-anchor="middle">erfassen</text>
+        <rect x="205" y="45" width="165" height="70" rx="10" fill="#f6e1db" stroke="#b4442e"/><text x="287" y="72" text-anchor="middle">Betrag am EC-</text><text x="287" y="90" text-anchor="middle">Terminal eintippen</text><text x="287" y="106" text-anchor="middle" font-size="11" fill="#b4442e">Fehlerquelle</text>
+        <rect x="400" y="45" width="165" height="70" rx="10" fill="#fff" stroke="#e3d9cb"/><text x="482" y="76" text-anchor="middle">Kunde zahlt</text><text x="482" y="94" text-anchor="middle">mit Karte</text>
+        <rect x="595" y="45" width="165" height="70" rx="10" fill="#f6e1db" stroke="#b4442e"/><text x="677" y="72" text-anchor="middle">Zahlung im System</text><text x="677" y="90" text-anchor="middle">nachtragen /</text><text x="677" y="106" text-anchor="middle">abgleichen</text>
+        <rect x="790" y="45" width="195" height="70" rx="10" fill="#f6e1db" stroke="#b4442e"/><text x="887" y="72" text-anchor="middle">Abends: Kasse,</text><text x="887" y="90" text-anchor="middle">Terminal &amp; Bank</text><text x="887" y="106" text-anchor="middle">händisch abstimmen</text>
+        <g stroke="#8a8178" stroke-width="2" marker-end="url(#ar)"><line x1="175" y1="80" x2="202" y2="80"/><line x1="370" y1="80" x2="397" y2="80"/><line x1="565" y1="80" x2="592" y2="80"/><line x1="760" y1="80" x2="787" y2="80"/></g>
+        <text x="10" y="148" font-size="13" fill="#6a625a">5 Schritte · 3 manuelle Eingriffe · Abstimmung erst am Abend</text>
       </g>
 
       <line x1="10" y1="178" x2="990" y2="178" stroke="#e3d9cb" stroke-dasharray="4 6"/>
 
-      <text x="10" y="215" font-family="Georgia" font-size="20" fill="#2e5c49">Künftig</text>
+      <text x="10" y="215" font-family="Georgia" font-size="20" fill="#2e5c49">Künftig · Privatkunde an der Kasse</text>
       <g font-family="Segoe UI,sans-serif" font-size="13" fill="#221f1b">
-        <rect x="10" y="235" width="200" height="86" rx="12" fill="#fff" stroke="#2e5c49"/><text x="110" y="265" text-anchor="middle" font-weight="700">Kunde wählen</text><text x="110" y="284" text-anchor="middle">Kundenkarte / Name / Firma</text><text x="110" y="302" text-anchor="middle" font-size="11" fill="#2e5c49">Skonto, Rabatt, Zahlungsziel geladen</text>
-        <rect x="270" y="235" width="200" height="86" rx="12" fill="#fff" stroke="#2e5c49"/><text x="370" y="265" text-anchor="middle" font-weight="700">Artikel scannen</text><text x="370" y="284" text-anchor="middle">Preise inkl. Konditionen</text><text x="370" y="302" text-anchor="middle" font-size="11" fill="#2e5c49">automatisch berechnet</text>
-        <rect x="530" y="235" width="200" height="86" rx="12" fill="#dfece5" stroke="#2e5c49"/><text x="630" y="265" text-anchor="middle" font-weight="700">„Bezahlen“ drücken</text><text x="630" y="284" text-anchor="middle">Betrag geht per ZVT</text><text x="630" y="302" text-anchor="middle">direkt ans Terminal</text>
-        <rect x="790" y="235" width="200" height="86" rx="12" fill="#2e5c49"/><text x="890" y="265" text-anchor="middle" font-weight="700" fill="#fff">Sofort gebucht</text><text x="890" y="284" text-anchor="middle" fill="#dfece5">Beleg, TSE, Kassenbuch,</text><text x="890" y="302" text-anchor="middle" fill="#dfece5">offene Posten, Server ✓</text>
-        <g stroke="#2e5c49" stroke-width="3" marker-end="url(#arg)" fill="none"><line x1="210" y1="278" x2="266" y2="278" class="flowdot" stroke-dasharray="8 6"/><line x1="470" y1="278" x2="526" y2="278" class="flowdot" stroke-dasharray="8 6"/><line x1="730" y1="278" x2="786" y2="278" class="flowdot" stroke-dasharray="8 6"/></g>
-        <path d="M890 321 C890 380, 630 380, 630 340" fill="none" stroke="#3c6f9c" stroke-width="2" stroke-dasharray="5 5"/>
-        <text x="760" y="392" text-anchor="middle" font-size="12" fill="#3c6f9c">Terminal meldet Ergebnis zurück (genehmigt / abgelehnt) – kein Abtippen</text>
+        <rect x="10" y="235" width="250" height="86" rx="12" fill="#fff" stroke="#2e5c49"/><text x="135" y="265" text-anchor="middle" font-weight="700">Artikel scannen</text><text x="135" y="284" text-anchor="middle">Preise und Aktionen</text><text x="135" y="302" text-anchor="middle" font-size="11" fill="#2e5c49">automatisch berechnet</text>
+        <rect x="375" y="235" width="250" height="86" rx="12" fill="#dfece5" stroke="#2e5c49"/><text x="500" y="265" text-anchor="middle" font-weight="700">„Bezahlen“ drücken</text><text x="500" y="284" text-anchor="middle">Betrag geht per ZVT</text><text x="500" y="302" text-anchor="middle">direkt ans Terminal</text>
+        <rect x="740" y="235" width="250" height="86" rx="12" fill="#2e5c49"/><text x="865" y="265" text-anchor="middle" font-weight="700" fill="#fff">Sofort gebucht</text><text x="865" y="284" text-anchor="middle" fill="#dfece5">Beleg, TSE, Kassenbuch,</text><text x="865" y="302" text-anchor="middle" fill="#dfece5">Server ✓</text>
+        <g stroke="#2e5c49" stroke-width="3" marker-end="url(#arg)" fill="none"><line x1="260" y1="278" x2="371" y2="278" class="flowdot" stroke-dasharray="8 6"/><line x1="625" y1="278" x2="736" y2="278" class="flowdot" stroke-dasharray="8 6"/></g>
+        <path d="M865 321 C865 380, 500 380, 500 340" fill="none" stroke="#3c6f9c" stroke-width="2" stroke-dasharray="5 5"/>
+        <text x="682" y="392" text-anchor="middle" font-size="12" fill="#3c6f9c">Terminal meldet Ergebnis zurück (genehmigt / abgelehnt) – kein Abtippen</text>
         <text x="10" y="420" font-size="13" fill="#6a625a">3 Schritte · 0 manuelle Eingriffe · Tagesabschluss stimmt automatisch</text>
       </g>
     </svg>
-    <figcaption>Die Kasse spricht über das Standardprotokoll ZVT direkt mit dem EC-Terminal. Der Zahlbetrag wird übergeben, das Ergebnis kommt zurück und wird sofort verbucht.</figcaption>
+    <figcaption>Die Kasse ist für Privatkunden da und spricht über das Standardprotokoll ZVT direkt mit dem EC-Terminal. Der Zahlbetrag wird übergeben, das Ergebnis kommt zurück und wird sofort verbucht.</figcaption>
   </figure>
 
   <div class="grid g2">
-    <div class="card gain"><div class="ico">⚙️</div><h3>Konditionen hängen am Kunden, nicht am Mitarbeiter</h3><p>Skonto bei Barzahlung, Sofortzahlung oder innerhalb einer Frist, Staffelrabatte für Handwerksbetriebe, Genossenschafts-Konditionen für Mitglieder – einmal hinterlegt, immer richtig angewendet. Auf dem Bon steht klar, was abgezogen wurde.</p></div>
-    <div class="card gain"><div class="ico">🔁</div><h3>Abgleich in Echtzeit</h3><p>Jede Kartenzahlung erzeugt sofort eine Buchung mit Terminal-Belegnummer. Später kommt der Zahlungseingang vom Zahlungsdienstleister auf dem Bankkonto an – die KI ordnet die Sammelgutschrift automatisch den Einzelzahlungen zu.</p></div>
+    <div class="card gain"><div class="ico">⚙️</div><h3>Gewerbekunden: Konditionen hängen am Kunden, nicht am Mitarbeiter</h3><p>Dachdecker, Tischler und Zimmerer kaufen auf Lieferschein und zahlen per Rechnung. Staffelrabatte für Handwerksbetriebe, Genossenschafts-Konditionen für Mitglieder, Skonto und Zahlungsziel – einmal hinterlegt, stehen sie automatisch richtig auf Lieferschein und Rechnung. Beim Zahlungseingang prüft das System, ob der Skontoabzug fristgerecht und in der richtigen Höhe erfolgt ist.</p></div>
+    <div class="card gain"><div class="ico">🔁</div><h3>Privatkunden: Abgleich in Echtzeit</h3><p>Jede Kartenzahlung an der Kasse erzeugt sofort eine Buchung mit Terminal-Belegnummer. Später kommt der Zahlungseingang vom Zahlungsdienstleister auf dem Bankkonto an – die KI ordnet die Sammelgutschrift automatisch den Einzelzahlungen zu.</p></div>
   </div>
 </section>
 
@@ -238,11 +285,11 @@ footer{color:var(--muted);font-size:.83rem;padding:2rem 1.25rem 3rem;max-width:1
   <span class="tag">Die neue Oberfläche</span>
   <h2>Ein Bildschirm, den jeder versteht</h2>
   <p class="intro">Statt verschachtelter Masken: eine klare Ansicht pro Aufgabe. Was gerade wichtig ist, steht vorne – erledigte Vorgänge verschwinden ins Archiv und bremsen nicht mehr.</p>
-  <div class="app" style="margin-top:1.5rem" aria-label="Beispielansicht der neuen Kasse">
-    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Theke · Kasse 1</span><span class="search">🔎 Alles durchsuchen … (Strg + K)</span></div>
+  <div class="app" style="margin-top:1.5rem" aria-label="Beispielansicht Lieferschein und Rechnung für einen Gewerbekunden">
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Theke · Lieferschein &amp; Rechnung</span><span class="search">🔎 Alles durchsuchen … (Strg + K)</span></div>
     <div class="body">
       <div class="col">
-        <div class="cust"><div class="av">DM</div><div><b>Dachdeckerei Muster GmbH</b><br><span style="font-size:.8rem;color:#2e5c49">Mitglied · 3 % Skonto bei Sofortzahlung · 5 % Handwerkerrabatt</span></div></div>
+        <div class="cust"><div class="av">DM</div><div><b>Dachdeckerei Muster GmbH</b><br><span style="font-size:.8rem;color:#2e5c49">Mitglied · 5 % Handwerkerrabatt · 3 % Skonto in 10 Tagen · 30 Tage netto</span></div></div>
         <table>
           <thead><tr><th>Artikel</th><th class="r">Menge</th><th class="r">Preis</th><th class="r">Summe</th></tr></thead>
           <tbody>
@@ -257,17 +304,17 @@ footer{color:var(--muted);font-size:.83rem;padding:2rem 1.25rem 3rem;max-width:1
       <div class="col">
         <div class="sum"><span>Zwischensumme netto</span><span>736,10 €</span></div>
         <div class="sum"><span>Handwerkerrabatt 5 %</span><span>−36,81 €</span></div>
-        <div class="auto">⚡ Automatisch angewendet: 3 % Skonto bei Sofortzahlung (aus Kundenstamm)</div>
-        <div class="sum"><span>Skonto 3 %</span><span>−20,98 €</span></div>
-        <div class="sum"><span>USt 19 %</span><span>128,88 €</span></div>
-        <div class="sum big"><span>Zu zahlen</span><span>807,19 €</span></div>
-        <button class="paybtn" type="button" onclick="this.textContent='✓ Bezahlt · gebucht · Bon gedruckt';this.style.background='#1f3f33'">💳 Mit Karte bezahlen</button>
-        <div class="term"><i></i>EC-Terminal verbunden · TSE aktiv · Server synchron</div>
+        <div class="sum"><span>Netto</span><span>699,29 €</span></div>
+        <div class="sum"><span>USt 19 %</span><span>132,87 €</span></div>
+        <div class="sum big"><span>Rechnungsbetrag</span><span>832,16 €</span></div>
+        <div class="auto">⚡ Automatisch aus dem Kundenstamm: bei Zahlung innerhalb von 10 Tagen 3 % Skonto (−24,96 €) → 807,20 €, sonst 30 Tage netto</div>
+        <button class="paybtn" type="button" onclick="this.textContent='✓ Rechnung erstellt · versendet · offener Posten angelegt';this.style.background='#1f3f33'">🧾 Rechnung erstellen</button>
+        <div class="term"><i></i>E-Rechnung (ZUGFeRD) · offener Posten · Server synchron</div>
       </div>
     </div>
   </div>
   <div class="grid g3" style="margin-top:1.5rem">
-    <div class="card"><span class="pill p-green">Theke</span><h3>Große Knöpfe, wenig Felder</h3><p>Touch-tauglich, mit Scanner und Tastatur gleich schnell. Neue Kollegen sind nach einer Stunde sicher.</p></div>
+    <div class="card"><span class="pill p-green">Theke</span><h3>Große Knöpfe, wenig Felder</h3><p>Kasse für Privatkunden und Lieferschein für Handwerker in derselben Oberfläche. Touch-tauglich, mit Scanner und Tastatur gleich schnell. Neue Kollegen sind nach einer Stunde sicher.</p></div>
     <div class="card"><span class="pill p-oak">Büro</span><h3>Angebote, Aufträge, Lieferscheine</h3><p>Ein Vorgang wandert sichtbar durch seine Stationen – vom Angebot bis zur bezahlten Rechnung, ohne Kopieren zwischen Masken.</p></div>
     <div class="card"><span class="pill p-sky">Lager &amp; Hof</span><h3>Auf dem Tablet am Holzstapel</h3><p>Kommissionieren, Bestand prüfen, Zuschnitt erfassen – direkt im Browser, auch auf dem Handy.</p></div>
   </div>
@@ -451,8 +498,8 @@ footer{color:var(--muted);font-size:.83rem;padding:2rem 1.25rem 3rem;max-width:1
   <table class="cmp">
     <thead><tr><th></th><th>Heute</th><th>Neues System</th></tr></thead>
     <tbody>
-      <tr><td>Skonto &amp; Konditionen</td><td><span class="x">✗</span> beim Bezahlen manuell</td><td><span class="v">✓</span> automatisch aus dem Kundenstamm</td></tr>
-      <tr><td>EC-Terminal</td><td><span class="x">✗</span> Betrag abtippen, später abgleichen</td><td><span class="v">✓</span> ZVT-Direktanbindung, sofort gebucht</td></tr>
+      <tr><td>Skonto &amp; Konditionen</td><td><span class="x">✗</span> auf Rechnung und beim Zahlungseingang manuell</td><td><span class="v">✓</span> automatisch aus dem Kundenstamm</td></tr>
+      <tr><td>EC-Terminal (Privatkunden)</td><td><span class="x">✗</span> Betrag abtippen, später abgleichen</td><td><span class="v">✓</span> ZVT-Direktanbindung, sofort gebucht</td></tr>
       <tr><td>Suche</td><td><span class="x">✗</span> je Belegart, mit Filtern</td><td><span class="v">✓</span> ein Feld für alles, inkl. Archiv</td></tr>
       <tr><td>Geschwindigkeit</td><td><span class="x">✗</span> lädt erledigte Datensätze mit</td><td><span class="v">✓</span> Arbeitsbereich getrennt vom Archiv</td></tr>
       <tr><td>Einarbeitung</td><td><span class="x">✗</span> Programmwissen nötig</td><td><span class="v">✓</span> klare Abläufe, KI-Hilfe im Programm</td></tr>
@@ -476,7 +523,7 @@ footer{color:var(--muted);font-size:.83rem;padding:2rem 1.25rem 3rem;max-width:1
         <g fill="#6a625a" text-anchor="middle"><text x="40" y="45">Monat 0</text><text x="270" y="45">2</text><text x="500" y="45">4</text><text x="730" y="45">6</text><text x="960" y="45">8</text></g>
         <rect x="40" y="80" width="115" height="34" rx="8" fill="#1c1916"/><text x="97" y="102" text-anchor="middle" fill="#f3c48c">Analyse</text>
         <rect x="155" y="124" width="230" height="34" rx="8" fill="#b06a22"/><text x="270" y="146" text-anchor="middle" fill="#fff">Datenübernahme seit 2006</text>
-        <rect x="270" y="168" width="230" height="34" rx="8" fill="#2e5c49"/><text x="385" y="190" text-anchor="middle" fill="#fff">Kasse · ZVT · Skonto</text>
+        <rect x="270" y="168" width="230" height="34" rx="8" fill="#2e5c49"/><text x="385" y="190" text-anchor="middle" fill="#fff">Kasse · ZVT · Konditionen</text>
         <rect x="385" y="212" width="290" height="34" rx="8" fill="#3c6f9c"/><text x="530" y="234" text-anchor="middle" fill="#fff">Warenwirtschaft · Suche · Lager</text>
         <rect x="560" y="256" width="290" height="34" rx="8" fill="#8a4f12"/><text x="705" y="278" text-anchor="middle" fill="#fff">KI-Automatisierung · Buchhaltung</text>
         <rect x="270" y="300" width="580" height="14" rx="7" fill="#f3e3cc"/><text x="560" y="311" text-anchor="middle" fill="#8a4f12" font-size="11">Parallelbetrieb mit SelectLine</text>
@@ -533,10 +580,10 @@ footer{color:var(--muted);font-size:.83rem;padding:2rem 1.25rem 3rem;max-width:1
 
 <div class="cta reveal">
   <h2>Der nächste Schritt</h2>
-  <p>Ich lade der Betrieb zu einem unverbindlichen Workshop vor Ort ein. Danach liegt ein Festpreisangebot mit klarem Leistungsumfang auf dem Tisch.</p>
+  <p>Ich lade den Betrieb zu einem unverbindlichen Workshop vor Ort ein. Danach liegt ein Festpreisangebot mit klarem Leistungsumfang auf dem Tisch.</p>
   <div class="steps">
     <div><b>1</b>Workshop vor Ort (ca. 2 Std.): Abläufe an Theke, Büro und Hof ansehen</div>
-    <div><b>2</b>Prototyp der Kasse mit Skonto-Automatik und EC-Anbindung zum Ausprobieren</div>
+    <div><b>2</b>Prototyp zum Ausprobieren: Kasse mit EC-Anbindung und Rechnung mit Konditionen-Automatik</div>
     <div><b>3</b>Festpreisangebot mit Zeitplan – Entscheidung ohne Risiko</div>
   </div>
   <p style="margin-top:1.5rem;color:#cfe0d7">Marco Bräuer · Softwareentwicklung · Pirna</p>
@@ -553,6 +600,38 @@ footer{color:var(--muted);font-size:.83rem;padding:2rem 1.25rem 3rem;max-width:1
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
+// Grafiken vergrößern (Lightbox)
+const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Grafik vergrößert');
+lb.innerHTML='<div class="lbbar"><span>Wischen zum Verschieben</span><button type="button" data-z="0.8" aria-label="Verkleinern">−</button><button type="button" data-z="1.25" aria-label="Vergrößern">+</button><button type="button" data-close aria-label="Schließen">✕</button></div><div class="lbstage"></div>';
+document.body.appendChild(lb);
+const stage=lb.querySelector('.lbstage');let zw=1000,lastFocus=null;
+const setW=()=>{const s=stage.querySelector('svg');if(s)s.style.width=zw+'px'};
+function openLb(fig){
+  lastFocus=document.activeElement;
+  const svg=fig.querySelector('svg').cloneNode(true);svg.removeAttribute('tabindex');
+  stage.innerHTML='';stage.appendChild(svg);
+  zw=Math.max(innerWidth-32,svg.viewBox.baseVal.width||1000);setW();
+  lb.classList.add('open');document.body.classList.add('lbopen');
+  stage.scrollTo(0,0);lb.querySelector('[data-close]').focus();
+}
+function closeLb(){lb.classList.remove('open');document.body.classList.remove('lbopen');stage.innerHTML='';if(lastFocus)lastFocus.focus()}
+lb.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(b&&b.dataset.z){zw=Math.min(3000,Math.max(300,zw*+b.dataset.z));setW()}
+  else if(b||e.target===stage)closeLb();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLb()});
+const ro=new ResizeObserver(es=>es.forEach(e=>e.target.classList.toggle('small',e.target.clientWidth<700)));
+document.querySelectorAll('.fig').forEach(fig=>{
+  const svg=fig.querySelector('svg');if(!svg)return;
+  fig.classList.add('zoomable');svg.setAttribute('tabindex','0');
+  const hint=document.createElement('button');hint.type='button';hint.className='zhint';hint.textContent='🔍 Zum Vergrößern antippen';
+  svg.after(hint);
+  [svg,hint].forEach(el=>el.addEventListener('click',()=>openLb(fig)));
+  svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(fig)}});
+  ro.observe(fig);
+});
+
 // Demo search
 const D=[
  ["Kunde","Dachdeckerei Muster GmbH","Mitglied · 3 % Skonto · Altenberg","aktiv"],
@@ -567,11 +646,12 @@ const D=[
  ["Angebot","AN-2026-0318 · Dachdeckerei Muster","Lärche Rhombus 600 lfm · 4.920,00 €","offen"],
  ["Angebot","AN-2019-0877 · Tischlerei Beispiel","Eiche Leimholz 30 St. · 2.310,00 €","erledigt"],
  ["Auftrag","AU-2026-1102 · Zimmerei Holzwurm","KVH 80×160 · Lieferung Mo.","offen"],
- ["Rechnung","RE-2026-4471 · Dachdeckerei Muster","807,19 € · bezahlt per EC · Skonto 3 %","erledigt"],
+ ["Rechnung","RE-2026-4471 · Dachdeckerei Muster","832,16 € · per Überweisung bezahlt · Skonto 3 %","erledigt"],
  ["Rechnung","RE-2026-4398 · Zimmerei Holzwurm","3.140,50 € · fällig in 6 Tagen","offen"],
  ["Rechnung","RE-2012-0215 · Familie Probst","Gartenholz · 640,00 € · bar","erledigt"],
  ["Lieferschein","LS-2026-2210 · Tischlerei Beispiel","Eiche Leimholz 4 St.","erledigt"],
- ["Zahlung","EC 18.11.2026 · Terminal 1","807,19 € → RE-2026-4471 automatisch zugeordnet","erledigt"],
+ ["Zahlung","Bank 18.11.2026 · Überweisung Dachdeckerei Muster","807,20 € → RE-2026-4471 zugeordnet · Skontoabzug geprüft","erledigt"],
+ ["Zahlung","EC 18.11.2026 · Terminal 1 · Familie Probst","126,40 € · Kasse · sofort gebucht","erledigt"],
  ["Zahlung","Bank 20.11.2026 · Sammelgutschrift Kartenzahlungen","12 Einzelzahlungen zugeordnet","erledigt"],
  ["Eingangsrechnung","Sägewerk Musterwald · ER-88731","Lärche · Skonto bis 02.12. · zur Zahlung vorgeschlagen","offen"],
 ];
