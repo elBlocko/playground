@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garagen behalten oder verkaufen? · Entscheidungshilfe mit Rechner</title>
+<style>
+:root{
+  --paper:#f5f2ec;--ink:#22211f;--muted:#635e57;--line:#e2dbd0;--card:#fffdf9;--soft:#efeae1;
+  --rust:#a65a2a;--rust-soft:#f4e2d4;--moss:#3f6b4f;--moss-soft:#e1ece3;--brick:#a8442f;--brick-soft:#f6e0da;
+  --sand:#c79a3a;--sand-soft:#f6ecd2;--slate:#56606a;--slate-soft:#e6e8ea;
+  --hero:#24221f;--hero2:#33302b;--def:#8a6a1f;--def-bg:#fbf3df;
+  --shadow:0 18px 40px -28px rgba(40,30,20,.45);
+}
+html[data-theme=dark]{
+  --paper:#171615;--ink:#ece8e1;--muted:#a9a298;--line:#34312d;--card:#201f1d;--soft:#2a2825;
+  --rust:#e08a52;--rust-soft:#3a2a1f;--moss:#86c19a;--moss-soft:#1f2e24;--brick:#ec8a74;--brick-soft:#3a2420;
+  --sand:#e1b85c;--sand-soft:#352c19;--slate:#aab4be;--slate-soft:#2a2e32;
+  --hero:#0f0e0d;--hero2:#1d1b19;--def:#e1b85c;--def-bg:#2e2817;
+  --shadow:0 18px 40px -28px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.18}
+a{color:var(--rust)}
+.wrap{max-width:1120px;margin:auto;padding:0 1.25rem}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+button{font:inherit;cursor:pointer}
+
+/* Kopf */
+.hero{background:radial-gradient(900px 420px at 85% -10%,#4a3422 0%,transparent 60%),var(--hero);color:#f3ede4;padding:3.6rem 0 2.6rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#e7b98a;font-weight:700}
+.themebtn{background:rgba(255,255,255,.08);color:#f3ede4;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:.45rem .9rem;font-size:.9rem;min-height:44px}
+.hero h1{font-size:clamp(2.1rem,5.6vw,3.6rem);margin:.7rem 0 .8rem;max-width:18ch}
+.hero h1 em{font-style:normal;color:#e7b98a}
+.hero .lead{font-size:1.15rem;max-width:46rem;color:#d9d0c4;margin:0}
+.verdict{margin-top:2rem;display:grid;grid-template-columns:minmax(260px,1.1fr) 2fr;gap:1rem}
+.vbox{border-radius:18px;padding:1.3rem 1.4rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.vbox .lbl{font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:#cfc4b6}
+.vbox .tend{font-family:Georgia,serif;font-size:2.1rem;line-height:1.1;margin:.35rem 0 .4rem}
+.vbox .why{color:#d9d0c4;font-size:.98rem}
+.ampel{display:flex;gap:.45rem;margin-top:.6rem}
+.ampel i{width:16px;height:16px;border-radius:50%;background:#4b453e}
+.ampel i.on.r{background:#e07a5f}.ampel i.on.y{background:#e1b85c}.ampel i.on.g{background:#8cc79e}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem}
+.kpi{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:1rem 1.1rem}
+.kpi b{display:block;font-family:Georgia,serif;font-size:1.65rem;color:#f2c99a;line-height:1.15}
+.kpi span{font-size:.88rem;color:#cfc4b6;display:block;margin-top:.2rem}
+.hero .note{display:block;margin-top:1rem;color:#a99f92;font-size:.82rem}
+
+nav.toc{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc div{display:flex;gap:1.2rem;overflow-x:auto;padding:.75rem 1.25rem;max-width:1120px;margin:auto;scrollbar-width:none}
+nav.toc div::-webkit-scrollbar{display:none}
+nav.toc a{color:var(--ink);text-decoration:none;font-size:.95rem;white-space:nowrap;opacity:.78;padding:.2rem 0}
+nav.toc a:hover,nav.toc a.act{opacity:1;color:var(--rust)}
+
+section{padding:3.6rem 0 .6rem;scroll-margin-top:3rem}
+section h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:.25rem 0 .7rem}
+.intro{color:var(--muted);max-width:48rem;font-size:1.07rem;margin:0 0 1.2rem}
+.tag{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rust)}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.3rem;box-shadow:var(--shadow)}
+.card h3{margin:.1rem 0 .45rem;font-size:1.17rem}
+.card p{margin:.3rem 0;color:var(--muted);font-size:.97rem}
+.card ul{margin:.4rem 0;padding-left:1.15rem;color:var(--muted);font-size:.96rem}
+.card li{margin:.25rem 0}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+.steps3 .card b.n{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--rust-soft);color:var(--rust);font-family:Georgia,serif;margin-bottom:.3rem}
+.pill{display:inline-block;padding:.12rem .6rem;border-radius:99px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.p-g{background:var(--moss-soft);color:var(--moss)}.p-r{background:var(--brick-soft);color:var(--brick)}.p-y{background:var(--sand-soft);color:var(--def)}.p-s{background:var(--slate-soft);color:var(--slate)}
+.callout{background:var(--rust-soft);border-radius:14px;padding:1rem 1.2rem;border-left:5px solid var(--rust);margin:1.2rem 0}
+.callout.moss{background:var(--moss-soft);border-left-color:var(--moss)}
+.callout.brick{background:var(--brick-soft);border-left-color:var(--brick)}
+.callout p{margin:.3rem 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1.15rem;margin:.6rem 0}
+details summary{cursor:pointer;font-weight:600;font-size:1.02rem;list-style:none;display:flex;gap:.6rem;align-items:flex-start}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"+";flex:none;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;color:var(--rust);line-height:1}
+details[open] summary:before{content:"–"}
+details .dbody{color:var(--muted);margin-top:.6rem;font-size:.97rem}
+details .dbody p{margin:.45rem 0}
+details .dbody ul{padding-left:1.15rem;margin:.4rem 0}
+.src{font-size:.78rem;vertical-align:super;text-decoration:none;font-weight:700;margin-left:1px}
+.sure{font-size:.72rem;font-weight:700;padding:.05rem .45rem;border-radius:99px;margin-left:.3rem;vertical-align:middle;display:inline-block;line-height:1.3}
+.s-hi{background:var(--moss-soft);color:var(--moss)}.s-mi{background:var(--sand-soft);color:var(--def)}.s-lo{background:var(--brick-soft);color:var(--brick)}
+
+/* Fachwort-Erklärung */
+.fw{background:none;border:0;padding:0;color:inherit;border-bottom:1.5px dotted var(--rust);font:inherit;cursor:help}
+.bubble{position:absolute;z-index:80;max-width:min(340px,92vw);background:var(--hero2);color:#f3ede4;border-radius:12px;padding:.8rem .95rem;font-size:.92rem;line-height:1.45;box-shadow:0 20px 40px -18px rgba(0,0,0,.6)}
+.bubble b{color:#f2c99a}
+.bubble .x{float:right;background:none;border:0;color:#cfc4b6;font-size:1.1rem;margin:-.3rem -.3rem 0 .4rem;min-width:32px;min-height:32px}
+
+/* Garagen-Karten */
+.gtools{display:flex;gap:.6rem;flex-wrap:wrap;margin:.2rem 0 1rem}
+.btn{background:var(--rust);color:#fff;border:0;border-radius:12px;padding:.65rem 1.05rem;font-weight:600;min-height:44px}
+html[data-theme=dark] .btn{color:#1b130d}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:.4rem .75rem;min-height:38px;font-size:.9rem}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;box-shadow:var(--shadow);position:relative}
+.gcard.sel{outline:3px solid var(--sand)}
+.ghead{display:flex;gap:.5rem;align-items:center;margin-bottom:.4rem}
+.gdot{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.9rem}
+.ghead input.gname{flex:1;min-width:0;font-family:Georgia,serif;font-size:1.12rem;font-weight:700;border:0;background:transparent;color:var(--ink);padding:.2rem .1rem;border-bottom:1px dashed var(--line)}
+.gdel{background:none;border:0;color:var(--muted);font-size:1.3rem;min-width:40px;min-height:40px;border-radius:10px}
+.gdel:hover{background:var(--brick-soft);color:var(--brick)}
+.gfields{display:grid;grid-template-columns:1fr 1fr;gap:.45rem .7rem}
+.gfields label{display:flex;flex-direction:column;font-size:.8rem;color:var(--muted);gap:.15rem}
+.gfields label.full{grid-column:1/-1}
+.gfields input,.gfields select{font:inherit;font-size:1rem;padding:.45rem .55rem;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);width:100%;min-height:42px}
+.gfields input.isdef{background:var(--def-bg);color:var(--def)}
+.gcheck{display:flex!important;flex-direction:row!important;align-items:center;gap:.5rem!important;font-size:.9rem!important;color:var(--ink)!important}
+.gcheck input{width:22px;height:22px;min-height:0}
+.gres{margin-top:.7rem;padding-top:.6rem;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;align-items:center;font-size:.92rem}
+.gres b{font-family:Georgia,serif;font-size:1.05rem}
+.mapbtn{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:.35rem .7rem;font-size:.85rem;min-height:38px}
+
+/* Karte */
+.mapwrap>*,.grid>*,.gcards>*,.pgroups>*,.verdict>*{min-width:0}
+.mapwrap{display:grid;grid-template-columns:1.4fr 1fr;gap:1rem;align-items:start;margin-top:1.4rem}
+.map{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.6rem;box-shadow:var(--shadow);position:relative}
+.map svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.map .hint{font-size:.86rem;color:var(--muted);padding:.3rem .5rem}
+.map .mode{position:absolute;left:1rem;top:1rem;background:var(--sand);color:#21180a;border-radius:10px;padding:.35rem .7rem;font-size:.85rem;font-weight:600;display:none}
+.map.placing .mode{display:block}
+.map.placing svg{cursor:crosshair}
+
+/* Annahmen */
+.pgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1rem}
+.pgroup h3{display:flex;align-items:center;gap:.5rem}
+.prow{padding:.55rem 0;border-bottom:1px dashed var(--line)}
+.prow:last-child{border-bottom:0}
+.prow .top{display:flex;justify-content:space-between;gap:.3rem .6rem;align-items:flex-start;flex-wrap:wrap}
+.prow .val{margin-left:auto}
+.prow .lab{font-size:.95rem;font-weight:600}
+.prow .val{display:flex;align-items:center;gap:.3rem;flex:none}
+.prow .val input{width:5.6rem;font:inherit;font-size:1rem;text-align:right;padding:.3rem .45rem;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:40px}
+.prow .val input.isdef{background:var(--def-bg);color:var(--def)}
+.prow .val .u{font-size:.8rem;color:var(--muted);min-width:2.4rem}
+.prow input[type=range]{width:100%;accent-color:var(--rust);margin:.35rem 0 0;height:28px}
+.prow .help{font-size:.85rem;color:var(--muted);margin-top:.1rem}
+.rst{background:none;border:0;color:var(--def);font-size:1.05rem;min-width:34px;min-height:34px;border-radius:8px;visibility:hidden}
+.rst.show{visibility:visible}
+.rst:hover{background:var(--def-bg)}
+.legend-def{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;color:var(--muted)}
+.legend-def i{display:inline-block;width:2.2rem;height:1.2rem;border-radius:6px;background:var(--def-bg);border:1px solid var(--line)}
+.switch{display:flex;align-items:center;gap:.6rem;padding:.55rem 0;border-bottom:1px dashed var(--line);font-weight:600;font-size:.95rem}
+.switch input{width:24px;height:24px;accent-color:var(--rust);flex:none}
+
+/* Ergebnis */
+.fig{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem;margin:1rem 0;box-shadow:var(--shadow)}
+.fig h3{margin:.1rem 0 .3rem;font-size:1.15rem}
+.fig .sub{color:var(--muted);font-size:.92rem;margin:0 0 .6rem}
+.fig svg{width:100%;height:auto;display:block}
+.fig svg text{font-family:"Segoe UI",system-ui,sans-serif}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:.8rem;background:var(--soft);border-radius:16px;padding:.9rem 1rem;margin:.4rem 0 1rem}
+.quick .prow{border:0;padding:.2rem 0}
+table.t{width:100%;border-collapse:collapse;font-size:.95rem}
+table.t th,table.t td{padding:.55rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+table.t td.r,table.t th.r{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.calcsteps{list-style:none;padding:0;margin:0;font-variant-numeric:tabular-nums}
+.calcsteps li{display:flex;justify-content:space-between;gap:1rem;padding:.42rem 0;border-bottom:1px dashed var(--line)}
+.calcsteps li span:first-child{color:var(--muted)}
+.calcsteps li.sum{font-weight:700;border-bottom:2px solid var(--ink);border-top:2px solid var(--ink);margin-top:.2rem}
+.calcsteps li.sum span:first-child{color:var(--ink)}
+.calcsteps .neg{color:var(--brick)}.calcsteps .pos{color:var(--moss)}
+select.big{font:inherit;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;max-width:100%}
+
+/* Risikomatrix */
+.risklist{counter-reset:r;list-style:none;padding:0;margin:0}
+.risklist li{display:grid;grid-template-columns:2.2rem 1fr;gap:.6rem;padding:.7rem 0;border-bottom:1px dashed var(--line)}
+.risklist li b.n{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.9rem}
+.risklist li p{margin:.15rem 0;color:var(--muted);font-size:.95rem}
+
+footer{color:var(--muted);font-size:.86rem;padding:2rem 1.25rem 3rem;max-width:1120px;margin:2rem auto 0;border-top:1px solid var(--line)}
+ol.quellen{font-size:.88rem;color:var(--muted);padding-left:1.6rem;columns:2;column-gap:2rem}
+ol.quellen li{margin:.2rem 0;break-inside:avoid;scroll-margin-top:4rem}
+ol.quellen li:target{background:var(--sand-soft);border-radius:6px}
+ol.quellen a{word-break:break-word}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%) translateY(150%);background:var(--hero2);color:#f3ede4;padding:.7rem 1.1rem;border-radius:12px;transition:transform .3s;z-index:90;font-size:.95rem}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@media (max-width:820px){
+  .verdict{grid-template-columns:1fr}
+  .mapwrap{grid-template-columns:1fr}
+  ol.quellen{columns:1}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 1rem}
+  .hero{padding:2.4rem 0 2rem}
+  .hero .lead{font-size:1.03rem}
+  .vbox .tend{font-size:1.7rem}
+  .kpis{grid-template-columns:1fr 1fr;gap:.55rem}
+  .kpi{padding:.75rem .8rem}
+  .kpi b{font-size:1.3rem}
+  .kpi span{font-size:.8rem;line-height:1.35}
+  section{padding:2.6rem 0 .4rem}
+  .card,.fig{padding:1rem}
+  .gfields{grid-template-columns:1fr 1fr}
+}
+@media (max-width:360px){.kpis{grid-template-columns:1fr}.gfields{grid-template-columns:1fr}}
+@media print{nav.toc,.themebtn,.gtools,.mapbtn,.rst{display:none}.hero{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <span class="eyebrow">Playground · Entscheidungshilfe</span>
+      <button class="themebtn" id="themeBtn" type="button" aria-label="Hell oder dunkel umschalten">☾ Dunkel</button>
+    </div>
+    <h1>Garagen auf Pachtland: <em>behalten oder verkaufen?</em></h1>
+    <p class="lead">Ein Werkzeug für alle, die vermietete Garagen in einem Garagenhof besitzen – mit Rechner, Risiken, Rechtslage, Marktpreisen und dem, was nach einem Verkauf möglich ist. Vorausgefüllt mit einem echten Beispiel aus dem Raum Dresden–Pirna–Riesa (6 Garagen). Trag einfach deine eigenen Werte ein.</p>
+
+    <div class="verdict" aria-live="polite">
+      <div class="vbox">
+        <div class="lbl">Tendenz mit den aktuellen Werten</div>
+        <div class="tend" id="vTend">…</div>
+        <div class="why" id="vWhy"></div>
+        <div class="ampel" aria-hidden="true"><i class="r" id="aR"></i><i class="y" id="aY"></i><i class="g" id="aG"></i></div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b id="kSurplus">–</b><span>bleibt im Jahr übrig (nach Pacht, Kosten, Steuer – ohne deine Zeit)</span></div>
+        <div class="kpi"><b id="kSell">–</b><span>Verkaufserlös heute (nach Kosten und Steuer)</span></div>
+        <div class="kpi"><b id="kHour">–</b><span>verdienst du je Stunde Arbeit für die Garagen</span></div>
+        <div class="kpi"><b id="kProb">–</b><span>der simulierten Zukünfte: Behalten bringt mehr als Verkaufen</span></div>
+      </div>
+    </div>
+    <small class="note">Keine Anlage-, Steuer- oder Rechtsberatung. Alle Werte sind Annahmen oder recherchierte Richtwerte (Stand Dezember 2026) und lassen sich unten ändern. Deine Eingaben bleiben nur in deinem Browser.</small>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Inhalt"><div id="tocInner">
+  <a href="#so">So geht's</a><a href="#garagen">Deine Garagen</a><a href="#annahmen">Annahmen</a><a href="#ergebnis">Ergebnis</a><a href="#beispiel">Beispielrechnung</a><a href="#risiken">Risiken</a><a href="#recht">Recht</a><a href="#miete">Miete</a><a href="#ehrenamt">Ehrenamt</a><a href="#verkaufen">Verkaufen</a><a href="#danach">Geld danach</a><a href="#trend">Trends</a><a href="#check">Checkliste</a><a href="#quellen">Quellen</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ============ SO GEHT'S ============ -->
+<section id="so">
+  <span class="tag">In drei Schritten</span>
+  <h2>So benutzt du diese Seite</h2>
+  <div class="steps3">
+    <div class="card"><b class="n">1</b><h3>Garagen eintragen</h3><p>Miete, Pacht und den Preis, den du beim Verkauf erwartest. Den Ort setzt du mit einem Tipp auf die Karte – daraus ergeben sich die Fahrtwege.</p></div>
+    <div class="card"><b class="n">2</b><h3>Annahmen prüfen</h3><p>Gelb hinterlegte Felder sind <b>Vorschläge</b> aus der Recherche. Was du änderst, wird weiß; mit ↺ holst du den Vorschlag zurück.</p></div>
+    <div class="card"><b class="n">3</b><h3>Ergebnis lesen</h3><p>Die Seite vergleicht „behalten“ mit „verkaufen und Geld anlegen“ – für alle Garagen zusammen und für jede einzeln, mit tausend durchgespielten Zukünften.</p></div>
+  </div>
+  <div class="callout moss">
+    <p><b>Die wichtigste Erkenntnis vorab:</b> Was du damals für die Garagen bezahlt hast, spielt für die Entscheidung heute keine Rolle mehr – das Geld ist ausgegeben und (wie im Beispiel) durch die Mieten schon wieder hereingeholt. Profis nennen das <button class="fw" data-fw="sunk">versunkene Kosten</button>. Es zählt nur noch: Was bringt die Garage <b>ab jetzt</b> – und was bekäme ich <b>heute</b> dafür?</p>
+  </div>
+</section>
+
+<!-- ============ GARAGEN ============ -->
+<section id="garagen">
+  <span class="tag">Schritt 1</span>
+  <h2>Deine Garagen</h2>
+  <p class="intro">Jede Karte ist eine Garage. Felder antippen und überschreiben – die Ergebnisse oben und unten rechnen sofort neu. <span class="legend-def"><i></i> = Vorschlag aus dem Beispiel</span></p>
+  <div class="gtools">
+    <button class="btn" id="addG" type="button">+ Garage hinzufügen</button>
+    <button class="btn ghost" id="resetG" type="button">↺ Beispiel wiederherstellen</button>
+    <button class="btn ghost" id="exportBtn" type="button">⤓ Werte als Datei sichern</button>
+    <label class="btn ghost" style="display:inline-flex;align-items:center">⤒ Datei laden<input type="file" id="importFile" accept="application/json" hidden></label>
+  </div>
+  <div class="gcards" id="gcards"></div>
+
+  <div class="mapwrap">
+    <div class="map" id="map">
+      <span class="mode" id="mapMode">Tippe auf die Karte, um den Ort zu setzen</span>
+      <svg id="mapSvg" viewBox="0 0 690 560" role="img" aria-label="Karte der Region Riesa – Dresden – Pirna mit den Garagenstandorten"></svg>
+      <div class="hint">Schematische Karte (Elbe, Städte). Auf einer Garage „📍 Ort“ tippen, dann auf die Karte. Für den genauen Ort: „in OpenStreetMap ansehen“ in der Liste.</div>
+    </div>
+    <div class="card">
+      <h3>Wege &amp; Entfernungen</h3>
+      <p>Die Fahrtkosten rechnet die Seite aus der Entfernung zwischen deinem <b>Startpunkt</b> (z. B. Wohnort) und jeder Garage – Luftlinie × 1,3 für die Straße.</p>
+      <div class="gtools" style="margin:.6rem 0">
+        <button class="btn small" id="placeStart" type="button">📍 Startpunkt setzen</button>
+        <button class="btn small ghost" id="kmFromMap" type="button">Entfernungen aus Karte übernehmen</button>
+      </div>
+      <div class="scroll"><table class="t" id="distTable"></table></div>
+      <p class="small muted">Fahrten, die du sowieso machst (z. B. bei einem Besuch in der Nähe), zählen nicht – stell dann „Fahrten/Jahr“ der Garage auf 0.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANNAHMEN ============ -->
+<section id="annahmen">
+  <span class="tag">Schritt 2</span>
+  <h2>Annahmen für alle Garagen</h2>
+  <p class="intro">Hier steckt die Zukunft drin: Wie wahrscheinlich ist eine Kündigung? Was ist deine Zeit wert? Was bringt das Geld anderswo? Jeder Wert hat eine kurze Erklärung, die Quelle steht unten in der Liste.</p>
+  <div class="pgroups" id="pgroups"></div>
+</section>
+
+<!-- ============ ERGEBNIS ============ -->
+<section id="ergebnis">
+  <span class="tag">Schritt 3</span>
+  <h2>Ergebnis: behalten oder verkaufen?</h2>
+  <p class="intro">Verglichen wird, was am Ende des Zeitraums mehr wert ist: die Garagen behalten (Mieten minus alle Kosten, mit dem Risiko einer Kündigung) – oder heute verkaufen und das Geld zum gewählten Zins anlegen. So rechnen auch Profis: Sie nennen es <button class="fw" data-fw="npv">Kapitalwert</button>.</p>
+
+  <div class="quick" id="quick"></div>
+
+  <div class="fig">
+    <h3>Gesamtvergleich, umgerechnet auf heute</h3>
+    <p class="sub">Linker Balken: alles, was „Behalten“ im Zeitraum bringt und kostet. Rechter Balken: was ein Verkauf heute bringt.</p>
+    <svg id="cCompare" viewBox="0 0 720 300"></svg>
+  </div>
+
+  <div class="fig">
+    <h3>Jede Garage einzeln</h3>
+    <p class="sub">Welche Garage trägt sich, welche nicht? Sortiert vom besten zum schwächsten Kandidaten fürs Behalten. „Vorsprung“ = Wert beim Behalten minus Verkaufserlös heute.</p>
+    <div class="scroll"><table class="t" id="perGarage"></table></div>
+  </div>
+
+  <div class="grid g2">
+    <div class="fig">
+      <h3>Vermögen über die Jahre</h3>
+      <p class="sub">Linie: Behalten (Überschüsse nach Abzug deiner bewerteten Zeit angelegt + Wert der Garagen). Fläche: Spanne, in der 80 % der simulierten Zukünfte liegen. Gestrichelt: Verkaufen und anlegen.</p>
+      <svg id="cPath" viewBox="0 0 520 300"></svg>
+    </div>
+    <div class="fig">
+      <h3>1.000 Zukünfte durchgespielt</h3>
+      <p class="sub">Jede Säule zeigt, wie oft „Behalten“ um so viel besser (rechts, grün) oder schlechter (links, rot) war als Verkaufen. Profis nennen das <button class="fw" data-fw="mc">Monte-Carlo-Simulation</button>.</p>
+      <svg id="cHist" viewBox="0 0 520 300"></svg>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="fig">
+      <h3>Was ändert das Ergebnis am stärksten?</h3>
+      <p class="sub">Jeder Balken: ein Wert wird vorsichtig und mutig verändert. Je länger der Balken, desto genauer solltest du diesen Wert kennen. (<button class="fw" data-fw="tornado">Tornado-Diagramm</button>)</p>
+      <svg id="cTornado" viewBox="0 0 520 340"></svg>
+    </div>
+    <div class="fig">
+      <h3>Ein Jahr im Überblick (Jahr 1, alle Garagen)</h3>
+      <p class="sub">Von der Miete bis zu dem, was wirklich bleibt – und was davon übrig ist, wenn man die eigene Zeit bezahlt.</p>
+      <svg id="cWaterfall" viewBox="0 0 520 340"></svg>
+    </div>
+  </div>
+
+  <div class="fig"><h3>Was muss stimmen? Vier Blickwinkel</h3><p class="sub">Vorsprung fürs Behalten (auf heute umgerechnet, alle Garagen) – je nachdem, ob die Mieten auf Marktniveau kommen und ob deine Zeit Geld kostet. Alle anderen Werte wie oben.</p><div class="scroll"><table class="t" id="matrix"></table></div></div>
+  <div class="grid g3" id="breakEven"></div>
+</section>
+
+<!-- ============ BEISPIELRECHNUNG ============ -->
+<section id="beispiel">
+  <span class="tag">Zum Nachrechnen</span>
+  <h2>Beispielrechnung Schritt für Schritt</h2>
+  <p class="intro">Wähle eine Garage. Die Rechnung zeigt Jahr 1 mit deinen Werten – genau so, wie der Rechner es macht.</p>
+  <p><select class="big" id="exSel" aria-label="Garage für die Beispielrechnung"></select></p>
+  <div class="grid g2">
+    <div class="card"><h3 id="exTitle">Jahr 1</h3><ul class="calcsteps" id="exSteps"></ul></div>
+    <div class="card"><h3>Und im Vergleich</h3><ul class="calcsteps" id="exCompare"></ul><p class="small muted" id="exNote"></p></div>
+  </div>
+
+  <h3 style="margin-top:2rem">Weitere Rechenbeispiele aus der Praxis</h3>
+  <div class="grid g3">
+    <div class="card"><span class="pill p-y">Pachterhöhung</span><h3>+60 € Pacht pro Jahr</h3><p>Bei 40 € Miete (480 € im Jahr) und 230 € Pacht bleiben vor anderen Kosten 250 €. Nach der Erhöhung auf 290 € Pacht sind es nur noch <b>190 €</b> – ein Viertel weniger. Bei 6 Garagen: <b>360 € weniger im Jahr</b>.</p></div>
+    <div class="card"><span class="pill p-g">Mieterhöhung</span><h3>40 € → 70 € Miete</h3><p>Auf dem Sonnenstein werden vergleichbare Garagen für 70–79 € angeboten <a class="src" href="#q47">[47]</a>. Eine Anhebung auf 70 € bringt <b>+360 € im Jahr</b> – und gleicht die Pachterhöhung allein schon aus.</p></div>
+    <div class="card"><span class="pill p-s">Fahrtkosten</span><h3>Pirna → Riesa und zurück</h3><p>Etwa 2 × 65 km = 130 km. Bei 0,30 €/km sind das <b>39 € pro Fahrt</b> plus rund 3 Stunden. Zwei Fahrten im Jahr nur für die Garage kosten mehr als ein Monat Miete.</p></div>
+    <div class="card"><span class="pill p-s">Niederschlagswasser</span><h3>Regen auf dem Garagendach</h3><p>18 m² Dach × 1,64 €/m² (Dresden 2026) = <b>rund 30 € im Jahr</b>. In Pirna (2025) etwa 19 €, in Riesa etwa 10 € <a class="src" href="#q21">[21]</a><a class="src" href="#q22">[22]</a><a class="src" href="#q23">[23]</a>. Versickert das Wasser auf dem Hof, fällt die Gebühr ganz oder fast weg.</p></div>
+    <div class="card"><span class="pill p-r">Ärger-Fall</span><h3>Mieter zahlt nicht</h3><p>Garage für 50 €: 6 Monate keine Miete (300 €) plus Räumungsklage (grob 500–800 € Gerichts- und Anwaltskosten, oft nicht eintreibbar) <a class="src" href="#q9">[9]</a>. Ein einziger solcher Fall frisst <b>2–4 Jahre Überschuss</b> dieser Garage.</p></div>
+    <div class="card"><span class="pill p-y">Dach</span><h3>Selbst oder Firma?</h3><p>Material für ~20 m² Bitumen-Schweißbahn: etwa 150–400 €. Dachdecker: etwa 800–2.300 € <a class="src" href="#q40">[40]</a>. Selbst machen spart rund 1.000 € – kostet aber 1–2 Tage Arbeit, setzt Können voraus und ist mit Brenner und Absturz nicht ohne Risiko.</p></div>
+  </div>
+</section>
+
+<!-- ============ RISIKEN ============ -->
+<section id="risiken">
+  <span class="tag">Was schiefgehen kann</span>
+  <h2>Die Risiken – und welches das größte ist</h2>
+  <p class="intro">Profis ordnen Risiken nach zwei Fragen: Wie wahrscheinlich ist es? Wie teuer wird es, wenn es passiert? Oben rechts liegt, was am meisten Aufmerksamkeit braucht.</p>
+  <div class="grid g2">
+    <div class="fig"><h3>Risikokarte</h3><p class="sub">Einschätzung für typische DDR-Garagenhöfe in Sachsen, Stand Dezember 2026.</p><svg id="cRisk" viewBox="0 0 520 420"></svg></div>
+    <div class="card">
+      <h3>Das größte Risiko: Kündigung – und damit Totalverlust</h3>
+      <p>Der besondere Kündigungsschutz für DDR-Garagen ist ausgelaufen. Seitdem kann der Grundstückseigentümer den Pachtvertrag <b>ohne Grund</b> kündigen <a class="src" href="#q4">[4]</a>. Endet der Vertrag, gehört die Garage <b>automatisch dem Grundstückseigentümer</b> <a class="src" href="#q1">[1]</a>. Eine Entschädigung zum Zeitwert gibt es nicht mehr; nur, falls die Garage den Wert des Grundstücks erhöht – bei geplantem Abriss oder Neubau meist <b>nichts</b> <a class="src" href="#q2">[2]</a><a class="src" href="#q5">[5]</a>.</p>
+      <p>Schlimmer noch: Wer nach 2022 den Abriss bezahlt, ist <b>rechtlich umstritten</b>. Die frühere Regel „Nutzer zahlt höchstens die Hälfte“ gilt nicht mehr für Verträge, die nach dem 31.12.2022 enden <a class="src" href="#q3">[3]</a>. Manche Städte verlangen die volle Räumung, andere nicht <a class="src" href="#q6">[6]</a><a class="src" href="#q8">[8]</a>. Bei Verträgen nach 1990 (reines BGB) muss der Pächter die Garage in der Regel selbst entfernen <a class="src" href="#q51">[51]</a>.</p>
+      <p><b>Wie wahrscheinlich?</b> In schrumpfenden Städten mit viel Platz (Riesa, Teile von Pirna) eher gering, in wachsenden Lagen mit Baudruck (Dresden) höher. Siehe <a href="#trend">Trends</a>.</p>
+    </div>
+  </div>
+  <ol class="risklist" id="riskList" style="margin-top:1rem"></ol>
+</section>
+
+<!-- ============ RECHT ============ -->
+<section id="recht">
+  <span class="tag">Einfach erklärt</span>
+  <h2>Was das Gesetz sagt</h2>
+  <p class="intro">Die wichtigsten Regeln für Garagen auf fremdem Grund in Sachsen – erst der Kern in einem Satz, mehr beim Antippen. Hinter jeder Aussage steht, wie sicher sie ist. Bei einer Kündigung oder Abrissforderung lohnt sich ein Fachanwalt für Miet- und Pachtrecht.</p>
+  <div class="callout"><p><b>Zuerst klären:</b> Hast du einen <b>DDR-Altvertrag</b> (Vertrag vor dem 3.10.1990, dann gilt das Schuldrechtsanpassungsgesetz) oder einen <b>Neuvertrag nach 1990</b> (dann gilt nur das BGB)? Wer eine DDR-Garage nach der Wende gekauft und einen <i>neuen</i> Vertrag unterschrieben hat, hat in der Regel einen Neuvertrag <a class="src" href="#q48">[48]</a>. Das steht im Pachtvertrag – und entscheidet viel.</p></div>
+
+  <details><summary>Kündigung: Der Schutz für DDR-Garagen ist vorbei <span class="sure s-hi">sicher</span></summary><div class="dbody">
+    <p>Für Garagengrundstücke endete der besondere Kündigungsschutz Ende der 1990er/Anfang der 2000er; spätestens seit 4.10.2015 gelten die allgemeinen Regeln <a class="src" href="#q4">[4]</a>. Der Verpächter kann ohne Grund kündigen – bei Pacht mit einem halben Jahr Frist zum Ende des Pachtjahres <a class="src" href="#q10">[10]</a>, bei Miete bis zum 3. Werktag eines Monats zum Ende des übernächsten <a class="src" href="#q9">[9]</a>.</p>
+    <p>Verkauft der Eigentümer das Grundstück, geht der Vertrag meist auf den Käufer über („Kauf bricht nicht Miete“) <span class="sure s-mi">wahrscheinlich</span>. Der neue Eigentümer kann dann aber ebenfalls kündigen.</p></div></details>
+
+  <details><summary>Vertragsende: Die Garage gehört dann dem Grundeigentümer <span class="sure s-hi">sicher</span></summary><div class="dbody">
+    <p>Bei DDR-Altverträgen geht das Eigentum an der Garage mit dem Vertragsende kraft Gesetzes auf den Grundstückseigentümer über (§ 11 SchuldRAnpG) <a class="src" href="#q1">[1]</a>. Vorher darf man die Garage abbauen und mitnehmen – bei Massivgaragen praktisch wertlos.</p>
+    <p>Entschädigung: nur noch, soweit die Garage den Verkehrswert des Grundstücks erhöht (§ 12 Abs. 3). Im Fall BGH XII ZR 72/14 waren es 3.400 € für eine ganze Anlage; plant der Eigentümer Abriss oder Neubau, gibt es meist nichts (BGH XII ZR 161/13) <a class="src" href="#q2">[2]</a><a class="src" href="#q5">[5]</a>. Der Anspruch verjährt 3 Jahre nach Rückgabe.</p></div></details>
+
+  <details><summary>Abrisskosten: seit 2023 ungeklärt <span class="sure s-lo">umstritten</span></summary><div class="dbody">
+    <p>Die alte Regel (Nutzer trägt höchstens die Hälfte, nur bei Abriss binnen eines Jahres) gilt nicht für Verträge, die nach dem 31.12.2022 enden (§ 15 Abs. 3) <a class="src" href="#q3">[3]</a>.</p>
+    <ul><li><b>Eine Meinung:</b> Der Eigentümer darf über § 546 BGB die geräumte Rückgabe verlangen – der Nutzer zahlt den Abriss ganz. So sieht es der Nordkurier als „herrschende Meinung“, so handhabt es die Stadt Cottbus <a class="src" href="#q7">[7]</a><a class="src" href="#q8">[8]</a>.</li>
+    <li><b>Andere Meinung:</b> Kein Anspruch, weil die Garage nach § 11 ohnehin dem Eigentümer gehört. So eine Bautzener Kanzlei (2026) und die Stadt Brandenburg an der Havel <a class="src" href="#q6">[6]</a><a class="src" href="#q8">[8]</a>.</li>
+    <li>Ein Urteil des Bundesgerichtshofs dazu gibt es bisher nicht.</li></ul>
+    <p>Abriss einer Einzelgarage ohne Asbest: grob 1.500–3.000 € <span class="sure s-lo">Richtwert</span>. Im Rechner: „Abrisskosten“ und „Wahrscheinlichkeit, dass du zahlen musst“.</p></div></details>
+
+  <details><summary>Pacht: frei verhandelbar, Erhöhung per Änderungskündigung <span class="sure s-hi">sicher</span></summary><div class="dbody">
+    <p>Die alte Nutzungsentgeltverordnung diente nur dazu, DDR-Entgelte auf das ortsübliche Niveau zu heben; bei rund 230 € im Jahr dürfte das erreicht sein <a class="src" href="#q48">[48]</a>. Heute gibt es keine Kappungsgrenze und keinen Mietspiegel für Garagen. Der Verpächter kann sagen: „mehr zahlen oder der Vertrag endet“ – weil der Kündigungsschutz weg ist, ist das ein echter Hebel.</p>
+    <p><b>Pirna 2025:</b> 200 € je Garage und Jahr bis 2028, ab 2029 220 €, plus 30 € Nebenkosten – wer nicht zustimmte, wurde gekündigt <a class="src" href="#q53">[53]</a>. Weitere Beispiele: Mirow (Mecklenburg-Vorpommern) von 51 € auf 160 € <a class="src" href="#q20">[20]</a>; in Borna wird die Grundsteuer mit 18,40 € pro Garage und Jahr über die Pacht eingezogen <a class="src" href="#q19">[19]</a>.</p>
+    <p><b>Grundsteuer seit 2025:</b> Für Garagen auf fremdem Grund gibt es keinen eigenen Bescheid mehr – Steuerschuldner ist der Grundeigentümer, der sie über die Pacht weitergeben darf, wenn der Vertrag es vorsieht <a class="src" href="#q19">[19]</a><a class="src" href="#q52">[52]</a>. Frag nach, wie viel der angekündigten 60 € Grundsteuer ist.</p></div></details>
+
+  <details><summary>Festschreibung für 5 Jahre: Schutz und Fessel zugleich <span class="sure s-mi">wahrscheinlich</span></summary><div class="dbody">
+    <p>Rechtlich meist ein befristeter Vertrag oder befristeter Kündigungsverzicht mit Preisgarantie. <b>Vorteil:</b> 5 Jahre keine Erhöhung und – je nach Text – keine ordentliche Kündigung durch den Verpächter. Das senkt das größte Risiko deutlich. <b>Nachteil:</b> Auch du bist gebunden; wer verkaufen will, muss einen Käufer finden, der in den Vertrag eintritt.</p>
+    <p>Genau lesen: Ist nur der <b>Preis</b> fest oder auch die <b>Laufzeit</b>? Gibt es eine Indexklausel? Wird die Grundsteuer umgelegt? Verträge über mehr als ein Jahr brauchen die Schriftform, sonst gelten sie als unbefristet.</p>
+    <p>Im Rechner: Schalter „5 Jahre fest“ – dann rechnet die Seite in den ersten 5 Jahren ohne Kündigungsrisiko.</p></div></details>
+
+  <details><summary>Vermieten an Dritte: Erlaubnis einholen, nie selbst räumen <span class="sure s-mi">wahrscheinlich</span></summary><div class="dbody">
+    <p>Die Garage gehört dir, der Mieter nutzt aber auch den gepachteten Boden. Daher braucht es wahrscheinlich die <b>Erlaubnis des Verpächters</b> (bzw. laut Satzung des Vereins) – sonst droht die Kündigung <a class="src" href="#q48">[48]</a>.</p>
+    <ul><li>Garagenmiete ist keine Wohnungsmiete: Kündigung ohne Grund bis zum 3. Werktag zum Ende des übernächsten Monats <a class="src" href="#q9">[9]</a>.</li>
+    <li>Selbst räumen oder Schloss tauschen ist <b>verbotene Eigenmacht</b> – wer „kalt“ räumt, haftet für verschwundene Sachen.</li>
+    <li>Räumungsklage: Streitwert ist die Jahresmiete; Dauer mit Versäumnisurteil 3–6 Monate <span class="sure s-lo">Schätzung</span>.</li>
+    <li>Kaution hat bei Garagen keine gesetzliche Obergrenze; üblich sind 2–3 Monatsmieten <a class="src" href="#q45">[45]</a>.</li>
+    <li>Lagerung: In Kleingaragen höchstens 20 l Benzin und 200 l Diesel in dichten Behältern (SächsGarStellplVO § 19) <a class="src" href="#q26">[26]</a>. Reine Lagernutzung kann gegen den Pachtzweck verstoßen – erlaubte Nutzung in den Mietvertrag schreiben.</li></ul></div></details>
+
+  <details><summary>Tod ohne Erben: Am Ende zahlt oft die Gemeinschaft <span class="sure s-mi">wahrscheinlich</span></summary><div class="dbody">
+    <p>Schlagen alle Erben aus, erbt der Staat (Land Sachsen). Er haftet aber nur mit dem Nachlass <a class="src" href="#q49">[49]</a>. Pachtrückstände und Räumung bleiben dann praktisch beim Gläubiger hängen.</p>
+    <p>Ist der Verein bzw. die Gemeinschaft <b>Generalpächter</b> und verpachtet an die Mitglieder weiter, schuldet er dem Eigentümer die volle Pacht – und trägt den Ausfall selbst, also <b>alle Mitglieder gemeinsam</b>. Herrenlose Immobilien belasten im Osten zunehmend die öffentliche Hand <a class="src" href="#q50">[50]</a>. Auch hier: nicht selbst räumen, sondern über Nachlasspfleger bzw. Fiskus gehen.</p></div></details>
+
+  <details><summary>Garagengemeinschaft ohne Eintragung: persönliche Haftung <span class="sure s-hi">sicher</span></summary><div class="dbody">
+    <p>Eine nicht eingetragene Garagengemeinschaft ist rechtlich oft eine <button class="fw" data-fw="gbr">GbR</button>. Seit 2024 haften alle Mitglieder <b>persönlich und unbeschränkt</b> für deren Schulden, z. B. die ganze Pacht oder Schäden (§ 721 BGB) <a class="src" href="#q12">[12]</a>. Ein eingetragener Verein (e. V.) schützt das Privatvermögen.</p></div></details>
+
+  <details><summary>Steuern: Mieteinnahmen, Umsatzsteuer, Verkauf <span class="sure s-hi">sicher</span></summary><div class="dbody">
+    <ul><li><b>Mieten</b> sind Einkünfte aus Vermietung und Verpachtung. Abziehbar: Pacht, Reparaturen, Versicherung, Umlagen, Fahrten, Abschreibung (in der Regel 2 % des Kaufpreises pro Jahr).</li>
+    <li><b>Arbeitnehmer:</b> Liegt der Überschuss über 410 € im Jahr, ist eine Steuererklärung Pflicht; bis 410 € bleibt er steuerfrei, bis 820 € gilt ein gleitender Härteausgleich.</li>
+    <li><b>Umsatzsteuer:</b> Stellplatzvermietung ist an sich umsatzsteuerpflichtig – als Kleinunternehmer (Umsatz unter 25.000 € im Vorjahr) fällt aber keine an <a class="src" href="#q17">[17]</a><a class="src" href="#q18">[18]</a>.</li>
+    <li><b>Verkauf:</b> Eine Garage auf fremdem Grund gilt steuerlich nicht als Grundstück, sondern als „anderes Wirtschaftsgut“. Die Spekulationsfrist beträgt <b>1 Jahr</b> – aber <b>10 Jahre</b>, wenn die Garage in mindestens einem Jahr vermietet war (BFH IX R 22/21) <a class="src" href="#q16">[16]</a>. Gewinne unter 1.000 € im Jahr bleiben steuerfrei (Freigrenze). Verluste aus anderen Verkäufen im selben Jahr werden gegengerechnet. <span class="sure s-mi">Übertragung des Urteils auf Garagen wahrscheinlich</span></li></ul></div></details>
+
+  <details><summary>Niederschlagswasser: kleine Gebühr, die steigt <span class="sure s-hi">sicher</span></summary><div class="dbody">
+    <p>Bezahlt wird nur, wenn das Regenwasser vom Dach in den öffentlichen Kanal läuft. Versickert es auf dem Gelände, entfällt die Gebühr ganz oder fast (Riesa: Faktor 0,1) <a class="src" href="#q23">[23]</a>. Gebührenschuldner ist der Grundeigentümer; er gibt die Kosten über die Pacht weiter.</p>
+    <div class="scroll"><table class="t"><tr><th>Ort</th><th class="r">€ je m² und Jahr</th><th class="r">≈ je Garage (18 m²)</th></tr>
+    <tr><td>Dresden 2026 <a class="src" href="#q21">[21]</a></td><td class="r">1,64</td><td class="r">30 €</td></tr>
+    <tr><td>Pirna 2025 (brutto) <a class="src" href="#q22">[22]</a></td><td class="r">1,07</td><td class="r">19 €</td></tr>
+    <tr><td>Riesa (Satzung 11/2025) <a class="src" href="#q23">[23]</a></td><td class="r">0,56</td><td class="r">10 €</td></tr></table></div>
+    <p><b>Was kommt:</b> Die EU-Kommunalabwasserrichtlinie (2024/3019) verlangt u. a. Pläne für Misch- und Regenwasser in großen Städten; Deutschland hat die Umsetzung am 10.12.2026 vorerst ausgesetzt <a class="src" href="#q24">[24]</a>. Eine Reform der Abwasserabgabe wird diskutiert, ist aber nicht beschlossen <a class="src" href="#q25">[25]</a>. Dresden begründet steigende Gebühren mit 630 Mio. € Investitionen bis 2038. Trend: steigend, Entsiegelung wird belohnt. Für die Rechnung: Bei 18 m² bleibt es auch bei einer Verdopplung ein Betrag von 10–60 € im Jahr.</p></div></details>
+
+  <details><summary>Versicherung und Pflichten als Eigentümer <span class="sure s-mi">wahrscheinlich</span></summary><div class="dbody">
+    <p>Für vermietete Garagen ist eine <b>Haus- und Grundbesitzerhaftpflicht</b> sinnvoll; die Privathaftpflicht deckt fremdvermietete Garagen oft nicht oder nur bis zu einer Anzahl – ein Urteil zeigt eine Lücke <a class="src" href="#q44">[44]</a>. Günstige Tarife beginnen bei rund 40 € im Jahr <a class="src" href="#q43">[43]</a>. Als Eigentümer haftest du für Dach, Dachrinne und herabfallende Teile (Verkehrssicherungspflicht).</p></div></details>
+</section>
+
+<!-- ============ MIETE ============ -->
+<section id="miete">
+  <span class="tag">Der stärkste Hebel</span>
+  <h2>Wie viel Miete ist drin – und wie erhöht man sie?</h2>
+  <p class="intro">Garagenmiete ist keine Wohnungsmiete: Es gibt keine Kappungsgrenze und keinen Mietspiegel. Wer eine Garage für 40 € vermietet, wo der Markt 70 € zahlt, verschenkt jedes Jahr Geld – und der Mieter weiß das meist.</p>
+  <div class="fig">
+    <h3>Deine Miete im Vergleich zu aktuellen Angeboten</h3>
+    <p class="sub">Balken: Spanne der Mietangebote für Einzelgaragen in der Gegend (Stichprobe Kleinanzeigen, 11.12.2026) <a class="src" href="#q47">[47]</a>. Punkt: deine Miete. Die Spanne gehört zum „Marktpreis“-Feld der Garage.</p>
+    <svg id="cRent" viewBox="0 0 720 300"></svg>
+    <p class="small muted" id="rentPot"></p>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>So geht eine Erhöhung rechtlich</h3>
+      <ul>
+        <li><b>Mit Klausel im Vertrag</b> (z. B. „jährliche Anpassung“): einfach schriftlich ankündigen.</li>
+        <li><b>Ohne Klausel:</b> Neues Angebot schicken und – falls nötig – den alten Vertrag fristgerecht kündigen (<button class="fw" data-fw="aenderung">Änderungskündigung</button>): bis zum 3. Werktag eines Monats zum Ende des übernächsten Monats <a class="src" href="#q9">[9]</a>.</li>
+        <li>Es gibt <b>keine gesetzliche Grenze</b>, weder in der Höhe noch in der Häufigkeit <a class="src" href="#q45">[45]</a>.</li>
+        <li>Wichtig ist dein Verhältnis zum Mieter: zuverlässige Mieter sind viel wert.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>So gehen erfahrene Vermieter vor</h3>
+      <ul>
+        <li><b>Begründen:</b> Die Pachterhöhung ist ein guter, nachvollziehbarer Anlass („Pacht +60 € → Miete +5 € im Monat“).</li>
+        <li><b>In Schritten:</b> 5–10 € pro Schritt bleiben meist ohne Kündigung; große Sprünge eher nicht <span class="sure s-lo">Praxiswert</span>. Lieber jährlich wenig als selten viel.</li>
+        <li><b>Für Neumieter</b> direkt den Marktpreis verlangen.</li>
+        <li><b>Gegenleistung anbieten:</b> z. B. einen festen Preis für 2 Jahre.</li>
+        <li><b>Rechne mit Leerstand:</b> Ein Monat leer kostet bei 70 € Miete weniger, als ein Jahr 30 € unter Markt.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EHRENAMT ============ -->
+<section id="ehrenamt">
+  <span class="tag">Vorstand im Garagenhof</span>
+  <h2>Ehrenamt: lohnt sich das?</h2>
+  <p class="intro">Wer im Vorstand eines Garagenhofs sitzt, bekommt eine Aufwandsentschädigung – angehoben von 5 € auf 10 € pro Stunde. Das ist weniger als der Mindestlohn (13,90 € seit 2026, 14,60 € ab 2027) <a class="src" href="#q15">[15]</a>. Der eigentliche Wert liegt woanders.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Vorteile</h3><ul>
+      <li><b>Mitreden</b> bei Pacht-Verhandlungen, Umlagen, Waschplatz-Preisen und Investitionen.</li>
+      <li><b>Früh informiert</b> über Kündigungen, Verkaufspläne des Eigentümers, frei werdende Garagen (auch günstige Zukäufe).</li>
+      <li><b>Gemeinschaft</b> und ein ordentlicher Hof halten die Garagen vermietbar.</li>
+      <li>Schutz: Wer höchstens 3.300 € im Jahr bekommt, haftet dem Verein gegenüber nur bei Vorsatz oder grober Fahrlässigkeit (§ 31a BGB) <a class="src" href="#q11">[11]</a>.</li></ul></div>
+    <div class="card"><h3>Nachteile</h3><ul>
+      <li><b>Zeit:</b> Versammlungen, Abrechnungen, Streit schlichten, Erbfälle, Kontrollen.</li>
+      <li><b>10 €/h liegt unter Mindestlohn</b> – „lohnt“ sich also nur, wenn man es gern macht oder den Einfluss schätzt.</li>
+      <li><b>Steuer:</b> Die Ehrenamtspauschale (960 € seit 2026) gilt nur für <b>gemeinnützige</b> Vereine – ein Garagenverein ist das meist nicht. Dann ist die Entschädigung steuerpflichtig (Freigrenze nur 256 € im Jahr) <a class="src" href="#q13">[13]</a>.</li>
+      <li>Ein Stundensatz, der wie Lohn aussieht, kann als Arbeitsverhältnis gewertet werden (dann Minijob-Regeln) <a class="src" href="#q14">[14]</a>.</li>
+      <li>Bei nicht eingetragener Gemeinschaft (GbR): <b>persönliche Haftung</b> <a class="src" href="#q12">[12]</a>.</li></ul></div>
+  </div>
+  <div class="fig">
+    <h3>Ehrenamt in Zahlen (mit deinen Werten)</h3>
+    <ul class="calcsteps" id="ehrenCalc"></ul>
+    <p class="small muted">Das Amt ist eine eigene Entscheidung: Man kann die Garagen behalten und das Amt abgeben. Deshalb rechnet der Rechner es standardmäßig <b>nicht</b> mit ein. Wer es mitrechnen will (weil das Amt mit dem Verkauf endet), schaltet es bei den Annahmen ein.</p>
+  </div>
+
+  <div class="fig">
+    <h3>„Bei einer 20-Stunden-Stelle sind die Mieteinnahmen schon was wert“ – stimmt das?</h3>
+    <div class="grid g2" id="jobCompare"></div>
+  </div>
+
+  <details><summary>Waschplatz und andere Gemeinschaftsanlagen</summary><div class="dbody">
+    <p>Waschplätze, Strom, Wasser, Beleuchtung und Wege kosten den Hof Geld – das kommt über Umlagen zurück. Steigt der Preis für die eigene Nutzung (berichtet: von 2 € auf 9 € je Nutzung), ist der Vorteil gegenüber einer Waschanlage weitgehend weg. Für die Entscheidung zählt: Die Umlage bleibt, auch wenn man den Platz nicht nutzt. Trag sie bei jeder Garage unter „Umlagen“ ein.</p></div></details>
+</section>
+
+<!-- ============ VERKAUFEN ============ -->
+<section id="verkaufen">
+  <span class="tag">Falls verkaufen</span>
+  <h2>Was bekommt man – und wie verkauft man am besten?</h2>
+  <p class="intro">Der angenommene Erlös von 2.500 € je Garage ist eher vorsichtig. Aktuelle Angebote für Pachtgaragen liegen in Riesa bei 2.900–5.150 €, in Pirna bei 4.000–7.000 € und in Dresden bei 6.500–9.500 € – allerdings sind das Wunschpreise, oft mit „VB“ und schon reduziert <a class="src" href="#q47">[47]</a>.</p>
+  <div class="fig">
+    <h3>Angebotspreise für Pachtgaragen (Stichprobe 11.12.2026)</h3>
+    <p class="sub">Jeder Punkt ist eine Anzeige. Die Linie zeigt den Wert, mit dem der Rechner im Mittel rechnet. Gesuche („kaufe Garage“) liegen oft bei 2.000 € VB.</p>
+    <svg id="cPrices" viewBox="0 0 720 260"></svg>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Faustregel für den Preis</h3>
+      <p>Käufer rechnen in <b>Jahresmieten</b> (<button class="fw" data-fw="faktor">Kaufpreisfaktor</button>). Die Angebote liegen bei etwa <b>4,5–7 Jahresmieten</b> – das entspricht 14–22 % Bruttorendite, die Verkäufer bewusst bewerben („14 % Rendite“). Die hohe Rendite ist der Preis für das Kündigungsrisiko.</p>
+      <ul>
+        <li><b>Vermietet verkaufen</b> spricht Anleger an; leer verkaufen spricht Selbstnutzer an, die oft mehr zahlen.</li>
+        <li><b>Strom und Licht</b>, trockenes Dach und ein langer Pachtvertrag (z. B. „bis 2035, zweimal 5 Jahre Verlängerung“) heben den Preis deutlich.</li>
+        <li>Erst die Miete auf Marktniveau bringen, dann verkaufen – das erhöht den Wert für Anleger.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Verkaufen in 7 Schritten</h3>
+      <ol style="padding-left:1.2rem;color:var(--muted);margin:.3rem 0">
+        <li><b>Pachtvertrag und Satzung</b> lesen: Wer muss zustimmen? Altvertrag oder Neuvertrag? Manche Gemeinden verbieten den Weiterverkauf sogar ganz <a class="src" href="#q71">[71]</a>.</li>
+        <li><b>Den Mieter fragen</b> – er ist oft der beste Käufer (kennt die Garage, will sie behalten).</li>
+        <li><b>Im Hof fragen</b>: Aushang, Vorstand, Nachbarn. Viele suchen eine zweite Garage.</li>
+        <li><b>Anzeige</b> mit Fotos, Maßen, Strom, Pacht pro Jahr, Vertragslaufzeit, Mietstatus.</li>
+        <li><b>Schriftlicher Kaufvertrag</b> mit Zustimmung des Verpächters – üblich ist ein Dreiseitenvertrag: alter Nutzer raus, neuer rein <a class="src" href="#q69">[69]</a>. Ob ein Notar nötig ist, vorher beim Verpächter klären <span class="sure s-lo">ungeklärt</span>. Kaufpreis bei Übergabe, Fotos, Schlüssel- und Zählerstand ins Protokoll.</li>
+        <li><b>Eintritt in den Pachtvertrag</b> mit Verpächter bzw. Verein schriftlich regeln, Pacht anteilig abrechnen.</li>
+        <li><b>Mietvertrag übergeben</b>, den Mieter schriftlich informieren, Kaution weiterreichen.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="callout"><p><b>Steuer beachten:</b> Vermietete Garagen, die vor weniger als 10 Jahren gekauft wurden, können beim Verkauf steuerpflichtig sein – aber nur der <b>Gewinn</b> (Verkaufspreis minus Kaufpreis, abzüglich bereits genutzter Abschreibung), und nur, wenn alle Gewinne im Jahr zusammen 1.000 € erreichen <a class="src" href="#q16">[16]</a>. Teure Garagen mit Verlust und billige mit Gewinn im selben Jahr zu verkaufen, kann den Gewinn ausgleichen. Der Rechner schätzt das mit „Kaufjahr“ grob ab.</p></div>
+  <details><summary>Einzeln oder als Paket?</summary><div class="dbody"><p>Einzeln bringt meist mehr Geld, weil Selbstnutzer mehr zahlen als Anleger. Ein Paket geht schneller und an einen Käufer (es gibt Anleger, die „Garagenpakete“ suchen), kostet aber einen Abschlag. Mittelweg: zuerst die schwächsten Garagen (siehe Tabelle „Jede Garage einzeln“) einzeln verkaufen, die starken behalten.</p></div></details>
+</section>
+
+<!-- ============ GELD DANACH ============ -->
+<section id="danach">
+  <span class="tag">Keine Empfehlung – nur ein ehrlicher Überblick</span>
+  <h2>Und wenn das Geld da ist?</h2>
+  <p class="intro">Was man mit dem Erlös macht, hängt von der eigenen Lage ab. Hier die üblichen Möglichkeiten mit aktuellen Zahlen (Dezember 2026) – nüchtern, mit Chancen und Haken. Für eine persönliche Beratung: Verbraucherzentrale (Honorarberatung).</p>
+  <div class="fig">
+    <h3>Was aus deinem Verkaufserlös in 10 Jahren werden könnte</h3>
+    <p class="sub">Vor Steuern. Die Garagen-Linie ist der erwartete Wert aus dem Rechner. Beim ETF zeigt die Fläche die Spanne zwischen schwachen (4 %) und guten (8 %) Jahren – ein Absturz um 50 % zwischendurch ist möglich <a class="src" href="#q36">[36]</a>.</p>
+    <svg id="cMoney" viewBox="0 0 720 320"></svg>
+  </div>
+  <div class="scroll"><table class="t" id="moneyTable">
+    <tr><th>Möglichkeit</th><th class="r">Ertrag (Dez. 2026)</th><th>Sicherheit</th><th>Verfügbar</th><th>Was man wissen sollte</th></tr>
+    <tr><td><b>Notgroschen</b> auf Tagesgeld</td><td class="r">Ø 2,2 %</td><td><span class="pill p-g">sehr hoch</span></td><td>täglich</td><td>Viele raten zu 3–6 Nettomonatsgehältern als Reserve <a class="src" href="#q37">[37]</a>. Lockzinsen gelten nur befristet <a class="src" href="#q32">[32]</a>.</td></tr>
+    <tr><td><b>Schulden tilgen</b></td><td class="r">= gesparter Zins</td><td><span class="pill p-g">sehr hoch</span></td><td>weg</td><td>Bei Dispo oder Ratenkredit (oft 7–12 %) bringt nichts so sicher so viel. Bei Baukrediten Sondertilgungsrecht und Vorfälligkeitsentschädigung prüfen.</td></tr>
+    <tr><td><b>Festgeld</b> 1–5 Jahre</td><td class="r">3,6–3,9 % (Spitze)</td><td><span class="pill p-g">hoch</span></td><td>erst am Ende</td><td>Einlagensicherung 100.000 € je Bank <a class="src" href="#q33">[33]</a>.</td></tr>
+    <tr><td><b>Bundeswertpapiere</b></td><td class="r">≈ 3,1 % (10 J.)</td><td><span class="pill p-g">sehr hoch</span></td><td>börsentäglich</td><td>Rendite nur sicher bei Halten bis zum Ende; Kurs schwankt zwischendurch <a class="src" href="#q38">[38]</a>.</td></tr>
+    <tr><td><b>Breit gestreuter ETF</b> (z. B. Welt-Index)</td><td class="r">langfristig 6–8 % (nicht garantiert)</td><td><span class="pill p-y">schwankend</span></td><td>börsentäglich</td><td>Seit 1970 im Schnitt rund 7,7–8,5 % pro Jahr <a class="src" href="#q34">[34]</a>; vorsichtig planen viele mit 6 % <a class="src" href="#q35">[35]</a>. Rückschläge von –50 % und über 10 Jahre bis zur Erholung kamen vor <a class="src" href="#q36">[36]</a>. Nur für Geld, das lange liegen kann.</td></tr>
+    <tr><td><b>In sich selbst</b>: Bildung, Werkzeug, eigene Wohnung</td><td class="r">nicht in % messbar</td><td><span class="pill p-s">je nach Fall</span></td><td>–</td><td>Eine Weiterbildung, die mehr Gehalt bringt, kann alles andere schlagen; vermiedene Reparaturen sparen echtes Geld.</td></tr>
+    <tr><td><b>Andere Sachwerte</b> (Eigentumsgarage mit Grund, Stellplatz)</td><td class="r">je nach Kauf</td><td><span class="pill p-y">mittel</span></td><td>langsam</td><td>Nicht kündbar und mit Bodenwert – dafür Grunderwerbsteuer, Notar, oft Eigentümergemeinschaft und kleiner Markt.</td></tr>
+  </table></div>
+  <div class="callout moss"><p><b>Zum Einordnen:</b> Zinsen über 1.000 € im Jahr (Sparer-Pauschbetrag, Verheiratete 2.000 €) kosten 25 % Abgeltungsteuer plus Soli. Bei 15.000 € zu 3,5 % sind das 525 € Zinsen im Jahr – steuerfrei, wenn der Pauschbetrag nicht schon anderweitig ausgeschöpft ist. Die Inflation lag im November 2026 bei 2,6 % <a class="src" href="#q31">[31]</a>: Real bleibt beim Tagesgeld also fast nichts übrig.</p></div>
+</section>
+
+<!-- ============ TRENDS ============ -->
+<section id="trend">
+  <span class="tag">Blick nach vorn und über den Zaun</span>
+  <h2>Trends: Werden Garagen knapp – oder abgerissen?</h2>
+  <p class="intro" id="trendIntro">Zwei Kräfte ziehen in entgegengesetzte Richtungen: Wohnraum wird knapper und kleiner, Stauraum gefragter – gleichzeitig sind Garagenhöfe die einfachste Baulandreserve der Städte.</p>
+  <div class="grid g3" id="trendCards">
+    <div class="card"><span class="pill p-g">spricht fürs Behalten</span><h3>Mieten für Stellplätze steigen</h3><p>Bundesweit kosten Stellplätze und Garagen im Schnitt 82,53 € im Monat – <b>28 % mehr als 2020</b> <a class="src" href="#q54">[54]</a>. In Pirna liegen Angebote bei 65–95 €, in Riesa bei 59–85 €, in Dresden im Mittel um 109 € <a class="src" href="#q47">[47]</a>.</p></div>
+    <div class="card"><span class="pill p-g">spricht fürs Behalten</span><h3>Garage als Lager ist unschlagbar günstig</h3><p>Self-Storage kostet in Deutschland im Schnitt ~25 € je m² und Monat, die Auslastung steigt <a class="src" href="#q62">[62]</a>. Eine 15-m²-Garage für 60 € kostet 4 € je m². Wer wenig Platz in der Wohnung hat, findet nichts Billigeres – die Nachfrage hängt also nicht nur am Auto. <span class="sure s-mi">Zusammenhang mit kleineren Wohnungen nicht belegt</span></p></div>
+    <div class="card"><span class="pill p-y">gemischt</span><h3>Weniger Menschen – aber noch mehr Autos</h3><p>Riesa schrumpft bis 2045 voraussichtlich um gut 20 % (29.400 → ~23.000), Pirna um ~10 % (40.100 → ~36.300) <a class="src" href="#q55">[55]</a><a class="src" href="#q56">[56]</a>. Das senkt den Baudruck (gut gegen Abriss), aber langfristig auch die Zahl der Mieter. Die Pkw-Dichte liegt in Sachsen bei 544 je 1.000 Einwohner und sinkt in den Großstädten leicht <a class="src" href="#q67">[67]</a>.</p></div>
+    <div class="card"><span class="pill p-r">spricht fürs Verkaufen</span><h3>Garagenhöfe werden Bauland</h3><p>Leipzig: Keiner der 227 städtischen Garagenstandorte hat „Bestandssicherheit“; an der Katzmannstraße weichen 199 Garagen einer Schule <a class="src" href="#q57">[57]</a><a class="src" href="#q58">[58]</a>. Dresden: mehrere Höfe für Wohnungsbau oder Ausgleichsflächen vorgesehen, teils vom Stadtrat gestoppt <a class="src" href="#q59">[59]</a>. Berlin, Neubrandenburg (96 von 132 Verträgen 2026 gekündigt), Templin, Waren: Kündigungswellen <a class="src" href="#q60">[60]</a><a class="src" href="#q61">[61]</a>.</p></div>
+    <div class="card"><span class="pill p-y">je nach Ort</span><h3>Wie hoch ist der Druck in der Gegend?</h3><ul>
+      <li><b>Riesa:</b> gering – die Stadt schrumpft, Wohnungen stehen leer. Im Brachflächenkonzept ist aber ein Garagenhof („Am Hang“) für Neuordnung vorgesehen <a class="src" href="#q70">[70]</a>.</li>
+      <li><b>Pirna:</b> mäßig – die Stadt hat 2025 die Pacht neu festgelegt (siehe unten) und im Programm „Soziale Stadt“ auf dem Sonnenstein früher den Rückbau alter Garagen erwogen <span class="sure s-mi">ältere Quelle</span>.</li>
+      <li><b>Dresden:</b> am höchsten – Flächen für Schulen, Grün und Wohnen sind knapp.</li></ul><p class="small">Eigene Einschätzung aus Bevölkerungsprognosen und bekannten Fällen.</p></div>
+    <div class="card"><span class="pill p-s">Blick ins Ausland</span><h3>England und Tschechien</h3><p>In <b>London</b> standen 2016 41 % der rund 53.600 Garagen der Bezirke leer oder verfielen; Kommunen wie Thurrock bauen darauf Sozialwohnungen <a class="src" href="#q63">[63]</a><a class="src" href="#q64">[64]</a>. <b>Brno</b> kauft 126 Garagen auf und reißt sie für ein Neubaugebiet ab <a class="src" href="#q65">[65]</a>. In den <b>Niederlanden</b> sind Garagen <i>mit</i> Grundstück eine eigene Anlageklasse (Mieten bis 350 €) <a class="src" href="#q72">[72]</a>. Lehre: Wo Garagen leer stehen oder Wohnraum fehlt, sehen öffentliche Eigentümer vor allem Bauland.</p></div>
+    <div class="card"><span class="pill p-y">langsam wirkend</span><h3>E-Autos brauchen Strom in der Garage</h3><p>Reine E-Autos sind erst 4,1 % aller Pkw (Anfang 2026) <a class="src" href="#q66">[66]</a>, geladen wird aber meist zu Hause. Garagen ohne Strom verlieren dadurch langfristig an Wert als Stellplatz, nicht als Lager. Ein gemeinsamer Anschluss scheitert im Garagenhof oft an Vertrags- und Eigentumsfragen <a class="src" href="#q68">[68]</a>.</p></div>
+    <div class="card"><span class="pill p-y">neu für Pirna</span><h3>Pirna hat die Pacht 2025 festgelegt</h3><p>Für Garagen auf städtischem Grund gilt seit dem Stadtratsbeschluss vom 03.06.2025: <b>200 € je Garage und Jahr bis Ende 2028, ab 2029 220 €</b>, jeweils plus 30 € Nebenkostenpauschale (darin die Grundsteuer). Wer nicht zustimmte, bekam die Kündigung <a class="src" href="#q53">[53]</a>. 2015 waren es noch 100 € – <b>Verdopplung in zehn Jahren</b>. Ob eine Garage auf städtischem Grund steht, steht im Vertrag; Goes gehört zur Gemeinde Dohma, dort gilt der Beschluss nicht.</p></div>
+  </div>
+  <div class="callout brick"><p><b>Was das für die Entscheidung heißt:</b> Die Nachfrage nach Garagen ist robust und die Mieten steigen – das spricht fürs Behalten, <b>solange der Pachtvertrag hält</b>. Seit 2023 kann eine Kündigung aber statt eines Erlöses Abrisskosten bringen. Deshalb gilt die Faustregel: Wo eine Kündigung oder Neuordnung absehbar wird, lieber <b>vorher</b> verkaufen.</p></div>
+</section>
+
+<!-- ============ CHECKLISTE ============ -->
+<section id="check">
+  <span class="tag">Nächste Schritte</span>
+  <h2>Checkliste vor der Entscheidung</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Diese Woche klären</h3><ul>
+      <li>☐ Alle 6 Pachtverträge heraussuchen: Altvertrag (vor 1990) oder Neuvertrag? Abrissklausel? Kündigungsfrist?</li>
+      <li>☐ Beim Verpächter fragen: Für welche Höfe kommt die Erhöhung? Wie viel davon ist Grundsteuer? Ist bei der 5-Jahres-Festschreibung auch die <b>Laufzeit</b> fest?</li>
+      <li>☐ Gibt es Pläne für die Grundstücke (Bebauungsplan, Stadtentwicklungskonzept, Verkauf)? Beim Stadtplanungsamt nachfragen.</li>
+      <li>☐ Ist die Gemeinschaft ein eingetragener Verein oder eine GbR?</li>
+      <li>☐ Versicherung prüfen: Deckt die Haftpflicht vermietete Garagen?</li></ul></div>
+    <div class="card"><h3>Dann entscheiden</h3><ul>
+      <li>☐ Mieten anpassen, wo sie deutlich unter Markt liegen – dann neu rechnen.</li>
+      <li>☐ Mit der Tabelle „Jede Garage einzeln“ die schwächsten Garagen bestimmen.</li>
+      <li>☐ Den Mietern dieser Garagen ein Kaufangebot machen.</li>
+      <li>☐ Kaufjahr und Gewinn je Garage notieren (10-Jahres-Frist!).</li>
+      <li>☐ Vor dem Verkauf klären: Was passiert mit dem Erlös? (Notgroschen? Schulden?)</li>
+      <li>☐ Ehrenamt: Wo will ich mitreden, wo nicht?</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ QUELLEN ============ -->
+<section id="quellen">
+  <span class="tag">Belege</span>
+  <h2>Quellen</h2>
+  <p class="intro">Recherchiert im Dezember 2026 – Gesetzestexte, Urteile, Gebührensatzungen, amtliche Statistik, Verbraucher- und Fachportale sowie eine eigene Auswertung von Kleinanzeigen. Sicherheitsangaben im Text: <span class="sure s-hi">sicher</span> <span class="sure s-mi">wahrscheinlich</span> <span class="sure s-lo">unsicher/Schätzung</span>.</p>
+  <ol class="quellen" id="qlist"></ol>
+</section>
+</main>
+
+<footer>
+  Entscheidungshilfe auf dem Playground · erstellt mit Claude · Stand 11.12.2026 · Keine Rechts-, Steuer- oder Anlageberatung. Alle Eingaben bleiben im eigenen Browser (localStorage); es werden keine Daten übertragen.
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   Daten
+   ============================================================ */
+const SOURCES = [
+ ["SchuldRAnpG § 11 – Eigentumsübergang","https://www.gesetze-im-internet.de/schuldranpg/__11.html"],
+ ["SchuldRAnpG § 12 – Entschädigung","https://www.gesetze-im-internet.de/schuldranpg/__12.html"],
+ ["SchuldRAnpG § 15 – Abrisskosten","https://www.gesetze-im-internet.de/schuldranpg/__15.html"],
+ ["SchuldRAnpG § 23 – Kündigungsschutzfristen","https://www.gesetze-im-internet.de/schuldranpg/__23.html"],
+ ["BGH XII ZR 161/13 – Entschädigung bei Abriss","https://lexetius.com/2014,1384"],
+ ["Schütze Natusch Klein, Bautzen: DDR-Garagen auf fremdem Grund (2026)","https://www.fachanwalt-bautzen.de/ddr-garagen-auf-fremden-grund.html"],
+ ["Nordkurier: Wann wird für Garagen und Bungalows eine Entschädigung fällig (12.03.2025)","https://www.nordkurier.de/regional/mecklenburg-vorpommern/wann-wird-fuer-garagen-und-bungalows-eine-entschaedigung-faellig-3341874"],
+ ["BVB/Freie Wähler Landtag Brandenburg: Bilanz DDR-Garagen (2024)","https://www.bvb-fw-landtag.de/2024/07/18/bilanz-ddr-garagen/"],
+ ["BGB § 580a – Kündigungsfristen","https://www.gesetze-im-internet.de/bgb/__580a.html"],
+ ["BGB § 584 – Kündigungsfrist Pacht","https://www.gesetze-im-internet.de/bgb/__584.html"],
+ ["BGB § 31a – Haftung von Vorständen","https://www.gesetze-im-internet.de/bgb/__31a.html"],
+ ["BGB § 721 – Haftung der Gesellschafter (GbR)","https://www.gesetze-im-internet.de/bgb/__721.html"],
+ ["Lohnsteuer kompakt: Übungsleiterfreibetrag und Ehrenamtspauschale 2026","https://www.lohnsteuer-kompakt.de/steuerwissen/uebungsleiterfreibetrag-und-ehrenamtspauschale-2026-neue-steuerfreie-hoechstbetraege"],
+ ["Haufe: Ehrenamtliche Mitarbeiter – arbeitsrechtliche Einschätzung","https://www.haufe.de/personal/arbeitsrecht/ehrenamtliche-mitarbeiter-arbeitsrechtliche-einschaetzung_76_378832.html"],
+ ["Bundesregierung: Mindestlohn steigt","https://www.bundesregierung.de/breg-de/aktuelles/mindestlohn-steigt-2391010"],
+ ["BFH IX R 22/21 – Gebäude auf fremdem Grund, § 23 EStG","https://www.bundesfinanzhof.de/en/entscheidungen/entscheidungen-online/decision-detail/STRE202210220/"],
+ ["UStG § 19 – Kleinunternehmer","https://www.gesetze-im-internet.de/ustg_1980/__19.html"],
+ ["VLH: Garage vermieten – Vorsicht Steuerfalle","https://www.vlh.de/wohnen-vermieten/vermietung/garage-vermieten-vorsicht-steuerfalle.html"],
+ ["Stadt Borna: Neue Berechnung der Grundsteuer für Garagen","https://www.borna.de/Pressemitteilungen/Neue-Berechnung-der-Grundsteuer-fuer-Garagen-und-Lauben-auf-staedtischem-Grund-und-Boden.html"],
+ ["Nordkurier: Garagenpacht in Mirow verdreifacht sich","https://www.nordkurier.de/regional/neustrelitz/anwohner-empoert-garagenpacht-in-mirow-verdreifacht-sich-2659976"],
+ ["Landeshauptstadt Dresden: Abwassergebühren 2026","https://www.dresden.de/de/rathaus/aktuelles/pressemitteilungen/04/pm_046.php"],
+ ["Stadtwerke Pirna: Preisblatt 2025","https://www.stadtwerke-pirna.de/de/Kopfnavigation/Downloads/20250101-AEB-A-Anlage-5-Preisblatt-Allgemeine-Preise-2025.pdf"],
+ ["Stadt Riesa: Abwassergebührensatzung","https://riesa.de/media/default/8_Satzungen_Verordnungen/Abwassergebuehrensatzung_02.pdf"],
+ ["Ärzteblatt: Umsetzung der Kommunalabwasserrichtlinie ausgesetzt (10.12.2026)","https://www.aerzteblatt.de/news/bundesumweltministerium-setzt-umsetzung-europaischer-kommunalabwasserrichtlinie-aus-425d3ca1-54dc-47dc-85aa-5cb4ad5dfa2a"],
+ ["DWA: Kurzgutachten Abwasserabgabe und Kommunalabwasserrichtlinie (2025)","https://de.dwa.de/files/_media/content/01_DIE_DWA/Politikinformationen/Stellungnahmen/Abwasserabgabe%20Umsetzung%20KARL%20Kurzgutachten%20Dr.%20Schulz%20April%202025.pdf"],
+ ["Sächsische Garagen- und Stellplatzverordnung (REVOSax)","https://www.revosax.sachsen.de/vorschrift/12067-Saechsische-Garagen-und-Stellplatzverordnung"],
+ ["ImmoWertV Anlage 3 – Bewirtschaftungskosten","https://www.gesetze-im-internet.de/immowertv_2022/anlage_3.html"],
+ ["ImmoWertV Anlage 1 – Gesamtnutzungsdauer","https://www.gesetze-im-internet.de/immowertv_2022/anlage_1.html"],
+ ["ImmoWertV § 34 – Barwertfaktoren","https://www.gesetze-im-internet.de/immowertv_2022/__34.html"],
+ ["EZB: Geldpolitische Beschlüsse 29.10.2026","https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.de.html"],
+ ["Destatis: Inflationsrate November 2026","https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/11/PD26_417_611.html"],
+ ["Tagesgeldvergleich.net: Durchschnittszins","https://www.tagesgeldvergleich.net/index.html"],
+ ["biallo: Festgeldzinsen (Dez. 2026)","https://www.biallo.de/festgeld/news/pbb-direkt-hebt-festgeldzinsen-an-und-fuehrt-bei-zwei-laufzeiten/"],
+ ["Stiftung Warentest: MSCI World Index","https://www.test.de/MSCI-World-Index-5886867-0/"],
+ ["Finanztip: Nur noch 6 % ETF-Rendite","https://www.finanztip.de/daily/nur-noch-6-etf-rendite-warum-du-vorsichtiger-rechnen-solltest/"],
+ ["Finanztip: Die Einbrüche des MSCI World","https://www.finanztip.de/daily/msci-world-im-minus-diese-einbrueche-waren-viel-schlimmer/"],
+ ["Finanztip: Der richtige Notgroschen","https://www.finanztip.de/daily/web/der-richtige-notgroschen-fuer-deine-situation/"],
+ ["Finanzagentur: Bundeswertpapiere für Privatanleger","https://www.deutsche-finanzagentur.de/de/private-anleger/bundeswertpapiere/bundesschatzanweisungen"],
+ ["biallo: Garagen als Geldanlage","https://www.biallo.de/bauen/news/garagen-als-geldanlage/"],
+ ["hausjournal: Garagendach abdichten – Kosten","https://www.hausjournal.net/garagendach-abdichten-kosten"],
+ ["aroundhome: Garagentor-Kosten","https://www.aroundhome.de/garage/garagentore/kosten/"],
+ ["selbst.de: Entrümpeln – Kosten","https://www.selbst.de/entruempeln-kosten-was-kostet-eine-entruempelung-50997.html"],
+ ["Stiftung Warentest: Haus- und Grundbesitzerhaftpflicht","https://www.test.de/Haus-und-Grundbesitzerhaftpflicht-Schutz-ab-30-Euro-4320822-4320830/"],
+ ["anwaltonline: Urteil Garagenvermietung und Privathaftpflicht","https://www.anwaltonline.com/mietrecht/urteile/30458/"],
+ ["ImmoScout24: Garage vermieten","https://www.immobilienscout24.de/wissen/vermieten/garage-vermieten.html"],
+ ["Deutsche Rentenversicherung: Minijob- und Midijob-Grenzen 2026","https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2026/260223-minijob-midijob-verdienstgrenzen-steigen"],
+ ["Eigene Stichprobe Kleinanzeigen „Garage“ Dresden/Pirna/Riesa, 11.12.2026 (ca. 60 Anzeigen)","https://www.kleinanzeigen.de/s-garage-lagerraum/garage-pirna/k0c197"],
+ ["Strunz-Alter: Beendigung von Garagennutzungsverträgen","https://www.strunz-alter.de/themenpool/uebersicht-ueber-die-beendigung-von-garagennutzungsvertraegen/"],
+ ["Juraforum: Erbe ausschlagen – Wohnung räumen","https://www.juraforum.de/lexikon/erbe-ausschlagen-wohnung-raeumen"],
+ ["ZDF heute: Herrenlose Immobilien in Sachsen","https://www.zdfheute.de/politik/deutschland/erbe-ausschlagen-immobilien-sachsen-ostdeutschland-100.html"],
+ ["BGH V ZR 52/16 – Scheinbestandteil","https://rewis.io/urteile/urteil/icq-07-04-2017-v-zr-5216/"],
+ ["Stadt Delitzsch: Anpassung der Garagen-Nutzungsverträge","https://www.delitzsch.de/portal/meldungen/information-zur-anpassung-der-nutzungsvertraege-von-garagengrundstuecken-900002206-27640.html"],
+ ["Pirnaer Anzeiger 12/2025: Stadtratsbeschluss Garagenpacht (03.06.2025)","https://www.pirna.de/fileadmin/user_upload/1_Stadtinfo/1-4-presse/1-4-1-amtsblatt/2025/anzeiger-amtsblatt-pirna-2025_ausgabe-12.pdf"],
+ ["ImmoScout24 via Presseportal: Private Parkplätze werden teurer (22.07.2026)","https://www.presseportal.de/pm/31321/6319060"],
+ ["9. Bevölkerungsvorausberechnung Sachsen: Riesa","https://bevoelkerungsmonitor.sachsen.de/download/RBV%20Gemeinden/rbv_gemeinde_riesa-stadt.pdf"],
+ ["9. Bevölkerungsvorausberechnung Sachsen: Pirna","https://bevoelkerungsmonitor.sachsen.de/download/RBV%20Gemeinden/rbv_gemeinde_pirna-stadt.pdf"],
+ ["L-IZ: Garagen Katzmannstraße weichen einer Oberschule (30.09.2025)","https://www.l-iz.de/politik/brennpunkt/2025/09/der-stadtrat-tagte-garagenbesitzer-katzmannstrasse-stellplatz-635131"],
+ ["L-IZ: Garagengemeinschaften müssen räumen (16.02.2022)","https://www.l-iz.de/politik/leipzig/2022/02/der-stadtrat-tagte-einige-garagengemeinschaften-werden-ihren-standort-noch-raeumen-muessen-stadtrat-434004"],
+ ["BSW Dresden: 1:0 für die Garagen (Zschonergrundstraße, 12/2025)","https://bsw-vg-dresden.de/eins-zu-null-fuer-die-garagen/"],
+ ["Rosa-Luxemburg-Stiftung: Blühende Garagenlandschaften (29.09.2025)","https://www.rosalux.de/news/id/53815/bluehende-garagenlandschaften"],
+ ["Nordkurier: Kündigungen in Serie in Neubrandenburg (2026)","https://www.nordkurier.de/regional/neubrandenburg/ploetzliche-kuendigungen-in-serie-ddr-bauten-im-visier-anwohner-fuerchten-geheime-umbauplaene-4131728"],
+ ["CBRE: Self-Storage in Deutschland wächst weiter (2026)","https://www.cbre.de/press-releases/self-storage-in-deutschland-waechst-weiter"],
+ ["LocalGov: London councils sitting on 22,000 empty garages","https://www.localgov.co.uk/London-councils-sitting-on-22000-empty-garages-finds-research/42374"],
+ ["Thurrock Council: Garagen werden zu Sozialwohnungen (10/2024)","https://www.thurrock.gov.uk/news/housing/affordable-housing-schemes-to-transform-run-down-garages"],
+ ["Archiweb: Brno kauft und reißt 126 Garagen ab","https://www.archiweb.cz/en/news/ze-zluteho-kopce-v-brne-zmizi-garaze-mesto-je-koupi-a-zboura"],
+ ["electrive: Über zwei Millionen E-Autos in Deutschland (27.02.2026)","https://www.electrive.net/2026/02/27/endlich-ueber-zwei-millionen-elektroautos-auf-deutschen-strassen/"],
+ ["Statistisches Landesamt Sachsen: Pkw-Dichte 2026","https://www.statistik.sachsen.de/download/presse-2026/mi_statistik-sachsen-100-2026_pkw-dichte-2026.pdf"],
+ ["Stadt Nürnberg: Leitfaden Ladeinfrastruktur in Garagenhöfen","https://www.nuernberg.de/imperia/md/klima/dokumente/leitfaden_e_ladeinfrastruktur_garagenhoefe.pdf"],
+ ["dahag: Garagenverkauf – wie muss der Kaufvertrag gestaltet sein","https://www.dahag.de/c/ebs/zivilrecht/garagenverkauf-wie-muss-der-kaufvertrag-gestaltet-sein-5494"],
+ ["Stadt Riesa: Brachflächenkonzept (Fortschreibung 01/2023)","https://riesa.de/media/default/1_Rathaus/6_Stadtentwicklung/Fachkonzepte/Brachflaechenkonzept.pdf"],
+ ["Stadt Bad Langensalza: Garagen 2024","https://badlangensalza.de/storage/sites/2/2024/04/Garagen_Veroeffentlichung_2024.pdf"],
+ ["trade.nl: Garageboxen als Investment (2026)","https://trade.nl/vastgoed/investeren/garageboxen/"]
+];
+
+const GLOSS = {
+ sunk:["Versunkene Kosten (Sunk Costs)","Geld, das schon ausgegeben ist und nicht zurückkommt – egal, wie man sich jetzt entscheidet. Kluge Entscheidungen schauen nur nach vorn."],
+ npv:["Kapitalwert (Barwert, NPV)","Alle künftigen Einnahmen und Ausgaben werden auf heute umgerechnet: 100 € in 5 Jahren sind heute weniger wert als 100 € sofort, weil man das Geld bis dahin hätte anlegen können. So lassen sich „Miete über Jahre“ und „Geld sofort“ fair vergleichen."],
+ mc:["Monte-Carlo-Simulation","Der Computer spielt die Zukunft tausendmal mit Zufall durch: mal wird gekündigt, mal geht das Dach kaputt, mal zahlt ein Mieter nicht. Am Ende sieht man, wie oft welches Ergebnis herauskommt – nicht nur einen Durchschnitt."],
+ tornado:["Tornado-Diagramm","Zeigt, welche Annahme das Ergebnis am stärksten verschiebt. Oben stehen die wichtigsten Stellschrauben – dort lohnt es sich, genau nachzufragen."],
+ gbr:["GbR (Gesellschaft bürgerlichen Rechts)","Entsteht, wenn sich Leute für einen gemeinsamen Zweck zusammentun, ohne einen Verein einzutragen. Jedes Mitglied haftet dann mit seinem ganzen Privatvermögen für die Schulden der Gemeinschaft."],
+ aenderung:["Änderungskündigung","Man kündigt den alten Vertrag und bietet gleichzeitig einen neuen mit höherer Miete an. Nimmt der Mieter an, läuft alles weiter; sonst endet der Vertrag."],
+ faktor:["Kaufpreisfaktor (Vervielfältiger)","Kaufpreis geteilt durch die Jahresmiete: Wie viele Jahre Miete zahlt der Käufer? Bei Aktien heißt das Gegenstück Kurs-Gewinn-Verhältnis. Faktor 5 heißt: 20 % Bruttorendite."],
+ zins:["Kalkulationszins","Der Zins, den das Geld anderswo bringen würde – hier: was der Verkaufserlös als Festgeld o. ä. abwerfen würde. Je höher er ist, desto attraktiver wird Verkaufen."],
+ kuend:["Kündigungsrisiko pro Jahr","Die Wahrscheinlichkeit, dass der Pachtvertrag eines Hofs in einem bestimmten Jahr endet. 2 % pro Jahr heißt: über 10 Jahre etwa 18 % Wahrscheinlichkeit."]
+};
+
+/* Marktdaten aus der Stichprobe */
+const MARKET_RENT = {Riesa:[49,85],Pirna:[65,95],Sonnenstein:[70,85],Dresden:[60,120]};
+const MARKET_PRICES = [
+ ["Riesa",2900],["Riesa",3299],["Riesa",3450],["Riesa",3500],["Riesa",3990],["Riesa",5150],
+ ["Pirna",4000],["Pirna",5000],["Pirna",7000],
+ ["Dresden",6500],["Dresden",9500]
+];
+
+const DEF_G = [
+ {name:"Riesa 1",hof:"Riesa A",miete:50,markt:60,pacht:230,plus:60,uml:25,kauf:2000,verk:2500,km:65,fahrten:1,vorstand:false,vertrag:"unklar",lat:51.3075,lon:13.2930},
+ {name:"Riesa 2",hof:"Riesa B",miete:50,markt:60,pacht:230,plus:60,uml:25,kauf:2000,verk:2500,km:65,fahrten:1,vorstand:false,vertrag:"unklar",lat:51.2990,lon:13.3120},
+ {name:"Pirna-Sonnenstein",hof:"Sonnenstein",miete:40,markt:75,pacht:230,plus:60,uml:30,kauf:1200,verk:2500,km:2,fahrten:4,vorstand:true,vertrag:"unklar",lat:50.9569,lon:13.9514},
+ {name:"Goes (Dohma)",hof:"Goes",miete:65,markt:75,pacht:230,plus:60,uml:30,kauf:4000,verk:2500,km:4,fahrten:4,vorstand:true,vertrag:"unklar",lat:50.9310,lon:13.9500},
+ {name:"Borsbergblick",hof:"Borsbergblick",miete:60,markt:80,pacht:230,plus:60,uml:30,kauf:3000,verk:2500,km:3,fahrten:3,vorstand:false,vertrag:"unklar",lat:50.9673,lon:13.9240},
+ {name:"Herder-Halle",hof:"Herder-Halle",miete:50,markt:75,pacht:230,plus:60,uml:30,kauf:2500,verk:2500,km:3,fahrten:3,vorstand:false,vertrag:"unklar",lat:50.9734,lon:13.9298}
+];
+const DEF_START = {lat:50.9620,lon:13.9400};
+const COLORS = ["#a65a2a","#3f6b4f","#c79a3a","#56606a","#a8442f","#7a5c99","#2f7d80","#8f6b3b","#b5677d","#4f7a2f"];
+
+/* Annahmen: k, Gruppe, Label, Einheit, min, max, step, Vorschlag, Hilfe, Fachwort */
+const PARAMS = [
+ ["jahre","Zeit & Geld","Betrachtungszeitraum","Jahre",1,30,1,10,"Wie weit in die Zukunft gerechnet wird. Am Ende wird angenommen, dass noch vorhandene Garagen verkauft werden."],
+ ["zins","Zeit & Geld","Zins, den der Erlös sonst bringt","%/Jahr",0,10,0.1,3.5,"Festgeld 1–5 Jahre im Dez. 2026: 3,6–3,9 % bei Spitzenanbietern, Tagesgeld Ø 2,2 %, ETF langfristig ~6 % mit Schwankung.","zins"],
+ ["stdWert","Zeit & Geld","Was ist dir eine Stunde wert?","€/h",0,40,0.1,13.9,"Vorschlag: Mindestlohn 2026 (13,90 €). 0 = deine Zeit zählt nicht, weil du es gern machst."],
+ ["stdVerw","Zeit & Geld","Arbeit je Garage (ohne Fahrten)","h/Jahr",0,30,0.5,4,"Abrechnen, Mieter suchen, Kontrollieren, Kleinreparaturen. Schätzung: 25–50 h pro Jahr für 6 Garagen."],
+ ["kmSatz","Zeit & Geld","Autokosten","€/km",0,1,0.01,0.30,"0,30 € je km ist der steuerliche Satz; die echten Kosten eines Autos liegen oft höher."],
+ ["kmh","Zeit & Geld","Durchschnittstempo auf dem Weg","km/h",20,90,1,45,"Für die Fahrzeit. Stadt eher 30, Landstraße/Autobahn eher 60."],
+ ["mietSteig","Miete & Kosten","Mietsteigerung","%/Jahr",-3,8,0.1,2.5,"Vorschlag: wie die Kosten (+2,5 %). Stellplatzmieten stiegen 2020–2025 bundesweit um 28 %. 0 = Mieten bleiben, wie sie sind."],
+ ["ausfall","Miete & Kosten","Leerstand und Ausfall","% der Miete",0,30,0.5,5,"Zeit zwischen zwei Mietern, säumige Zahler. Profis setzen mindestens 2 % an; 5–10 % sind für Garagen realistisch."],
+ ["pachtProb","Miete & Kosten","Wahrscheinlichkeit der Pachterhöhung","%",0,100,5,70,"Angekündigt ist +60 € pro Garage und Jahr, unklar für welche Höfe. Die Höhe stellst du je Garage ein. Pirna (städtischer Grund): ab 2029 +20 € laut Stadtratsbeschluss."],
+ ["kostSteig","Miete & Kosten","Kostensteigerung (Pacht alle 5 Jahre, sonst jährlich)","%/Jahr",0,8,0.1,2.5,"Inflation Nov. 2026: 2,6 %. Bei 5 Jahren Festschreibung steigt die Pacht in Stufen."],
+ ["ruecklage","Miete & Kosten","Rücklage für kleine Reparaturen je Garage","€/Jahr",0,400,5,50,"Amtlicher Modellwert inkl. Dach und Tor: rund 88–100 € je Garage (ImmoWertV). Hier ohne die große Reparatur (die steht extra darunter), daher 50 €."],
+ ["vers","Miete & Kosten","Versicherung je Garage","€/Jahr",0,100,1,15,"Haus- und Grundbesitzerhaftpflicht ab ~40 €/Jahr für alle zusammen; plus evtl. Gebäudeversicherung."],
+ ["dachProb","Miete & Kosten","Größere Reparatur (Dach, Tor) je Garage","%/Jahr",0,20,0.5,3,"Dach hält ~20–30 Jahre, Tor ~25–40 Jahre. 3 % pro Jahr ≈ alle 33 Jahre."],
+ ["dachKosten","Miete & Kosten","…kostet dann","€",0,3000,50,400,"Selbst gemacht: ~150–400 € Material. Mit Firma: Dach 800–2.300 €, Tor 800–1.500 €."],
+ ["dachStd","Miete & Kosten","…und an eigener Arbeit","h",0,40,1,16,"Dach selbst: 1–2 Tage. Bei Firma: 0–2 h."],
+ ["kuendProb","Risiken","Kündigungsrisiko je Hof","%/Jahr",0,20,0.5,2,"Wie wahrscheinlich ist es, dass ein Pachtvertrag in einem Jahr endet? Schrumpfende Stadt mit Platz eher 1 %, Baudruck in Dresden eher 3–5 %.","kuend"],
+ ["abrissKosten","Risiken","Abrisskosten je Garage","€",0,5000,50,2000,"Einzelgarage ohne Asbest grob 1.500–3.000 €. Im Hof mit vielen Garagen eher weniger je Garage."],
+ ["abrissProb","Risiken","…dass du sie zahlen musst","%",0,100,5,30,"Bei DDR-Altverträgen nach 2022 rechtlich umstritten. Bei Neuverträgen (BGB) rechnet die Seite mit mindestens 80 %."],
+ ["nomadeProb","Risiken","Ärger-Mieter (zahlt nicht, Räumung) je Garage","%/Jahr",0,15,0.5,2,"Kostet dann 6 Monatsmieten plus die Kosten unten."],
+ ["nomadeKosten","Risiken","…Kosten pro Fall","€",0,3000,50,600,"Räumungsklage, Entrümpelung (300–1.500 €), Gerichtsvollzieher – oft nicht eintreibbar."],
+ ["preisTrend","Risiken","Entwicklung des Verkaufspreises","%/Jahr",-10,5,0.5,0,"Das Kündigungsrisiko ist oben schon eingerechnet. Steigende Mieten stützen den Preis, das Alter drückt ihn – Vorschlag daher 0."],
+ ["steuer","Steuer & Verkauf","Dein Steuersatz auf Mietüberschuss","%",0,45,1,25,"Grenzsteuersatz: Was vom letzten verdienten Euro an Steuer geht (inkl. Soli). Bei kleinem Einkommen 14–25 %, bei mittlerem 30–35 %."],
+ ["verkKosten","Steuer & Verkauf","Kosten je Verkauf","€",0,500,10,50,"Anzeigen, Fahrten zur Besichtigung, Zeit."],
+ ["kaufJahr","Steuer & Verkauf","Kaufjahr (Durchschnitt)","",1990,2026,1,2019,"Vermietete Garagen: Gewinne beim Verkauf binnen 10 Jahren sind steuerpflichtig, wenn sie im Jahr 1.000 € erreichen."],
+ ["ehrenStd","Ehrenamt","Stunden im Vorstand je Hof","h/Jahr",0,200,1,30,"Nur für Garagen mit Haken bei „Vorstand“."],
+ ["ehrenSatz","Ehrenamt","Aufwandsentschädigung","€/h",0,20,0.5,10,"Berichtet: von 5 € auf 10 € angehoben."]
+];
+const SWITCHES = [
+ ["fest5","Pacht für 5 Jahre fest – in dieser Zeit kein Kündigungsrisiko",false],
+ ["mietMarkt","Mieten in Schritten an den Markt anpassen (+10 % pro Jahr, höchstens bis zum Marktpreis)",false],
+ ["ehrenRein","Ehrenamt in die Rechnung einbeziehen (Stunden und Entschädigung zählen dann zum Behalten)",false],
+ ["spekSteuer","Spekulationsfrist beim Verkauf berücksichtigen",true],
+ ["zinsFrei","Zinsen des angelegten Erlöses bleiben steuerfrei (Sparer-Pauschbetrag noch frei)",true]
+];
+const DEF_P = {}; PARAMS.forEach(p=>DEF_P[p[0]]=p[7]); SWITCHES.forEach(s=>DEF_P[s[0]]=s[2]);
+
+/* ============================================================
+   Zustand
+   ============================================================ */
+const KEY="garagenRechner.v1";
+let G, P, START, selG=-1, placing=null;
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(s&&Array.isArray(s.G)){G=s.G;P=Object.assign(clone(DEF_P),s.P||{});START=s.START||clone(DEF_START);return;}}catch(e){}
+  G=clone(DEF_G);P=clone(DEF_P);START=clone(DEF_START);
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({G,P,START}));}catch(e){}}
+
+/* ============================================================
+   Hilfen
+   ============================================================ */
+const $=s=>document.querySelector(s);
+const nf=(d)=>new Intl.NumberFormat("de-DE",{maximumFractionDigits:d,minimumFractionDigits:d});
+const num=(v,d=0)=>nf(d).format(v);
+const eur=(v,d=0)=>num(v,d)+" €";
+const seur=(v,d=0)=>(v>0?"+":v<0?"−":"")+num(Math.abs(v),d)+" €";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),2200);}
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hav(a,b){const R=6371,r=Math.PI/180,dLa=(b.lat-a.lat)*r,dLo=(b.lon-a.lon)*r;const x=Math.sin(dLa/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
+
+/* ============================================================
+   Rechenkern
+   ============================================================ */
+function effAbrissProb(g,p){return g.vertrag==="bgb"?Math.max(p.abrissProb,80):p.abrissProb;}
+function rentYear(g,p,t){ // Miete im Jahr t (1-basiert), ohne Ausfall
+  let m=g.miete;
+  if(p.mietMarkt){for(let s=1;s<t;s++){m=Math.min(Math.max(g.markt,m),m*1.10);} }
+  return m*12*Math.pow(1+p.mietSteig/100,t-1);
+}
+function pachtYear(g,p,t,plusOn){
+  const base=g.pacht+(plusOn===undefined?g.plus*p.pachtProb/100:(plusOn?g.plus:0));
+  return base*Math.pow(1+p.kostSteig/100,Math.floor((t-1)/5)*5);
+}
+/* Erwartete Zahlen eines Jahres, wenn die Garage in diesem Jahr noch besteht */
+function yearCF(g,p,t){
+  const infl=Math.pow(1+p.kostSteig/100,t-1);
+  const miete=rentYear(g,p,t);
+  const ausfall=miete*p.ausfall/100+(p.nomadeProb/100)*(miete/2+p.nomadeKosten*infl);
+  const pacht=pachtYear(g,p,t);
+  const uml=g.uml*infl;
+  const rep=(p.ruecklage+p.dachProb/100*p.dachKosten)*infl;
+  const vers=p.vers*infl;
+  const fahrtKm=g.fahrten*2*g.km;
+  const fahrt=fahrtKm*p.kmSatz;
+  const vorstand=g.vorstand&&p.ehrenRein;
+  const ehrenGeld=vorstand?p.ehrenStd*p.ehrenSatz:0;
+  const hours=p.stdVerw+fahrtKm/Math.max(p.kmh,1)+p.dachProb/100*p.dachStd+(vorstand?p.ehrenStd:0);
+  const taxable=miete-ausfall-pacht-uml-rep-vers-fahrt;
+  const steuer=taxable*p.steuer/100;
+  const cash=taxable-steuer+ehrenGeld;
+  const zeit=hours*p.stdWert;
+  return {miete,ausfall,pacht,uml,rep,vers,fahrt,ehrenGeld,steuer,taxable,cash,hours,zeit,net:cash-zeit};
+}
+function iOf(p){return p.zins/100*(p.zinsFrei===false?0.73625:1);}
+function kuendIn(p,t){return (p.fest5&&t<=5)?0:p.kuendProb/100;}
+/* Erwartungswert je Garage (analytisch) */
+function evalGarage(g,p){
+  const N=p.jahre,i=iOf(p);let S=1,npv=0,ab=0;const comp={miete:0,ausfall:0,pacht:0,uml:0,rep:0,vers:0,fahrt:0,steuer:0,ehren:0,zeit:0,abriss:0,rest:0};
+  const ap=effAbrissProb(g,p)/100;
+  for(let t=1;t<=N;t++){
+    const df=Math.pow(1+i,-t),pk=kuendIn(p,t),cf=yearCF(g,p,t),w=S*(1-pk)*df;
+    npv+=w*cf.net-S*pk*p.abrissKosten*ap*df;
+    comp.miete+=w*cf.miete;comp.ausfall+=w*cf.ausfall;comp.pacht+=w*cf.pacht;comp.uml+=w*cf.uml;comp.rep+=w*cf.rep;comp.vers+=w*cf.vers;comp.fahrt+=w*cf.fahrt;comp.steuer+=w*cf.steuer;comp.ehren+=w*cf.ehrenGeld;comp.zeit+=w*cf.zeit;
+    comp.abriss+=S*pk*p.abrissKosten*ap*df;
+    S*=(1-pk);
+  }
+  const rest=Math.max(0,g.verk*Math.pow(1+p.preisTrend/100,N)-p.verkKosten)*S*Math.pow(1+i,-N);
+  comp.rest=rest;npv+=rest;
+  const sell=g.verk-p.verkKosten;
+  return {npv,sell,delta:npv-sell,comp,survive:S,y1:yearCF(g,p,1)};
+}
+function spekTax(gs,p){
+  if(!p.spekSteuer)return 0;
+  if(2026-p.kaufJahr>=10)return 0;
+  const gain=gs.reduce((s,g)=>s+(g.verk-p.verkKosten-g.kauf),0);
+  return gain>=1000?gain*p.steuer/100:0;
+}
+function evalAll(gs,p){
+  const per=gs.map(g=>evalGarage(g,p));
+  const keep=per.reduce((s,r)=>s+r.npv,0);
+  const tax=spekTax(gs,p);
+  const sell=per.reduce((s,r)=>s+r.sell,0)-tax;
+  return {per,keep,sell,tax,delta:keep-sell};
+}
+/* Monte-Carlo */
+function monteCarlo(gs,p,R){
+  const N=p.jahre,i=iOf(p),rand=rng(4711);
+  const hofs=[...new Set(gs.map(g=>g.hof||g.name))];
+  const deltas=[],paths=[];
+  const tax=spekTax(gs,p);
+  const sellTot=gs.reduce((s,g)=>s+g.verk-p.verkKosten,0)-tax;
+  for(let r=0;r<R;r++){
+    const endY={},plus={};
+    hofs.forEach(h=>{let y=Infinity;for(let t=1;t<=N;t++){if(rand()<kuendIn(p,t)){y=t;break;}}endY[h]=y;plus[h]=rand()<p.pachtProb/100;});
+    let npv=0;const yearCash=new Array(N+1).fill(0),aliveVal=new Array(N+1).fill(0);
+    gs.forEach(g=>{
+      const h=g.hof||g.name,ey=endY[h],ap=effAbrissProb(g,p)/100;
+      for(let t=1;t<=N;t++){
+        const df=Math.pow(1+i,-t);
+        if(t===ey){const a=rand()<ap?-p.abrissKosten:0;npv+=a*df;yearCash[t]+=a;break;}
+        const infl=Math.pow(1+p.kostSteig/100,t-1);
+        const miete=rentYear(g,p,t);
+        let ausfall=miete*p.ausfall/100;
+        if(rand()<p.nomadeProb/100)ausfall+=miete/2+p.nomadeKosten*infl;
+        let rep=p.ruecklage*infl,hours=p.stdVerw;
+        if(rand()<p.dachProb/100){rep+=p.dachKosten*infl;hours+=p.dachStd;}
+        const fahrtKm=g.fahrten*2*g.km;
+        const vorstand=g.vorstand&&p.ehrenRein;
+        hours+=fahrtKm/Math.max(p.kmh,1)+(vorstand?p.ehrenStd:0);
+        const taxable=miete-ausfall-pachtYear(g,p,t,plus[h])-g.uml*infl-rep-p.vers*infl-fahrtKm*p.kmSatz;
+        const net=taxable*(1-p.steuer/100)+(vorstand?p.ehrenStd*p.ehrenSatz:0)-hours*p.stdWert;
+        npv+=net*df;yearCash[t]+=net;
+      }
+      for(let t=0;t<=N;t++){if(t<ey)aliveVal[t]+=Math.max(0,g.verk*Math.pow(1+p.preisTrend/100,t)-p.verkKosten);}
+      if(ey>N)npv+=Math.max(0,g.verk*Math.pow(1+p.preisTrend/100,N)-p.verkKosten)*Math.pow(1+i,-N);
+    });
+    deltas.push(npv-sellTot);
+    // Vermögenspfad (nominal): Überschüsse zum Zins angelegt + Wert der Garagen
+    const path=[];let acc=0;
+    for(let t=0;t<=N;t++){if(t>0)acc=acc*(1+i)+yearCash[t];path.push(acc+aliveVal[t]);}
+    paths.push(path);
+  }
+  deltas.sort((a,b)=>a-b);
+  const q=f=>deltas[Math.min(R-1,Math.max(0,Math.floor(f*R)))];
+  const band=[];for(let t=0;t<=N;t++){const v=paths.map(pp=>pp[t]).sort((a,b)=>a-b);band.push([v[Math.floor(.1*R)],v[Math.floor(.5*R)],v[Math.floor(.9*R)]]);}
+  return {deltas,pWin:deltas.filter(d=>d>0).length/R,p10:q(.1),p50:q(.5),p90:q(.9),band,sellTot};
+}
+/* Erwarteter Vermögenspfad (analytisch, für die Linie) */
+function expPath(gs,p){
+  const N=p.jahre,i=iOf(p),out=[];
+  let acc=0;
+  for(let t=0;t<=N;t++){
+    let cash=0,val=0;
+    gs.forEach(g=>{let S=1;for(let s=1;s<=t;s++)S*=(1-kuendIn(p,s));
+      if(t>0){let Sp=1;for(let s=1;s<t;s++)Sp*=(1-kuendIn(p,s));const pk=kuendIn(p,t);cash+=Sp*(1-pk)*yearCF(g,p,t).net-Sp*pk*p.abrissKosten*effAbrissProb(g,p)/100;}
+      val+=S*Math.max(0,g.verk*Math.pow(1+p.preisTrend/100,t)-p.verkKosten);});
+    if(t>0)acc=acc*(1+i)+cash;
+    out.push(acc+val);
+  }
+  return out;
+}
+
+/* ============================================================
+   Oberfläche: Garagen
+   ============================================================ */
+const GF=[["miete","Miete €/Monat"],["markt","Marktmiete €/Monat"],["pacht","Pacht €/Jahr"],["plus","Pachterhöhung €/Jahr"],["uml","Umlagen €/Jahr"],["verk","Verkaufspreis €"],["kauf","Kaufpreis damals €"],["km","Weg einfach km"],["fahrten","Fahrten/Jahr"]];
+function defFor(idx,k){const d=DEF_G[idx];return d?d[k]:undefined;}
+function renderGarages(){
+  const box=$("#gcards");box.innerHTML="";
+  G.forEach((g,idx)=>{
+    const c=document.createElement("div");c.className="gcard"+(idx===selG?" sel":"");
+    const col=COLORS[idx%COLORS.length];
+    c.innerHTML=`<div class="ghead"><span class="gdot" style="background:${col}">${idx+1}</span><input class="gname" data-k="name" value="${esc(g.name)}" aria-label="Name der Garage"><button class="gdel" title="Garage entfernen" aria-label="Garage ${esc(g.name)} entfernen">×</button></div>
+    <div class="gfields">
+      <label class="full">Hof (gleicher Name = gleicher Pachtvertrag)<input data-k="hof" value="${esc(g.hof||"")}"></label>
+      ${GF.map(([k,l])=>`<label>${l}<input type="number" inputmode="decimal" data-k="${k}" value="${g[k]}" class="${defFor(idx,k)===g[k]?"isdef":""}"></label>`).join("")}
+      <label>Vertrag<select data-k="vertrag"><option value="unklar"${g.vertrag==="unklar"?" selected":""}>weiß nicht</option><option value="ddr"${g.vertrag==="ddr"?" selected":""}>DDR-Altvertrag</option><option value="bgb"${g.vertrag==="bgb"?" selected":""}>Neuvertrag (nach 1990)</option></select></label>
+      <label class="gcheck full"><input type="checkbox" data-k="vorstand"${g.vorstand?" checked":""}> Ich bin hier im Vorstand</label>
+    </div>
+    <div class="gres"><span class="gr" data-i="${idx}">…</span><button class="mapbtn" type="button">📍 Ort</button></div>`;
+    c.querySelectorAll("[data-k]").forEach(inp=>{
+      const k=inp.dataset.k;
+      const ev=inp.tagName==="SELECT"||inp.type==="checkbox"?"change":"input";
+      inp.addEventListener(ev,()=>{
+        if(inp.type==="checkbox")g[k]=inp.checked;
+        else if(inp.type==="number"){const v=parseFloat(String(inp.value).replace(",","."));g[k]=isNaN(v)?0:v;inp.classList.toggle("isdef",defFor(idx,k)===g[k]);}
+        else g[k]=inp.value;
+        if(k==="name"){renderMap();fillExSel();}
+        schedule();
+      });
+    });
+    c.querySelector(".gdel").onclick=()=>{if(G.length<=1){toast("Mindestens eine Garage bleibt stehen.");return;}if(!confirm(`„${g.name}“ aus der Rechnung entfernen?`))return;G.splice(idx,1);selG=-1;renderGarages();renderMap();fillExSel();schedule();};
+    c.querySelector(".mapbtn").onclick=()=>{selG=idx;placing="g";$("#map").classList.add("placing");$("#mapMode").textContent=`Tippe auf die Karte: Ort für „${g.name}“`;renderGarages();$("#map").scrollIntoView({behavior:"smooth",block:"center"});};
+    box.appendChild(c);
+  });
+}
+$("#addG").onclick=()=>{G.push({name:"Neue Garage",hof:"Hof "+(G.length+1),miete:50,markt:60,pacht:230,plus:60,uml:30,kauf:2000,verk:2500,km:10,fahrten:3,vorstand:false,vertrag:"unklar",lat:START.lat+0.01,lon:START.lon-0.02});renderGarages();renderMap();fillExSel();schedule();toast("Garage hinzugefügt – Werte bitte anpassen.");};
+$("#resetG").onclick=()=>{if(!confirm("Alle Garagen und Annahmen auf das Beispiel zurücksetzen? Deine Eingaben gehen verloren."))return;G=clone(DEF_G);P=clone(DEF_P);START=clone(DEF_START);renderAll();toast("Beispiel wiederhergestellt.");};
+$("#exportBtn").onclick=()=>{const b=new Blob([JSON.stringify({G,P,START},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="garagen-rechner.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Datei gespeichert.");};
+$("#importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const s=JSON.parse(t);if(!Array.isArray(s.G))throw 0;G=s.G;P=Object.assign(clone(DEF_P),s.P||{});START=s.START||clone(DEF_START);renderAll();toast("Werte geladen.");}catch(_){toast("Diese Datei passt nicht.");}});e.target.value="";};
+
+/* ============================================================
+   Karte
+   ============================================================ */
+const MAP={lon0:13.10,lat0:51.42,kx:628,ky:1000};
+const px=(lat,lon)=>[(lon-MAP.lon0)*MAP.kx,(MAP.lat0-lat)*MAP.ky];
+const unpx=(x,y)=>({lat:MAP.lat0-y/MAP.ky,lon:MAP.lon0+x/MAP.kx});
+const ELBE=[[51.43,13.12],[51.36,13.21],[51.335,13.255],[51.312,13.29],[51.30,13.35],[51.27,13.40],[51.22,13.425],[51.17,13.47],[51.145,13.52],[51.115,13.585],[51.10,13.64],[51.085,13.69],[51.062,13.73],[51.055,13.76],[51.045,13.80],[51.02,13.84],[51.005,13.87],[50.985,13.885],[50.965,13.935],[50.955,13.975],[50.93,14.02],[50.92,14.07],[50.91,14.12],[50.895,14.19]];
+const TOWNS=[["Riesa",51.307,13.293],["Großenhain",51.29,13.53],["Meißen",51.163,13.474],["Coswig",51.13,13.58],["Radebeul",51.10,13.66],["Dresden",51.05,13.738],["Radeberg",51.116,13.918],["Freital",51.0,13.65],["Heidenau",50.97,13.866],["Pirna",50.962,13.94],["Königstein",50.918,14.07]];
+function renderMap(){
+  const s=$("#mapSvg");
+  const elbe=ELBE.map(([la,lo])=>px(la,lo).map(v=>v.toFixed(1)).join(",")).join(" ");
+  let h=`<rect x="0" y="0" width="690" height="560" rx="14" fill="${css("--soft")}"/>`;
+  h+=`<polyline points="${elbe}" fill="none" stroke="#8fb3c4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`;
+  h+=`<text x="${px(51.2,13.44)[0]+12}" y="${px(51.2,13.44)[1]}" font-size="13" fill="#6d93a6" font-style="italic">Elbe</text>`;
+  TOWNS.forEach(([n,la,lo])=>{const[x,y]=px(la,lo);h+=`<circle cx="${x}" cy="${y}" r="3.5" fill="${css("--muted")}"/><text x="${x+7}" y="${y-6}" font-size="13" fill="${css("--muted")}">${n}</text>`;});
+  // Maßstab 10 km
+  const kx10=10/(111.32*Math.cos(51.1*Math.PI/180))*MAP.kx;
+  h+=`<g transform="translate(20,530)"><line x1="0" y1="0" x2="${kx10}" y2="0" stroke="${css("--ink")}" stroke-width="2"/><line x1="0" y1="-5" x2="0" y2="5" stroke="${css("--ink")}"/><line x1="${kx10}" y1="-5" x2="${kx10}" y2="5" stroke="${css("--ink")}"/><text x="${kx10/2}" y="-8" font-size="12" text-anchor="middle" fill="${css("--ink")}">10 km</text></g>`;
+  // Startpunkt
+  const[sx,sy]=px(START.lat,START.lon);
+  h+=`<g><rect x="${sx-8}" y="${sy-8}" width="16" height="16" rx="3" fill="${css("--ink")}"/><text x="${sx+12}" y="${sy+18}" font-size="12" font-weight="700" fill="${css("--ink")}">Start</text></g>`;
+  G.forEach((g,idx)=>{if(g.lat==null)return;const[x,y]=px(g.lat,g.lon);const col=COLORS[idx%COLORS.length];
+    h+=`<line x1="${sx}" y1="${sy}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="1.2" stroke-dasharray="4 4" opacity=".5"/>`;
+    h+=`<g class="pin" data-i="${idx}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${idx===selG?15:12}" fill="${col}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+4.5}" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">${idx+1}</text></g>`;});
+  s.innerHTML=h;
+  s.querySelectorAll(".pin").forEach(el=>el.addEventListener("click",ev=>{if(placing)return;ev.stopPropagation();const i=+el.dataset.i;selG=i;renderGarages();renderMap();document.querySelectorAll(".gcard")[i].scrollIntoView({behavior:"smooth",block:"center"});}));
+  renderDist();
+}
+$("#mapSvg").addEventListener("click",ev=>{
+  if(!placing)return;
+  const s=$("#mapSvg"),pt=s.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const loc=pt.matrixTransform(s.getScreenCTM().inverse());
+  const ll=unpx(loc.x,loc.y);
+  if(placing==="start"){START=ll;toast("Startpunkt gesetzt.");}
+  else if(selG>=0){G[selG].lat=ll.lat;G[selG].lon=ll.lon;toast(`Ort für „${G[selG].name}“ gesetzt.`);}
+  placing=null;$("#map").classList.remove("placing");renderMap();renderGarages();schedule();
+});
+$("#placeStart").onclick=()=>{placing="start";$("#map").classList.add("placing");$("#mapMode").textContent="Tippe auf die Karte: Startpunkt (z. B. Wohnort)";$("#map").scrollIntoView({behavior:"smooth",block:"center"});};
+$("#kmFromMap").onclick=()=>{G.forEach(g=>{if(g.lat!=null)g.km=Math.round(hav(START,g)*1.3);});renderGarages();renderDist();schedule();toast("Entfernungen übernommen.");};
+function renderDist(){
+  const rows=G.map((g,idx)=>{const d=g.lat!=null?hav(START,g)*1.3:null;const col=COLORS[idx%COLORS.length];
+    const osm=g.lat!=null?`<a href="https://www.openstreetmap.org/?mlat=${g.lat.toFixed(4)}&mlon=${g.lon.toFixed(4)}#map=15/${g.lat.toFixed(4)}/${g.lon.toFixed(4)}" target="_blank" rel="noopener">in OpenStreetMap ansehen</a>`:"";
+    return `<tr><td><span class="gdot" style="background:${col};width:22px;height:22px;display:inline-grid;font-size:.75rem">${idx+1}</span> ${esc(g.name)}<br><span class="small">${osm}</span></td><td class="r">${d!=null?"≈ "+num(d)+" km":"–"}</td><td class="r">${num(g.km)} km im Rechner</td></tr>`;}).join("");
+  $("#distTable").innerHTML=`<tr><th>Garage</th><th class="r">Karte</th><th class="r">Eingetragen</th></tr>${rows}`;
+}
+
+/* ============================================================
+   Oberfläche: Annahmen
+   ============================================================ */
+function paramRow(p,compact){
+  const [k,,lab,u,min,max,step,def,help,fw]=p;
+  const id="p_"+k+(compact?"_q":"");
+  return `<div class="prow" data-k="${k}"><div class="top"><label class="lab" for="${id}">${fw?`<button type="button" class="fw" data-fw="${fw}">${lab}</button>`:lab}</label>
+  <span class="val"><button class="rst" type="button" title="Vorschlag wiederherstellen (${num(def,step<1?(step<0.1?2:1):0)})" aria-label="Vorschlag wiederherstellen">↺</button><input id="${id}" type="number" inputmode="decimal" min="${min}" max="${max}" step="${step}"><span class="u">${u}</span></span></div>
+  <input type="range" min="${min}" max="${max}" step="${step}" aria-label="${esc(lab)}">${compact?"":`<div class="help">${help}</div>`}</div>`;
+}
+function renderParams(){
+  const groups={};PARAMS.forEach(p=>{(groups[p[1]]=groups[p[1]]||[]).push(p);});
+  const icons={"Zeit & Geld":"⏱","Miete & Kosten":"🧾","Risiken":"⚠","Steuer & Verkauf":"§","Ehrenamt":"🤝"};
+  let h="";
+  Object.entries(groups).forEach(([gname,ps])=>{
+    h+=`<div class="card pgroup"><h3><span aria-hidden="true">${icons[gname]||""}</span> ${gname}</h3>`;
+    if(gname==="Miete & Kosten")h+=sw("mietMarkt");
+    if(gname==="Risiken")h+=sw("fest5");
+    if(gname==="Steuer & Verkauf")h+=sw("spekSteuer")+sw("zinsFrei");
+    if(gname==="Ehrenamt")h+=sw("ehrenRein");
+    h+=ps.map(p=>paramRow(p,false)).join("")+`</div>`;
+  });
+  $("#pgroups").innerHTML=h;
+  const quickKeys=["stdWert","kuendProb","zins"];
+  $("#quick").innerHTML=quickKeys.map(k=>paramRow(PARAMS.find(p=>p[0]===k),true)).join("")+`<div class="prow">${sw("mietMarkt",true)}${sw("fest5",true)}</div>`;
+  bindParams();
+}
+function sw(k,q){const s=SWITCHES.find(x=>x[0]===k);return `<label class="switch"><input type="checkbox" data-sw="${k}"${q?' data-q="1"':""}> ${s[1]}</label>`;}
+function bindParams(){
+  document.querySelectorAll(".prow[data-k]").forEach(row=>{
+    const k=row.dataset.k,num_=row.querySelector("input[type=number]"),rg=row.querySelector("input[type=range]"),rs=row.querySelector(".rst");
+    const set=v=>{if(isNaN(v))return;P[k]=v;syncParams();schedule();};
+    num_.addEventListener("input",()=>set(parseFloat(String(num_.value).replace(",","."))));
+    rg.addEventListener("input",()=>set(parseFloat(rg.value)));
+    rs.addEventListener("click",()=>set(DEF_P[k]));
+  });
+  document.querySelectorAll("[data-sw]").forEach(cb=>cb.addEventListener("change",()=>{P[cb.dataset.sw]=cb.checked;syncParams();schedule();}));
+}
+function syncParams(){
+  document.querySelectorAll(".prow[data-k]").forEach(row=>{
+    const k=row.dataset.k,v=P[k],isDef=Math.abs(v-DEF_P[k])<1e-9;
+    const n=row.querySelector("input[type=number]");if(document.activeElement!==n)n.value=v;
+    n.classList.toggle("isdef",isDef);row.querySelector("input[type=range]").value=v;row.querySelector(".rst").classList.toggle("show",!isDef);
+  });
+  document.querySelectorAll("[data-sw]").forEach(cb=>cb.checked=!!P[cb.dataset.sw]);
+}
+
+/* ============================================================
+   Diagramme
+   ============================================================ */
+function svgText(x,y,t,o={}){return `<text x="${x}" y="${y}" font-size="${o.fs||12}" fill="${o.fill||css("--muted")}" text-anchor="${o.a||"start"}" font-weight="${o.fw||400}">${t}</text>`;}
+function kfmt(v){const a=Math.abs(v);return (v<0?"−":"")+(a>=10000?num(a/1000,0)+" T":a>=1000?num(a/1000,1)+" T":num(a,0))+" €";}
+
+function drawCompare(res){
+  const c=Object.keys(res.per[0].comp).reduce((o,k)=>{o[k]=res.per.reduce((s,r)=>s+r.comp[k],0);return o;},{});
+  const items=[["Mieten",c.miete,1],["Leerstand/Ausfall",-c.ausfall,0],["Pacht",-c.pacht,0],["Umlagen",-c.uml,0],["Reparaturen",-c.rep,0],["Versicherung",-c.vers,0],["Fahrtkosten",-c.fahrt,0],["Steuer",-c.steuer,0],["Ehrenamt-Geld",c.ehren,1],["Abriss-Risiko",-c.abriss,0],["Verkauf am Ende",c.rest,1],["Deine Zeit",-c.zeit,0]].filter(x=>Math.abs(x[1])>0.5);
+  const W=720,H=300,top=20,bot=40,left=10;
+  // Wasserfall für Behalten + Säule Verkaufen
+  let run=0,maxV=0,minV=0;items.forEach(([,v])=>{run+=v;maxV=Math.max(maxV,run,run-v);minV=Math.min(minV,run,run-v);});
+  maxV=Math.max(maxV,res.sell);
+  const n=items.length+2,bw=(W-left-20)/n*0.72,gap=(W-left-20)/n;
+  const y=v=>top+(maxV-v)/(maxV-minV||1)*(H-top-bot);
+  let h=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="${css("--line")}"/>`;
+  run=0;
+  items.forEach(([l,v],k)=>{const x=left+k*gap,y1=y(run),y2=y(run+v);const col=v>=0?css("--moss"):css("--brick");
+    h+=`<rect x="${x}" y="${Math.min(y1,y2)}" width="${bw}" height="${Math.max(1,Math.abs(y2-y1))}" rx="3" fill="${col}" opacity=".85"><title>${l}: ${seur(v)}</title></rect>`;
+    h+=svgText(x+bw/2,Math.min(y1,y2)-4,kfmt(v),{a:"middle",fs:10.5,fill:css("--ink")});
+    h+=`<text font-size="10.5" fill="${css("--muted")}" text-anchor="end" transform="translate(${x+bw/2+4},${H-bot+10}) rotate(-35)">${l}</text>`;
+    run+=v;});
+  const xk=left+items.length*gap;
+  h+=`<rect x="${xk}" y="${Math.min(y(0),y(res.keep))}" width="${bw}" height="${Math.abs(y(0)-y(res.keep))}" rx="3" fill="${css("--rust")}"/>`+svgText(xk+bw/2,Math.min(y(0),y(res.keep))-5,"<tspan font-weight='700'>"+kfmt(res.keep)+"</tspan>",{a:"middle",fs:12,fill:css("--ink")});
+  h+=`<text font-size="11" font-weight="700" fill="${css("--ink")}" text-anchor="end" transform="translate(${xk+bw/2+4},${H-bot+10}) rotate(-35)">= Behalten</text>`;
+  const xs=xk+gap;
+  h+=`<rect x="${xs}" y="${y(res.sell)}" width="${bw}" height="${y(0)-y(res.sell)}" rx="3" fill="${css("--slate")}"/>`+svgText(xs+bw/2,y(res.sell)-5,"<tspan font-weight='700'>"+kfmt(res.sell)+"</tspan>",{a:"middle",fs:12,fill:css("--ink")});
+  h+=`<text font-size="11" font-weight="700" fill="${css("--ink")}" text-anchor="end" transform="translate(${xs+bw/2+4},${H-bot+10}) rotate(-35)">Verkaufen</text>`;
+  $("#cCompare").setAttribute("viewBox",`0 0 ${W} ${H+40}`);
+  $("#cCompare").innerHTML=h;
+}
+function drawPath(mc,ep){
+  const W=520,H=300,l=56,r=14,t=16,b=34,N=P.jahre,i=iOf(P);
+  const sell=mc.sellTot;const sp=[];for(let k=0;k<=N;k++)sp.push(sell*Math.pow(1+i,k));
+  const all=[...mc.band.flat(),...sp,...ep];const mx=Math.max(...all)*1.05,mn=Math.min(0,...all);
+  const X=k=>l+k/N*(W-l-r),Y=v=>t+(mx-v)/(mx-mn)*(H-t-b);
+  let h="";
+  for(let g=0;g<=4;g++){const v=mn+(mx-mn)*g/4;h+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css("--line")}"/>`+svgText(l-6,Y(v)+4,kfmt(v),{a:"end",fs:10.5});}
+  const step=N>15?5:N>8?2:1;for(let k=0;k<=N;k+=step)h+=svgText(X(k),H-12,"Jahr "+k,{a:"middle",fs:10.5});
+  const up=mc.band.map((b,k)=>`${X(k)},${Y(b[2])}`).join(" "),lo=mc.band.map((b,k)=>`${X(k)},${Y(b[0])}`).reverse().join(" ");
+  h+=`<polygon points="${up} ${lo}" fill="${css("--rust")}" opacity=".16"/>`;
+  h+=`<polyline points="${ep.map((v,k)=>`${X(k)},${Y(v)}`).join(" ")}" fill="none" stroke="${css("--rust")}" stroke-width="3"/>`;
+  h+=`<polyline points="${sp.map((v,k)=>`${X(k)},${Y(v)}`).join(" ")}" fill="none" stroke="${css("--slate")}" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+  h+=svgText(X(N)-4,Y(ep[N])-8,"Behalten",{a:"end",fs:12,fw:700,fill:css("--rust")});
+  h+=svgText(X(N)-4,Y(sp[N])+(sp[N]>ep[N]?-8:16),"Verkaufen + anlegen",{a:"end",fs:12,fw:700,fill:css("--slate")});
+  $("#cPath").innerHTML=h;
+}
+function drawHist(mc){
+  const W=520,H=300,l=14,r=14,t=24,b=44,d=mc.deltas;const mn=d[0],mx=d[d.length-1];
+  const bins=24,span=(mx-mn)||1,cnt=new Array(bins).fill(0);d.forEach(v=>cnt[Math.min(bins-1,Math.floor((v-mn)/span*bins))]++);
+  const cm=Math.max(...cnt),bw=(W-l-r)/bins;
+  let h="";
+  cnt.forEach((c,k)=>{const x0=mn+k*span/bins,x1=x0+span/bins,col=(x0+x1)/2>=0?css("--moss"):css("--brick");const hh=c/cm*(H-t-b);
+    h+=`<rect x="${l+k*bw+1}" y="${H-b-hh}" width="${bw-2}" height="${hh}" rx="2" fill="${col}" opacity=".85"><title>${kfmt(x0)} bis ${kfmt(x1)}: ${c} von ${d.length}</title></rect>`;});
+  if(mn<0&&mx>0){const x0=l+(0-mn)/span*(W-l-r);h+=`<line x1="${x0}" x2="${x0}" y1="${t-8}" y2="${H-b+4}" stroke="${css("--ink")}" stroke-width="1.5" stroke-dasharray="4 3"/>`+svgText(x0,t-12,"gleich gut",{a:"middle",fs:11,fill:css("--ink")});}
+  h+=svgText(l,H-b+18,kfmt(mn),{fs:11})+svgText(W-r,H-b+18,kfmt(mx),{a:"end",fs:11});
+  h+=svgText(l,H-6,"← Verkaufen besser",{fs:11.5,fw:700,fill:css("--brick")})+svgText(W-r,H-6,"Behalten besser →",{a:"end",fs:11.5,fw:700,fill:css("--moss")});
+  $("#cHist").innerHTML=h;
+}
+function drawTornado(){
+  const base=evalAll(G,P).delta;
+  const tests=[
+    ["Miete ±20 %",p=>p,g=>({...g,miete:g.miete*0.8}),g=>({...g,miete:g.miete*1.2})],
+    ["Verkaufspreis ±30 %",p=>p,g=>({...g,verk:g.verk*1.3}),g=>({...g,verk:g.verk*0.7})],
+    ["Wert deiner Zeit 20 € / 0 €",p=>({...p,stdWert:20}),null,p=>({...p,stdWert:0}),true],
+    ["Kündigungsrisiko 6 % / 0 %",p=>({...p,kuendProb:6}),null,p=>({...p,kuendProb:0}),true],
+    ["Zins 6 % / 1,5 %",p=>({...p,zins:6}),null,p=>({...p,zins:1.5}),true],
+    ["Pachterhöhung sicher / keine",p=>({...p,pachtProb:100}),null,p=>({...p,pachtProb:0}),true],
+    ["Abriss zahlen 100 % / 0 %",p=>({...p,abrissProb:100}),null,p=>({...p,abrissProb:0}),true],
+    ["Leerstand 15 % / 0 %",p=>({...p,ausfall:15}),null,p=>({...p,ausfall:0}),true],
+    ["Mieten an Markt: nein / ja",p=>({...p,mietMarkt:false}),null,p=>({...p,mietMarkt:true}),true],
+    ["Reparaturen ×2 / ×0,5",p=>({...p,ruecklage:p.ruecklage*2,dachProb:p.dachProb*2}),null,p=>({...p,ruecklage:p.ruecklage/2,dachProb:p.dachProb/2}),true]
+  ];
+  const rows=tests.map(([lab,pa,ga,pb,isP])=>{
+    let lo,hi;
+    if(isP){lo=evalAll(G,pa(P)).delta;hi=evalAll(G,pb(P)).delta;}
+    else{lo=evalAll(G.map(ga),P).delta;hi=evalAll(G.map(pb),P).delta;}
+    return {lab,lo:Math.min(lo,hi),hi:Math.max(lo,hi)};
+  }).sort((a,b)=>(b.hi-b.lo)-(a.hi-a.lo));
+  const W=520,H=340,l=170,r=16,t=20,rh=(H-t-30)/rows.length;
+  const mn=Math.min(base,...rows.map(x=>x.lo)),mx=Math.max(base,...rows.map(x=>x.hi));const pad=(mx-mn)*0.08||100;
+  const X=v=>l+(v-(mn-pad))/((mx+pad)-(mn-pad))*(W-l-r);
+  let h="";
+  if(mn-pad<0&&mx+pad>0)h+=`<line x1="${X(0)}" x2="${X(0)}" y1="${t-6}" y2="${H-24}" stroke="${css("--ink")}" stroke-dasharray="4 3"/>`+svgText(X(0),t-8,"0 = gleich gut",{a:"middle",fs:10.5,fill:css("--ink")});
+  h+=`<line x1="${X(base)}" x2="${X(base)}" y1="${t}" y2="${H-24}" stroke="${css("--rust")}" stroke-width="2"/>`;
+  rows.forEach((rw,k)=>{const y=t+k*rh+4;
+    h+=svgText(l-8,y+rh/2+1,rw.lab,{a:"end",fs:11.5,fill:css("--ink")});
+    h+=`<rect x="${X(rw.lo)}" y="${y}" width="${Math.max(2,X(base)-X(rw.lo))}" height="${rh-9}" rx="3" fill="${css("--brick")}" opacity=".8"/>`;
+    h+=`<rect x="${X(base)}" y="${y}" width="${Math.max(2,X(rw.hi)-X(base))}" height="${rh-9}" rx="3" fill="${css("--moss")}" opacity=".8"/>`;});
+  h+=svgText(l,H-6,"← spricht fürs Verkaufen",{fs:11,fw:700,fill:css("--brick")})+svgText(W-r,H-6,"fürs Behalten →",{a:"end",fs:11,fw:700,fill:css("--moss")});
+  $("#cTornado").innerHTML=h;
+}
+function drawWaterfall(){
+  const s=k=>G.reduce((a,g)=>a+yearCF(g,P,1)[k],0);
+  const items=[["Miete",s("miete")],["Ausfall",-s("ausfall")],["Pacht",-s("pacht")],["Umlagen",-s("uml")],["Reparatur",-s("rep")],["Versich.",-s("vers")],["Fahrten",-s("fahrt")],["Steuer",-s("steuer")],["Ehrenamt",s("ehrenGeld")]];
+  const cash=s("cash"),zeit=s("zeit");
+  const W=520,H=340,l=10,r=10,t=22,b=56;const n=items.length+3,gap=(W-l-r)/n,bw=gap*0.72;
+  let run=0,mx=0,mn=0;items.forEach(([,v])=>{run+=v;mx=Math.max(mx,run,run-v);mn=Math.min(mn,run,run-v);});mn=Math.min(mn,cash-zeit);
+  const Y=v=>t+(mx-v)/((mx-mn)||1)*(H-t-b);
+  let h=`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="${css("--line")}"/>`;run=0;
+  const bar=(k,a,bv,col,lab,val,bold)=>{const x=l+k*gap;h+=`<rect x="${x}" y="${Math.min(Y(a),Y(bv))}" width="${bw}" height="${Math.max(1,Math.abs(Y(a)-Y(bv)))}" rx="3" fill="${col}" opacity="${bold?1:.85}"/>`+svgText(x+bw/2,Math.min(Y(a),Y(bv))-4,kfmt(val),{a:"middle",fs:10.5,fill:css("--ink"),fw:bold?700:400})+`<text font-size="10.5" fill="${bold?css("--ink"):css("--muted")}" font-weight="${bold?700:400}" text-anchor="end" transform="translate(${x+bw/2+4},${H-b+12}) rotate(-35)">${lab}</text>`;};
+  items.forEach(([lab,v],k)=>{if(Math.abs(v)<0.5){return;}bar(k,run,run+v,v>=0?css("--moss"):css("--brick"),lab,v);run+=v;});
+  bar(items.length,0,cash,css("--rust"),"= Überschuss",cash,true);
+  bar(items.length+1,cash,cash-zeit,css("--brick"),"Deine Zeit",-zeit);
+  bar(items.length+2,0,cash-zeit,cash-zeit>=0?css("--moss"):css("--brick"),"= mit Zeit",cash-zeit,true);
+  $("#cWaterfall").innerHTML=h;
+}
+function drawRent(){
+  const W=720,rowH=40,t=30,l=190,r=30,H=t+G.length*rowH+30;
+  const mx=Math.max(110,...G.map(g=>Math.max(g.miete,g.markt)))*1.05;const X=v=>l+v/mx*(W-l-r);
+  let h="";
+  for(let v=0;v<=mx;v+=20){h+=`<line x1="${X(v)}" x2="${X(v)}" y1="${t-8}" y2="${H-24}" stroke="${css("--line")}"/>`+svgText(X(v),H-8,v+" €",{a:"middle",fs:11});}
+  G.forEach((g,k)=>{const y=t+k*rowH+rowH/2,col=COLORS[k%COLORS.length];
+    const key=/sonnenstein/i.test(g.name)?"Sonnenstein":/riesa/i.test(g.name)?"Riesa":/pirna|goes|copitz|borsberg|herder/i.test(g.name)?"Pirna":/dresden/i.test(g.name)?"Dresden":null;
+    const band=key?MARKET_RENT[key]:[g.markt*0.9,g.markt*1.1];
+    h+=svgText(l-10,y+4,esc(g.name),{a:"end",fs:12.5,fill:css("--ink")});
+    h+=`<rect x="${X(band[0])}" y="${y-9}" width="${X(band[1])-X(band[0])}" height="18" rx="9" fill="${css("--sand")}" opacity=".35"/>`;
+    h+=`<line x1="${X(Math.min(g.miete,band[0]))}" x2="${X(Math.max(g.miete,band[0]))}" y1="${y}" y2="${y}" stroke="${col}" stroke-dasharray="3 3"/>`;
+    h+=`<circle cx="${X(g.miete)}" cy="${y}" r="8" fill="${col}" stroke="#fff" stroke-width="2"/>`+svgText(X(g.miete),y-13,num(g.miete)+" €",{a:"middle",fs:11,fw:700,fill:css("--ink")});});
+  h+=svgText(l,16,"● deine Miete    ▬ Angebote in der Gegend",{fs:11.5});
+  $("#cRent").setAttribute("viewBox",`0 0 ${W} ${H}`);$("#cRent").innerHTML=h;
+  const pot=G.reduce((s,g)=>s+Math.max(0,g.markt-g.miete)*12,0);
+  $("#rentPot").innerHTML=`Abstand zur eingetragenen Marktmiete, über alle Garagen: <b>${eur(pot)} im Jahr</b> – mehr als die angekündigte Pachterhöhung (${eur(G.reduce((s,g)=>s+g.plus,0))} im Jahr).`;
+}
+function drawPrices(){
+  const W=720,H=260,l=90,r=24,t=24,b=36;const cats=["Riesa","Pirna","Dresden"];const mx=10000;
+  const X=v=>l+v/mx*(W-l-r),rowH=(H-t-b)/cats.length;
+  let h="";
+  for(let v=0;v<=mx;v+=2000)h+=`<line x1="${X(v)}" x2="${X(v)}" y1="${t-6}" y2="${H-b}" stroke="${css("--line")}"/>`+svgText(X(v),H-b+18,num(v)+" €",{a:"middle",fs:11});
+  cats.forEach((c,k)=>{const y=t+k*rowH+rowH/2;h+=svgText(l-12,y+4,c,{a:"end",fs:13,fw:700,fill:css("--ink")});
+    MARKET_PRICES.filter(m=>m[0]===c).forEach(([,v],j)=>{h+=`<circle cx="${X(v)}" cy="${y+((j%3)-1)*7}" r="7" fill="${css("--rust")}" opacity=".75"><title>${c}: ${eur(v)}</title></circle>`;});});
+  const avg=G.reduce((s,g)=>s+g.verk,0)/G.length;
+  h+=`<line x1="${X(avg)}" x2="${X(avg)}" y1="${t-10}" y2="${H-b}" stroke="${css("--moss")}" stroke-width="2.5"/>`+svgText(X(avg)+6,t-10+10,"dein Ansatz Ø "+eur(avg),{fs:11.5,fw:700,fill:css("--moss")});
+  $("#cPrices").innerHTML=h;
+}
+function drawMoney(res){
+  const W=720,H=320,l=64,r=150,t=16,b=34,N=10,S=res.sell;
+  const lines=[["Tagesgeld 2,2 %",0.022,css("--slate")],["Bundesanleihe 3,1 %",0.031,"#6d93a6"],["Festgeld 3,6 %",0.036,css("--sand")],["ETF 6 % (erwartet)",0.06,css("--moss")]];
+  const etfLo=k=>S*Math.pow(1.04,k),etfHi=k=>S*Math.pow(1.08,k);
+  const p10=JSON.parse(JSON.stringify(P));p10.jahre=10;const ep=expPath(G,p10);
+  const mx=Math.max(etfHi(N),...ep)*1.05,mn=Math.min(0,...ep)*1.05;
+  const X=k=>l+k/N*(W-l-r),Y=v=>t+(mx-v)/((mx-mn)||1)*(H-t-b);
+  let h="";
+  for(let g=0;g<=4;g++){const v=mn+(mx-mn)*g/4;h+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css("--line")}"/>`+svgText(l-6,Y(v)+4,kfmt(v),{a:"end",fs:10.5});}
+  for(let k=0;k<=N;k+=2)h+=svgText(X(k),H-12,"Jahr "+k,{a:"middle",fs:10.5});
+  const up=[],lo=[];for(let k=0;k<=N;k++){up.push(`${X(k)},${Y(etfHi(k))}`);lo.unshift(`${X(k)},${Y(etfLo(k))}`);}
+  h+=`<polygon points="${up.join(" ")} ${lo.join(" ")}" fill="${css("--moss")}" opacity=".12"/>`;
+  const ends=[];
+  lines.forEach(([lab,z,col])=>{const pts=[];for(let k=0;k<=N;k++)pts.push(`${X(k)},${Y(S*Math.pow(1+z,k))}`);h+=`<polyline points="${pts.join(" ")}" fill="none" stroke="${col}" stroke-width="2.4"/>`;ends.push([Y(S*Math.pow(1+z,N)),lab+": "+kfmt(S*Math.pow(1+z,N)),col]);});
+  h+=`<polyline points="${ep.map((v,k)=>`${X(k)},${Y(v)}`).join(" ")}" fill="none" stroke="${css("--rust")}" stroke-width="3.2"/>`;
+  ends.push([Y(ep[N]),"Garagen behalten: "+kfmt(ep[N]),css("--rust")]);
+  ends.sort((a,b)=>a[0]-b[0]);let last=-99;ends.forEach(e=>{let y=Math.max(e[0],last+15);last=y;h+=svgText(W-r+8,y+4,e[1],{fs:11,fw:700,fill:e[2]});});
+  $("#cMoney").innerHTML=h;
+}
+function drawRisk(){
+  const R=[
+   ["Kündigung mit Totalverlust",3.2,4.6,"brick","Pachtvertrag endet, Garage fällt an den Grundeigentümer, keine Entschädigung. Bei geplanter Bebauung kaum abzuwenden."],
+   ["Abrisskosten selbst tragen",2.0,4.2,"brick","Nach 2022 rechtlich offen; bei Neuverträgen in der Regel Pflicht zur Räumung. 1.500–3.000 € je Garage."],
+   ["Pachterhöhung",4.4,2.2,"sand","Angekündigt +60 € pro Garage und Jahr; per Änderungskündigung durchsetzbar."],
+   ["Ärger-Mieter / Räumung",1.8,2.6,"sand","Selten, aber teuer: Mietausfall, Klage, Entrümpelung – oft mehrere Jahresüberschüsse."],
+   ["Haftung in GbR-Gemeinschaft",1.4,3.8,"brick","Ohne e. V. persönliche, unbeschränkte Haftung für Pacht und Schäden der Gemeinschaft."],
+   ["Erblose Garagen im Hof",2.4,1.8,"sand","Pacht- und Räumungskosten bleiben bei der Gemeinschaft hängen."],
+   ["Großreparatur (Dach, Tor)",2.6,1.6,"slate","Selbst gemacht günstig, mit Firma 800–2.300 €. Mit dem Alter wird Eigenleistung schwerer."],
+   ["Steigende Umlagen (Wasser, Strom, Waschplatz)",4.0,1.1,"slate","Niederschlagswasser, Strom, Waschplatz: kleine Beträge, die stetig steigen."],
+   ["Nachfrage sinkt (Demografie)",2.2,2.0,"slate","In schrumpfenden Städten weniger Autos und Mieter; in Dresden eher steigende Nachfrage."],
+   ["Zeitaufwand wächst",3.4,1.5,"slate","Mehr Garagen, mehr Wege, mehr Ehrenamt – Zeit ist das unsichtbarste Risiko."]
+  ];
+  const W=520,H=420,l=46,b=46,t=14,r=14;const X=v=>l+(v-0.5)/5*(W-l-r),Y=v=>t+(5.5-v)/5*(H-t-b);
+  let h=`<defs><linearGradient id="rg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${css("--moss-soft")}"/><stop offset=".55" stop-color="${css("--sand-soft")}"/><stop offset="1" stop-color="${css("--brick-soft")}"/></linearGradient></defs>`;
+  h+=`<rect x="${l}" y="${t}" width="${W-l-r}" height="${H-t-b}" rx="10" fill="url(#rg)"/>`;
+  h+=svgText((l+W-r)/2,H-12,"Wahrscheinlichkeit →",{a:"middle",fs:12,fw:700,fill:css("--ink")});
+  h+=`<text font-size="12" font-weight="700" fill="${css("--ink")}" text-anchor="middle" transform="translate(16,${(t+H-b)/2}) rotate(-90)">Schaden →</text>`;
+  h+=svgText(l+6,H-b-8,"selten · klein",{fs:10.5})+svgText(W-r-6,t+16,"häufig · teuer",{a:"end",fs:10.5});
+  R.forEach((x,k)=>{const cx=X(x[1]),cy=Y(x[2]);h+=`<circle cx="${cx}" cy="${cy}" r="14" fill="${css("--"+x[3])}"/><text x="${cx}" y="${cy+4.5}" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">${k+1}</text>`;});
+  $("#cRisk").innerHTML=h;
+  $("#riskList").innerHTML=R.map((x,k)=>`<li><b class="n" style="background:${css("--"+x[3])}">${k+1}</b><div><b>${x[0]}</b><p>${x[4]}</p></div></li>`).join("");
+}
+
+/* ============================================================
+   Ausgabe
+   ============================================================ */
+function tendency(delta,ref){
+  const r=delta/Math.max(ref,1);
+  if(r>0.15)return["g","Eher behalten"];
+  if(r<-0.15)return["r","Eher verkaufen"];
+  return["y","Knapp – andere Gründe entscheiden"];
+}
+function renderResults(){
+  const res=evalAll(G,P);
+  const mc=monteCarlo(G,P,1000);
+  const ep=expPath(G,P);
+  // Kopf
+  const [c,txt]=tendency(res.delta,res.sell);
+  $("#vTend").textContent=txt;
+  ["R","Y","G"].forEach(x=>$("#a"+x).classList.toggle("on",c===x.toLowerCase()));
+  const y1=G.map(g=>yearCF(g,P,1));const surplus=y1.reduce((s,y)=>s+y.cash,0),hours=y1.reduce((s,y)=>s+y.hours,0),zeit=y1.reduce((s,y)=>s+y.zeit,0);
+  $("#vWhy").innerHTML=`Behalten ist über ${P.jahre} Jahre auf heute umgerechnet <b>${eur(res.keep)}</b> wert, Verkaufen bringt <b>${eur(res.sell)}</b> – ${res.delta>=0?"ein Vorsprung":"ein Rückstand"} von <b>${eur(Math.abs(res.delta))}</b> fürs Behalten.`+(P.mietMarkt?"":(()=>{const m=evalAll(G,{...P,mietMarkt:true});return ` <b>Größter Hebel:</b> Mit Mieten auf Marktniveau wären es ${seur(m.delta)} – siehe „Was muss stimmen?“.`;})());
+  $("#kSurplus").textContent=eur(surplus);
+  $("#kSell").textContent=eur(res.sell);
+  $("#kHour").textContent=hours>0?num(surplus/hours,2)+" €":"–";
+  $("#kProb").textContent=num(mc.pWin*100)+" %";
+  // Einzeln
+  const order=res.per.map((r,i)=>({r,g:G[i],i})).sort((a,b)=>b.r.delta-a.r.delta);
+  $("#perGarage").innerHTML=`<tr><th>Garage</th><th class="r">Überschuss Jahr 1</th><th class="r">Stunden/Jahr</th><th class="r">Wert behalten</th><th class="r">Verkauf heute</th><th class="r">Vorsprung</th><th>Tendenz</th></tr>`+
+   order.map(({r,g,i})=>{const[cc,t]=tendency(r.delta,r.sell);const pc={g:"p-g",y:"p-y",r:"p-r"}[cc];
+    return `<tr><td><span class="gdot" style="background:${COLORS[i%COLORS.length]};width:22px;height:22px;display:inline-grid;font-size:.75rem">${i+1}</span> ${esc(g.name)}</td><td class="r">${eur(r.y1.cash)}</td><td class="r">${num(r.y1.hours,1)} h</td><td class="r">${eur(r.npv)}</td><td class="r">${eur(r.sell)}</td><td class="r"><b>${seur(r.delta)}</b></td><td><span class="pill ${pc}">${t.replace(" – andere Gründe entscheiden","")}</span></td></tr>`;}).join("")+
+   (res.tax>0?`<tr><td colspan="7" class="small muted">Bei Verkauf aller Garagen fällt geschätzt ${eur(res.tax)} Steuer auf den Gewinn an (Spekulationsfrist). Sie ist in der Summe oben enthalten.</td></tr>`:"");
+  document.querySelectorAll(".gr").forEach(el=>{const i=+el.dataset.i,r=res.per[i];if(!r)return;const[cc,t]=tendency(r.delta,r.sell);el.innerHTML=`Jahr 1: <b>${seur(r.y1.cash)}</b> · <span class="pill ${{g:"p-g",y:"p-y",r:"p-r"}[cc]}">${t.split(" –")[0]}</span>`;});
+  drawCompare(res);drawPath(mc,ep);drawHist(mc);drawTornado();drawWaterfall();drawRent();drawPrices();drawMoney(res);
+  renderBreakEven(res,mc);renderExample();renderEhren(surplus,hours,zeit);
+}
+function bisect(f,a,b){let fa=f(a);if(fa*f(b)>0)return null;for(let k=0;k<40;k++){const m=(a+b)/2,fm=f(m);if(fa*fm<=0)b=m;else{a=m;fa=fm;}}return (a+b)/2;}
+function renderMatrix(){
+  const cell=p=>{const d=evalAll(G,p).delta,sell=evalAll(G,p).sell;const[c,t]=tendency(d,sell);return `<td class="r"><b>${seur(d)}</b><br><span class="pill ${{g:"p-g",y:"p-y",r:"p-r"}[c]}">${t.split(" –")[0]}</span></td>`;};
+  $("#matrix").innerHTML=`<tr><th></th><th class="r">Zeit zählt (${num(P.stdWert,2)} €/h)</th><th class="r">Zeit zählt nicht</th></tr>`+
+   `<tr><td><b>Mieten wie heute</b></td>${cell({...P,mietMarkt:false})}${cell({...P,mietMarkt:false,stdWert:0})}</tr>`+
+   `<tr><td><b>Mieten an den Markt angepasst</b></td>${cell({...P,mietMarkt:true})}${cell({...P,mietMarkt:true,stdWert:0})}</tr>`;
+}
+function renderBreakEven(res,mc){renderMatrix();
+  const kB=bisect(x=>evalAll(G,{...P,kuendProb:x}).delta,0,40);
+  const vB=bisect(f=>evalAll(G.map(g=>({...g,verk:g.verk*f})),P).delta,0.05,6);
+  const avgV=G.reduce((s,g)=>s+g.verk,0)/G.length;
+  const sB=bisect(x=>evalAll(G,{...P,stdWert:x}).delta,0,100);
+  const card=(t,b,s)=>`<div class="card"><span class="pill p-s">Kipppunkt</span><h3>${t}</h3><p>${b}</p>${s?`<p class="small">${s}</p>`:""}</div>`;
+  $("#breakEven").innerHTML=
+   card("Ab welchem Preis lohnt Verkaufen?",vB!=null?`Ab etwa <b>${eur(vB*avgV)} je Garage</b> (im Schnitt) ist Verkaufen besser als Behalten.`:"Mit diesen Werten gibt es keinen sinnvollen Kipppunkt.","Angebote in der Gegend: 2.900–9.500 €.")+
+   card("Wie viel Kündigungsrisiko verträgt das Behalten?",kB!=null?`Behalten lohnt, solange das Risiko unter etwa <b>${num(kB,1)} % pro Jahr</b> je Hof liegt (über 10 Jahre ≈ ${num((1-Math.pow(1-kB/100,10))*100)} %).`:(res.delta>0?"Behalten bleibt selbst bei hohem Risiko vorn.":"Verkaufen ist schon ohne Kündigungsrisiko besser."),"")+
+   card("Was darf deine Stunde wert sein?",sB!=null?`Wenn dir eine Stunde mehr als <b>${num(sB,2)} €</b> wert ist, spricht die Rechnung fürs Verkaufen.`:(res.delta>0?"Behalten bleibt vorn, egal wie du deine Zeit bewertest.":"Selbst wenn deine Zeit nichts kostet, ist Verkaufen vorn."),`Zum Vergleich: Mindestlohn 13,90 €; Spanne der Simulation: ${seur(mc.p10)} bis ${seur(mc.p90)}.`);
+}
+function fillExSel(){const s=$("#exSel"),v=s.value;s.innerHTML=G.map((g,i)=>`<option value="${i}">${i+1}. ${esc(g.name)}</option>`).join("");if(v&&+v<G.length)s.value=v;else s.value=Math.min(2,G.length-1);}
+$("#exSel").onchange=()=>renderExample();
+function renderExample(){
+  const i=+$("#exSel").value||0,g=G[i];if(!g)return;const y=yearCF(g,P,1),r=evalGarage(g,P);
+  const li=(a,b,cls)=>`<li${cls?` class="${cls}"`:""}><span>${a}</span><span class="${typeof b==="number"?(b<0?"neg":"pos"):""}">${typeof b==="number"?seur(b):b}</span></li>`;
+  $("#exTitle").textContent=`${g.name} – Jahr 1`;
+  $("#exSteps").innerHTML=
+   li(`Miete: ${num(rentYear(g,P,1)/12,2)} € × 12`,y.miete)+
+   li(`Leerstand ${num(P.ausfall,1)} % + Ärger-Mieter-Risiko`,-y.ausfall)+
+   li(`Pacht ${eur(g.pacht)} + ${num(P.pachtProb)} % × ${eur(g.plus)} Erhöhung`,-y.pacht)+
+   li("Umlagen (Wasser, Strom, Regenwasser …)",-y.uml)+
+   li(`Reparaturen (Rücklage + ${num(P.dachProb,1)} % × ${eur(P.dachKosten)})`,-y.rep)+
+   li("Versicherung",-y.vers)+
+   li(`Fahrten: ${g.fahrten} × 2 × ${g.km} km × ${num(P.kmSatz,2)} €`,-y.fahrt)+
+   li("= Gewinn vor Steuer",y.taxable,"sum")+
+   li(`Steuer ${num(P.steuer)} %`,-y.steuer)+
+   (y.ehrenGeld?li(`Ehrenamt: ${P.ehrenStd} h × ${num(P.ehrenSatz,2)} €`,y.ehrenGeld):"")+
+   li("= bleibt in der Tasche",y.cash,"sum")+
+   li(`Deine Zeit: ${num(y.hours,1)} h × ${num(P.stdWert,2)} €`,-y.zeit)+
+   li("= echter Gewinn (Zeit bezahlt)",y.net,"sum");
+  const rendite=g.verk>0?y.cash/g.verk*100:0;
+  $("#exCompare").innerHTML=
+   li("Verkaufserlös heute (nach Kosten)",r.sell)+
+   li(`…als Festgeld/Anlage zu ${num(P.zins,1)} % bringt pro Jahr`,r.sell*P.zins/100)+
+   li("Die Garage bringt pro Jahr (ohne Zeit)",y.cash)+
+   li("Rendite auf den Verkaufswert",num(rendite,1)+" %")+
+   li(`Wert beim Behalten (${P.jahre} J., auf heute umgerechnet)`,r.npv,"sum")+
+   li("Vorsprung fürs Behalten",r.delta,"sum");
+  $("#exNote").innerHTML=`Wahrscheinlichkeit, dass der Hof in ${P.jahre} Jahren noch besteht: <b>${num(r.survive*100)} %</b>. Kaufpreis damals (${eur(g.kauf)}) spielt keine Rolle mehr – außer für die Steuer beim Verkauf.`;
+}
+function renderEhren(surplus,hours,zeit){
+  const nV=G.filter(g=>g.vorstand).length,h=nV*P.ehrenStd,geld=h*P.ehrenSatz,wert=h*P.stdWert,ml=h*13.9;
+  const li=(a,b,cls)=>`<li${cls?` class="${cls}"`:""}><span>${a}</span><span>${b}</span></li>`;
+  $("#ehrenCalc").innerHTML=
+   li(`Vorstandsämter (Haken bei den Garagen)`,nV)+
+   li(`Stunden im Jahr (${nV} × ${P.ehrenStd} h)`,num(h)+" h")+
+   li(`Aufwandsentschädigung (× ${num(P.ehrenSatz,2)} €)`,eur(geld))+
+   li(`Zum Vergleich mit Mindestlohn 13,90 €`,eur(ml))+
+   li(`Unterschied zum Mindestlohn`,seur(geld-ml),"sum")+
+   li(`Nach deinem Stundenwert (${num(P.stdWert,2)} €) ist das Amt`,seur(geld-wert),"sum");
+  // 20-h-Stelle
+  const brutto=20*13.9*4.33,netto=1025,perM=surplus/12,hM=hours/12;
+  $("#jobCompare").innerHTML=`<div><ul class="calcsteps">
+   <li><span>20-h-Stelle zu Mindestlohn (brutto/Monat)</span><span>${eur(brutto)}</span></li>
+   <li><span>…netto grob (Midijob, Schätzung)</span><span>≈ ${eur(netto)}</span></li>
+   <li><span>Garagen: bleibt pro Monat (ohne Zeit)</span><span>${eur(perM)}</span></li>
+   <li class="sum"><span>Garagen im Verhältnis zum Netto-Gehalt</span><span>${num(perM/netto*100)} %</span></li>
+   <li><span>Arbeitszeit für die Garagen pro Monat</span><span>${num(hM,1)} h</span></li>
+   <li class="sum"><span>Garagen: Euro je Arbeitsstunde</span><span>${hM>0?num(perM/hM,2)+" €":"–"}</span></li>
+   <li><span>20-h-Stelle: Euro je Stunde netto</span><span>≈ ${num(netto/(20*4.33),2)} €</span></li></ul></div>
+   <div><p><b>Die Antwort:</b> Im Verhältnis zu einem kleinen Gehalt ist der Überschuss spürbar – ${num(perM/netto*100)} % zusätzlich. Das ist also nicht nur ein Eindruck. ${hM>0&&perM/hM>netto/(20*4.33)?`Pro Stunde verdient man mit den Garagen sogar <b>mehr</b> als im Job.`:`Pro Stunde verdient man mit den Garagen aber <b>weniger</b> als im Job – der Eindruck täuscht hier.`}</p>
+   <p>Aber Vorsicht beim Vergleich: Das Gehalt ist sicher und wächst mit Tarifen, der Garagenüberschuss kann durch eine Kündigung, eine Pachterhöhung oder einen Ärger-Mieter in einem Jahr ganz verschwinden. Und: Für das Gehalt gibt es Renten- und Krankenversicherung, für die Garagen nicht.</p></div>`;
+}
+
+/* ============================================================
+   Fachwörter, Navigation, Theme
+   ============================================================ */
+let bubble=null;
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".fw");
+  if(bubble&&(!b||!bubble.contains(e.target))){bubble.remove();bubble=null;}
+  if(!b)return;e.preventDefault();e.stopPropagation();
+  const g=GLOSS[b.dataset.fw];if(!g)return;
+  bubble=document.createElement("div");bubble.className="bubble";bubble.setAttribute("role","dialog");
+  bubble.innerHTML=`<button class="x" aria-label="Schließen">×</button><b>${g[0]}</b><br>${g[1]}`;
+  document.body.appendChild(bubble);
+  const r=b.getBoundingClientRect(),bw=bubble.offsetWidth;
+  let x=r.left+window.scrollX;x=Math.min(x,window.scrollX+document.documentElement.clientWidth-bw-10);x=Math.max(window.scrollX+8,x);
+  bubble.style.left=x+"px";bubble.style.top=(r.bottom+window.scrollY+8)+"px";
+  bubble.querySelector(".x").onclick=()=>{bubble.remove();bubble=null;};
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(bubble){bubble.remove();bubble=null;}if(placing){placing=null;$("#map").classList.remove("placing");}}});
+function setTheme(t){document.documentElement.dataset.theme=t;$("#themeBtn").textContent=t==="dark"?"☀ Hell":"☾ Dunkel";try{localStorage.setItem("garagenTheme",t);}catch(e){}}
+$("#themeBtn").onclick=()=>{setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");renderMap();drawRisk();renderResults();};
+(function(){let t=null;try{t=localStorage.getItem("garagenTheme");}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();
+const secs=[...document.querySelectorAll("main section")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll("nav.toc a").forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+e.target.id));const a=document.querySelector(`nav.toc a[href="#${e.target.id}"]`);if(a)a.scrollIntoView({block:"nearest",inline:"center"});}});},{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s=>io.observe(s));
+
+/* ============================================================
+   Start
+   ============================================================ */
+let timer=null;
+function schedule(){clearTimeout(timer);timer=setTimeout(()=>{save();renderResults();renderDist();},180);}
+function renderAll(){renderGarages();renderParams();syncParams();renderMap();fillExSel();drawRisk();renderResults();save();}
+$("#qlist").innerHTML=SOURCES.map((s,i)=>`<li id="q${i+1}"><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("");
+load();
+setTheme(document.documentElement.dataset.theme);
+renderAll();
+</script>
+</body>
+</html>
