@@ -189,6 +189,17 @@ select.big{font:inherit;padding:.5rem .7rem;border-radius:10px;border:1px solid 
 .risklist li{display:grid;grid-template-columns:2.2rem 1fr;gap:.6rem;padding:.7rem 0;border-bottom:1px dashed var(--line)}
 .risklist li b.n{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.9rem}
 .risklist li p{margin:.15rem 0;color:var(--muted);font-size:.95rem}
+.risklist li{scroll-margin-top:4rem;border-radius:10px;transition:background .4s}
+.risklist li:target,.risklist li.hl{background:var(--sand-soft)}
+.rkey{display:grid;grid-template-columns:1fr 1fr;gap:.3rem .8rem;margin-top:.5rem;font-size:.88rem}
+.rkey:empty{display:none}
+.rkey a{display:flex;align-items:center;gap:.4rem;color:var(--ink);text-decoration:none}
+.rkey b{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.75rem}
+.rlegend{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.88rem;color:var(--muted);margin-top:.5rem}
+.rlegend span{display:inline-flex;align-items:center;gap:.4rem}
+.rlegend i{width:14px;height:14px;border-radius:50%;display:inline-block}
+#cRisk a{cursor:pointer}
+#cRisk a:hover circle,#cRisk a:focus circle{stroke:var(--ink);stroke-width:2.5}
 
 footer{color:var(--muted);font-size:.86rem;padding:2rem 1.25rem 3rem;max-width:1120px;margin:2rem auto 0;border-top:1px solid var(--line)}
 ol.quellen{font-size:.88rem;color:var(--muted);padding-left:1.6rem;columns:2;column-gap:2rem}
@@ -389,7 +400,10 @@ ol.quellen a{word-break:break-word}
   <h2>Die Risiken – und welches das größte ist</h2>
   <p class="intro">Profis ordnen Risiken nach zwei Fragen: Wie wahrscheinlich ist es? Wie teuer wird es, wenn es passiert? Oben rechts liegt, was am meisten Aufmerksamkeit braucht.</p>
   <div class="grid g2">
-    <div class="fig"><h3>Risikokarte</h3><p class="sub">Einschätzung für typische DDR-Garagenhöfe in Sachsen, Stand Dezember 2026.</p><svg id="cRisk" viewBox="0 0 520 420"></svg></div>
+    <div class="fig"><h3>Welche Risiken wiegen am schwersten?</h3><p class="sub">Jeder Punkt ist ein Risiko. <b>Weiter rechts</b> = tritt eher ein, <b>weiter oben</b> = teurer, wenn es passiert. Oben rechts liegt also das Gefährlichste. Punkt antippen springt zur Erklärung darunter.</p><svg id="cRisk" role="img" aria-label="Risiken nach Wahrscheinlichkeit und Schaden"></svg>
+      <div class="rkey" id="rKey"></div>
+      <div class="rlegend"><span><i style="background:var(--brick)"></i>ernst</span><span><i style="background:var(--sand)"></i>spürbar</span><span><i style="background:var(--slate)"></i>klein</span></div>
+      <p class="small muted" style="margin:.5rem 0 0">Eigene Einschätzung aus der Recherche für typische DDR-Garagenhöfe in Sachsen, Stand Dezember 2026 – keine Messwerte.</p></div>
     <div class="card">
       <h3>Das größte Risiko: Kündigung – und damit Totalverlust</h3>
       <p>Der besondere Kündigungsschutz für DDR-Garagen ist ausgelaufen. Seitdem kann der Grundstückseigentümer den Pachtvertrag <b>ohne Grund</b> kündigen <a class="src" href="#q4">[4]</a>. Endet der Vertrag, gehört die Garage <b>automatisch dem Grundstückseigentümer</b> <a class="src" href="#q1">[1]</a>. Eine Entschädigung zum Zeitwert gibt es nicht mehr; nur, falls die Garage den Wert des Grundstücks erhöht – bei geplantem Abriss oder Neubau meist <b>nichts</b> <a class="src" href="#q2">[2]</a><a class="src" href="#q5">[5]</a>.</p>
@@ -1236,27 +1250,54 @@ function drawMoney(res){
   $("#cMoney").innerHTML=h;
 }
 function drawRisk(){
+  // [Name, Wahrscheinlichkeit 1–5, Schaden 1–5, Farbe, Erklärung, Kurzname]
   const R=[
-   ["Kündigung mit Totalverlust",3.2,4.6,"brick","Pachtvertrag endet, Garage fällt an den Grundeigentümer, keine Entschädigung. Bei geplanter Bebauung kaum abzuwenden."],
-   ["Abrisskosten selbst tragen",2.0,4.2,"brick","Nach 2022 rechtlich offen; bei Neuverträgen in der Regel Pflicht zur Räumung. 1.500–3.000 € je Garage."],
-   ["Pachterhöhung",4.4,2.2,"sand","Angekündigt +60 € pro Garage und Jahr; per Änderungskündigung durchsetzbar."],
-   ["Ärger-Mieter / Räumung",1.8,2.6,"sand","Selten, aber teuer: Mietausfall, Klage, Entrümpelung – oft mehrere Jahresüberschüsse."],
-   ["Haftung in GbR-Gemeinschaft",1.4,3.8,"brick","Ohne e. V. persönliche, unbeschränkte Haftung für Pacht und Schäden der Gemeinschaft."],
-   ["Erblose Garagen im Hof",2.4,1.8,"sand","Pacht- und Räumungskosten bleiben bei der Gemeinschaft hängen."],
-   ["Großreparatur (Dach, Tor)",2.6,1.6,"slate","Selbst gemacht günstig, mit Firma 800–2.300 €. Mit dem Alter wird Eigenleistung schwerer."],
-   ["Steigende Umlagen (Wasser, Strom, Waschplatz)",4.0,1.1,"slate","Niederschlagswasser, Strom, Waschplatz: kleine Beträge, die stetig steigen."],
-   ["Nachfrage sinkt (Demografie)",2.2,2.0,"slate","In schrumpfenden Städten weniger Autos und Mieter; in Dresden eher steigende Nachfrage."],
-   ["Zeitaufwand wächst",3.4,1.5,"slate","Mehr Garagen, mehr Wege, mehr Ehrenamt – Zeit ist das unsichtbarste Risiko."]
+   ["Kündigung mit Totalverlust",3.2,4.6,"brick","Pachtvertrag endet, Garage fällt an den Grundeigentümer, keine Entschädigung. Bei geplanter Bebauung kaum abzuwenden.","Kündigung, Totalverlust"],
+   ["Abrisskosten selbst tragen",2.0,4.2,"brick","Nach 2022 rechtlich offen; bei Neuverträgen in der Regel Pflicht zur Räumung. 1.500–3.000 € je Garage.","Abrisskosten"],
+   ["Pachterhöhung",4.4,2.2,"sand","Angekündigt +60 € pro Garage und Jahr; per Änderungskündigung durchsetzbar.","Pachterhöhung"],
+   ["Ärger-Mieter / Räumung",1.8,2.6,"sand","Selten, aber teuer: Mietausfall, Klage, Entrümpelung – oft mehrere Jahresüberschüsse.","Ärger mit Mietern"],
+   ["Haftung in GbR-Gemeinschaft",1.4,3.8,"brick","Ohne e. V. persönliche, unbeschränkte Haftung für Pacht und Schäden der Gemeinschaft.","Haftung GbR"],
+   ["Erblose Garagen im Hof",2.5,1.85,"sand","Pacht- und Räumungskosten bleiben bei der Gemeinschaft hängen.","Erblose Garagen"],
+   ["Großreparatur (Dach, Tor)",2.75,1.45,"slate","Selbst gemacht günstig, mit Firma 800–2.300 €. Mit dem Alter wird Eigenleistung schwerer.","Großreparatur"],
+   ["Steigende Umlagen (Wasser, Strom, Waschplatz)",4.0,1.1,"slate","Niederschlagswasser, Strom, Waschplatz: kleine Beträge, die stetig steigen.","Umlagen steigen"],
+   ["Nachfrage sinkt (Demografie)",2.1,2.15,"slate","In schrumpfenden Städten weniger Autos und Mieter; in Dresden eher steigende Nachfrage.","Nachfrage sinkt"],
+   ["Zeitaufwand wächst",3.4,1.5,"slate","Mehr Garagen, mehr Wege, mehr Ehrenamt – Zeit ist das unsichtbarste Risiko.","Mehr Zeitaufwand"]
   ];
-  const W=520,H=420,l=46,b=46,t=14,r=14;const X=v=>l+(v-0.5)/5*(W-l-r),Y=v=>t+(5.5-v)/5*(H-t-b);
+  // Zeichnung in echter Pixelbreite, damit die Beschriftung auch auf dem Handy lesbar bleibt
+  const svg=$("#cRisk");const W=Math.max(300,Math.min(640,Math.round(svg.getBoundingClientRect().width)||520));
+  const H=Math.round(W<480?W*1.45:W*0.8);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const l=30,b=34,t=10,r=8,fs=W<420?11.5:12.5,cr=W<420?12:14;
+  const X=v=>l+(v-0.5)/5*(W-l-r),Y=v=>t+(5.5-v)/5*(H-t-b);
   let h=`<defs><linearGradient id="rg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${css("--moss-soft")}"/><stop offset=".55" stop-color="${css("--sand-soft")}"/><stop offset="1" stop-color="${css("--brick-soft")}"/></linearGradient></defs>`;
   h+=`<rect x="${l}" y="${t}" width="${W-l-r}" height="${H-t-b}" rx="10" fill="url(#rg)"/>`;
-  h+=svgText((l+W-r)/2,H-12,"Wahrscheinlichkeit →",{a:"middle",fs:12,fw:700,fill:css("--ink")});
-  h+=`<text font-size="12" font-weight="700" fill="${css("--ink")}" text-anchor="middle" transform="translate(16,${(t+H-b)/2}) rotate(-90)">Schaden →</text>`;
+  h+=svgText((l+W-r)/2,H-10,"Wahrscheinlichkeit →",{a:"middle",fs:12,fw:700,fill:css("--ink")});
+  h+=`<text font-size="12" font-weight="700" fill="${css("--ink")}" text-anchor="middle" transform="translate(14,${(t+H-b)/2}) rotate(-90)">Schaden →</text>`;
   h+=svgText(l+6,H-b-8,"selten · klein",{fs:10.5})+svgText(W-r-6,t+16,"häufig · teuer",{a:"end",fs:10.5});
-  R.forEach((x,k)=>{const cx=X(x[1]),cy=Y(x[2]);h+=`<circle cx="${cx}" cy="${cy}" r="14" fill="${css("--"+x[3])}"/><text x="${cx}" y="${cy+4.5}" font-size="12.5" font-weight="700" fill="${onCol(css("--"+x[3]))}" text-anchor="middle">${k+1}</text>`;});
-  $("#cRisk").innerHTML=h;
-  $("#riskList").innerHTML=R.map((x,k)=>`<li><b class="n" style="background:${css("--"+x[3])};color:${onCol(css("--"+x[3]))}">${k+1}</b><div><b>${x[0]}</b><p>${x[4]}</p></div></li>`).join("");
+  // Beschriftungen ohne Überlappung platzieren: rechts, links, oben, unten probieren
+  const pts=R.map(x=>({x:X(x[1]),y:Y(x[2])}));
+  const boxes=pts.map(p=>({x0:p.x-cr,y0:p.y-cr,x1:p.x+cr,y1:p.y+cr}));
+  boxes.push({x0:W-r-100,y0:t,x1:W-r,y1:t+22},{x0:l,y0:H-b-22,x1:l+90,y1:H-b});
+  const hit=(a,c)=>a.x0<c.x1&&a.x1>c.x0&&a.y0<c.y1&&a.y1>c.y0;
+  const labels=R.map((x,k)=>{const p=pts[k],w=x[5].length*fs*0.62,hh=fs+2,dy=cr*0.75;
+    const opts=[[p.x+cr+4,p.y+fs*0.36,"start",{x0:p.x+cr+2,y0:p.y-hh/2,x1:p.x+cr+6+w,y1:p.y+hh/2}],
+      [p.x-cr-4,p.y+fs*0.36,"end",{x0:p.x-cr-6-w,y0:p.y-hh/2,x1:p.x-cr-2,y1:p.y+hh/2}],
+      [p.x,p.y-cr-5,"middle",{x0:p.x-w/2,y0:p.y-cr-5-hh,x1:p.x+w/2,y1:p.y-cr-3}],
+      [p.x,p.y+cr+fs+2,"middle",{x0:p.x-w/2,y0:p.y+cr+1,x1:p.x+w/2,y1:p.y+cr+fs+5}],
+      [p.x+cr*0.6,p.y-dy-4,"start",{x0:p.x+cr*0.6,y0:p.y-dy-4-hh,x1:p.x+cr*0.6+w,y1:p.y-dy-2}],
+      [p.x+cr*0.6,p.y+dy+fs+2,"start",{x0:p.x+cr*0.6,y0:p.y+dy+1,x1:p.x+cr*0.6+w,y1:p.y+dy+fs+5}],
+      [p.x-cr*0.6,p.y-dy-4,"end",{x0:p.x-cr*0.6-w,y0:p.y-dy-4-hh,x1:p.x-cr*0.6,y1:p.y-dy-2}],
+      [p.x-cr*0.6,p.y+dy+fs+2,"end",{x0:p.x-cr*0.6-w,y0:p.y+dy+1,x1:p.x-cr*0.6,y1:p.y+dy+fs+5}]];
+    const inside=o=>o[3].x0>=l+2&&o[3].x1<=W-r-2&&o[3].y0>=t+2&&o[3].y1<=H-b-2;
+    const o=opts.find(o=>inside(o)&&!boxes.some(c=>hit(o[3],c)));
+    if(o)boxes.push(o[3]);return o||null;});
+  R.forEach((x,k)=>{const p=pts[k],col=css("--"+x[3]),L=labels[k];
+    h+=`<a href="#risk${k+1}" aria-label="${k+1}: ${esc(x[0])}"><title>${k+1}: ${esc(x[0])}</title><circle cx="${p.x}" cy="${p.y}" r="${cr}" fill="${col}"/><text x="${p.x}" y="${p.y+4.5}" font-size="12.5" font-weight="700" fill="${onCol(col)}" text-anchor="middle">${k+1}</text>`+
+      (L?`<text x="${L[0]}" y="${L[1]}" font-size="${fs}" font-weight="600" fill="${css("--ink")}" text-anchor="${L[2]}" paint-order="stroke" stroke="${css("--card")}" stroke-width="3" stroke-linejoin="round">${esc(x[5])}</text>`:"")+`</a>`;});
+  svg.innerHTML=h;
+  // Was im Bild keinen Platz fand (enges Handy), steht als kleine Zuordnung darunter
+  const miss=R.map((x,k)=>[x,k]).filter(([,k])=>!labels[k]);
+  $("#rKey").innerHTML=miss.map(([x,k])=>`<a href="#risk${k+1}"><b style="background:${css("--"+x[3])};color:${onCol(css("--"+x[3]))}">${k+1}</b>${esc(x[5])}</a>`).join("");
+  $("#riskList").innerHTML=R.map((x,k)=>`<li id="risk${k+1}"><b class="n" style="background:${css("--"+x[3])};color:${onCol(css("--"+x[3]))}">${k+1}</b><div><b>${x[0]}</b><p>${x[4]}</p></div></li>`).join("");
 }
 
 /* ============================================================
@@ -1394,6 +1435,12 @@ secs.forEach(s=>io.observe(s));
    ============================================================ */
 let timer=null;
 function schedule(){clearTimeout(timer);timer=setTimeout(()=>{save();renderResults();renderDist();},180);}
+// Punkt oder Zuordnung antippen: zur Erklärung scrollen und kurz hervorheben
+document.addEventListener("click",e=>{const a=e.target.closest("#cRisk a,#rKey a");if(!a)return;e.preventDefault();
+  const li=document.getElementById(a.getAttribute("href").slice(1));if(!li)return;
+  document.querySelectorAll(".risklist li.hl").forEach(x=>x.classList.remove("hl"));
+  li.classList.add("hl");li.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>li.classList.remove("hl"),2500);});
+let riskW=0;addEventListener("resize",()=>{const w=Math.round($("#cRisk").getBoundingClientRect().width);if(Math.abs(w-riskW)>20){riskW=w;drawRisk();}});
 function renderAll(){renderGarages();renderParams();syncParams();renderMap();fillExSel();drawRisk();renderResults();save();}
 $("#qlist").innerHTML=SOURCES.map((s,i)=>`<li id="q${i+1}"><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("");
 load();
