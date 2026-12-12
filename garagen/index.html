@@ -12,6 +12,7 @@
   --sand:#c79a3a;--sand-soft:#f6ecd2;--slate:#56606a;--slate-soft:#e6e8ea;
   --hero:#24221f;--hero2:#33302b;--def:#8a6a1f;--def-bg:#fbf3df;
   --shadow:0 18px 40px -28px rgba(40,30,20,.45);
+  color-scheme:light;
 }
 html[data-theme=dark]{
   --paper:#171615;--ink:#ece8e1;--muted:#a9a298;--line:#34312d;--card:#201f1d;--soft:#2a2825;
@@ -19,6 +20,7 @@ html[data-theme=dark]{
   --sand:#e1b85c;--sand-soft:#352c19;--slate:#aab4be;--slate-soft:#2a2e32;
   --hero:#0f0e0d;--hero2:#1d1b19;--def:#e1b85c;--def-bg:#2e2817;
   --shadow:0 18px 40px -28px rgba(0,0,0,.8);
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -29,6 +31,10 @@ a{color:var(--rust)}
 .muted{color:var(--muted)}
 .small{font-size:.88rem}
 button{font:inherit;cursor:pointer}
+input,select{accent-color:var(--rust)}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input:focus-visible,select:focus-visible,button:focus-visible,.btn:focus-within{outline:2px solid var(--rust);outline-offset:2px}
 
 /* Kopf */
 .hero{background:radial-gradient(900px 420px at 85% -10%,#4a3422 0%,transparent 60%),var(--hero);color:#f3ede4;padding:3.6rem 0 2.6rem}
@@ -99,7 +105,8 @@ details .dbody ul{padding-left:1.15rem;margin:.4rem 0}
 /* Garagen-Karten */
 .gtools{display:flex;gap:.6rem;flex-wrap:wrap;margin:.2rem 0 1rem}
 .btn{background:var(--rust);color:#fff;border:0;border-radius:12px;padding:.65rem 1.05rem;font-weight:600;min-height:44px}
-html[data-theme=dark] .btn{color:#1b130d}
+html[data-theme=dark] .btn:not(.ghost){color:#1b130d}
+.btn.ghost:hover{border-color:var(--rust)}
 .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .btn.small{padding:.4rem .75rem;min-height:38px;font-size:.9rem}
 .gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
@@ -116,7 +123,7 @@ html[data-theme=dark] .btn{color:#1b130d}
 .gfields input,.gfields select{font:inherit;font-size:1rem;padding:.45rem .55rem;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);width:100%;min-height:42px}
 .gfields input.isdef{background:var(--def-bg);color:var(--def)}
 .gcheck{display:flex!important;flex-direction:row!important;align-items:center;gap:.5rem!important;font-size:.9rem!important;color:var(--ink)!important}
-.gcheck input{width:22px;height:22px;min-height:0}
+.gcheck input{flex:none;width:22px;height:22px;min-height:0;margin:0}
 .gres{margin-top:.7rem;padding-top:.6rem;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;align-items:center;font-size:.92rem}
 .gres b{font-family:Georgia,serif;font-size:1.05rem}
 .mapbtn{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:.35rem .7rem;font-size:.85rem;min-height:38px}
@@ -142,7 +149,7 @@ html[data-theme=dark] .btn{color:#1b130d}
 .prow .val{display:flex;align-items:center;gap:.3rem;flex:none}
 .prow .val input{width:5.6rem;font:inherit;font-size:1rem;text-align:right;padding:.3rem .45rem;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:40px}
 .prow .val input.isdef{background:var(--def-bg);color:var(--def)}
-.prow .val .u{font-size:.8rem;color:var(--muted);min-width:2.4rem}
+.prow .val .u{font-size:.8rem;color:var(--muted);width:4.4rem;line-height:1.2}
 .prow input[type=range]{width:100%;accent-color:var(--rust);margin:.35rem 0 0;height:28px}
 .prow .help{font-size:.85rem;color:var(--muted);margin-top:.1rem}
 .rst{background:none;border:0;color:var(--def);font-size:1.05rem;min-width:34px;min-height:34px;border-radius:8px;visibility:hidden}
@@ -151,7 +158,7 @@ html[data-theme=dark] .btn{color:#1b130d}
 .legend-def{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;color:var(--muted)}
 .legend-def i{display:inline-block;width:2.2rem;height:1.2rem;border-radius:6px;background:var(--def-bg);border:1px solid var(--line)}
 .switch{display:flex;align-items:center;gap:.6rem;padding:.55rem 0;border-bottom:1px dashed var(--line);font-weight:600;font-size:.95rem}
-.switch input{width:24px;height:24px;accent-color:var(--rust);flex:none}
+.switch input{width:24px;height:24px;flex:none;margin:0}
 
 /* Ergebnis */
 .fig{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem;margin:1rem 0;box-shadow:var(--shadow)}
@@ -166,6 +173,9 @@ table.t th,table.t td{padding:.55rem .5rem;border-bottom:1px solid var(--line);t
 table.t th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
 table.t td.r,table.t th.r{text-align:right;white-space:nowrap}
 .scroll{overflow-x:auto}
+/* Farbpunkt + Name: Folgezeilen bleiben bündig unter dem Namen */
+.gn{display:flex;gap:.45rem;align-items:flex-start;min-width:8.5rem}
+.gn .gdot{width:22px;height:22px;font-size:.75rem;margin-top:.1rem}
 .calcsteps{list-style:none;padding:0;margin:0;font-variant-numeric:tabular-nums}
 .calcsteps li{display:flex;justify-content:space-between;gap:1rem;padding:.42rem 0;border-bottom:1px dashed var(--line)}
 .calcsteps li span:first-child{color:var(--muted)}
@@ -206,6 +216,7 @@ ol.quellen a{word-break:break-word}
   section{padding:2.6rem 0 .4rem}
   .card,.fig{padding:1rem}
   .gfields{grid-template-columns:1fr 1fr}
+  .gtools .btn{flex:1 1 auto;justify-content:center;text-align:center}
 }
 @media (max-width:360px){.kpis{grid-template-columns:1fr}.gfields{grid-template-columns:1fr}}
 @media print{nav.toc,.themebtn,.gtools,.mapbtn,.rst{display:none}.hero{background:#fff;color:#000}}
@@ -810,6 +821,10 @@ const seur=(v,d=0)=>(v>0?"+":v<0?"−":"")+num(Math.abs(v),d)+" €";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),2200);}
 function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+// Ziffer auf farbigem Kreis: weiß auf dunklen, fast schwarz auf hellen Farben
+function onCol(c){const m=/^#?([0-9a-f]{6})$/i.exec(c);if(!m)return "#fff";const n=parseInt(m[1],16);
+  const L=[n>>16,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});
+  const l=.2126*L[0]+.7152*L[1]+.0722*L[2];return (1.05)/(l+.05)>=4.5?"#fff":"#1b130d";}
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function hav(a,b){const R=6371,r=Math.PI/180,dLa=(b.lat-a.lat)*r,dLo=(b.lon-a.lon)*r;const x=Math.sin(dLa/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
 
@@ -945,7 +960,7 @@ function renderGarages(){
   G.forEach((g,idx)=>{
     const c=document.createElement("div");c.className="gcard"+(idx===selG?" sel":"");
     const col=COLORS[idx%COLORS.length];
-    c.innerHTML=`<div class="ghead"><span class="gdot" style="background:${col}">${idx+1}</span><input class="gname" data-k="name" value="${esc(g.name)}" aria-label="Name der Garage"><button class="gdel" title="Garage entfernen" aria-label="Garage ${esc(g.name)} entfernen">×</button></div>
+    c.innerHTML=`<div class="ghead"><span class="gdot" style="background:${col};color:${onCol(col)}">${idx+1}</span><input class="gname" data-k="name" value="${esc(g.name)}" aria-label="Name der Garage"><button class="gdel" title="Garage entfernen" aria-label="Garage ${esc(g.name)} entfernen">×</button></div>
     <div class="gfields">
       <label class="full">Hof (gleicher Name = gleicher Pachtvertrag)<input data-k="hof" value="${esc(g.hof||"")}"></label>
       ${GF.map(([k,l])=>`<label>${l}<input type="number" inputmode="decimal" data-k="${k}" value="${g[k]}" class="${defFor(idx,k)===g[k]?"isdef":""}"></label>`).join("")}
@@ -997,7 +1012,7 @@ function renderMap(){
   h+=`<g><rect x="${sx-8}" y="${sy-8}" width="16" height="16" rx="3" fill="${css("--ink")}"/><text x="${sx+12}" y="${sy+18}" font-size="12" font-weight="700" fill="${css("--ink")}">Start</text></g>`;
   G.forEach((g,idx)=>{if(g.lat==null)return;const[x,y]=px(g.lat,g.lon);const col=COLORS[idx%COLORS.length];
     h+=`<line x1="${sx}" y1="${sy}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="1.2" stroke-dasharray="4 4" opacity=".5"/>`;
-    h+=`<g class="pin" data-i="${idx}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${idx===selG?15:12}" fill="${col}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+4.5}" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">${idx+1}</text></g>`;});
+    h+=`<g class="pin" data-i="${idx}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${idx===selG?15:12}" fill="${col}" stroke="#fff" stroke-width="2.5"/><text x="${x}" y="${y+4.5}" font-size="12" font-weight="700" fill="${onCol(col)}" text-anchor="middle">${idx+1}</text></g>`;});
   s.innerHTML=h;
   s.querySelectorAll(".pin").forEach(el=>el.addEventListener("click",ev=>{if(placing)return;ev.stopPropagation();const i=+el.dataset.i;selG=i;renderGarages();renderMap();document.querySelectorAll(".gcard")[i].scrollIntoView({behavior:"smooth",block:"center"});}));
   renderDist();
@@ -1015,7 +1030,7 @@ $("#kmFromMap").onclick=()=>{G.forEach(g=>{if(g.lat!=null)g.km=Math.round(hav(ST
 function renderDist(){
   const rows=G.map((g,idx)=>{const d=g.lat!=null?hav(START,g)*1.3:null;const col=COLORS[idx%COLORS.length];
     const osm=g.lat!=null?`<a href="https://www.openstreetmap.org/?mlat=${g.lat.toFixed(4)}&mlon=${g.lon.toFixed(4)}#map=15/${g.lat.toFixed(4)}/${g.lon.toFixed(4)}" target="_blank" rel="noopener">in OpenStreetMap ansehen</a>`:"";
-    return `<tr><td><span class="gdot" style="background:${col};width:22px;height:22px;display:inline-grid;font-size:.75rem">${idx+1}</span> ${esc(g.name)}<br><span class="small">${osm}</span></td><td class="r">${d!=null?"≈ "+num(d)+" km":"–"}</td><td class="r">${num(g.km)} km im Rechner</td></tr>`;}).join("");
+    return `<tr><td><span class="gn"><span class="gdot" style="background:${col};color:${onCol(col)}">${idx+1}</span><span>${esc(g.name)}<br><span class="small">${osm}</span></span></span></td><td class="r">${d!=null?"≈ "+num(d)+" km":"–"}</td><td class="r">${num(g.km)} km im Rechner</td></tr>`;}).join("");
   $("#distTable").innerHTML=`<tr><th>Garage</th><th class="r">Karte</th><th class="r">Eingetragen</th></tr>${rows}`;
 }
 
@@ -1203,7 +1218,7 @@ function drawPrices(){
 }
 function drawMoney(res){
   const W=720,H=320,l=64,r=150,t=16,b=34,N=10,S=res.sell;
-  const lines=[["Tagesgeld 2,2 %",0.022,css("--slate")],["Bundesanleihe 3,1 %",0.031,"#6d93a6"],["Festgeld 3,6 %",0.036,css("--sand")],["ETF 6 % (erwartet)",0.06,css("--moss")]];
+  const lines=[["Tagesgeld 2,2 %",0.022,css("--slate")],["Bundesanleihe 3,1 %",0.031,"#6d93a6"],["Festgeld 3,6 %",0.036,css("--def")],["ETF 6 % (erwartet)",0.06,css("--moss")]];
   const etfLo=k=>S*Math.pow(1.04,k),etfHi=k=>S*Math.pow(1.08,k);
   const p10=JSON.parse(JSON.stringify(P));p10.jahre=10;const ep=expPath(G,p10);
   const mx=Math.max(etfHi(N),...ep)*1.05,mn=Math.min(0,...ep)*1.05;
@@ -1239,9 +1254,9 @@ function drawRisk(){
   h+=svgText((l+W-r)/2,H-12,"Wahrscheinlichkeit →",{a:"middle",fs:12,fw:700,fill:css("--ink")});
   h+=`<text font-size="12" font-weight="700" fill="${css("--ink")}" text-anchor="middle" transform="translate(16,${(t+H-b)/2}) rotate(-90)">Schaden →</text>`;
   h+=svgText(l+6,H-b-8,"selten · klein",{fs:10.5})+svgText(W-r-6,t+16,"häufig · teuer",{a:"end",fs:10.5});
-  R.forEach((x,k)=>{const cx=X(x[1]),cy=Y(x[2]);h+=`<circle cx="${cx}" cy="${cy}" r="14" fill="${css("--"+x[3])}"/><text x="${cx}" y="${cy+4.5}" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">${k+1}</text>`;});
+  R.forEach((x,k)=>{const cx=X(x[1]),cy=Y(x[2]);h+=`<circle cx="${cx}" cy="${cy}" r="14" fill="${css("--"+x[3])}"/><text x="${cx}" y="${cy+4.5}" font-size="12.5" font-weight="700" fill="${onCol(css("--"+x[3]))}" text-anchor="middle">${k+1}</text>`;});
   $("#cRisk").innerHTML=h;
-  $("#riskList").innerHTML=R.map((x,k)=>`<li><b class="n" style="background:${css("--"+x[3])}">${k+1}</b><div><b>${x[0]}</b><p>${x[4]}</p></div></li>`).join("");
+  $("#riskList").innerHTML=R.map((x,k)=>`<li><b class="n" style="background:${css("--"+x[3])};color:${onCol(css("--"+x[3]))}">${k+1}</b><div><b>${x[0]}</b><p>${x[4]}</p></div></li>`).join("");
 }
 
 /* ============================================================
@@ -1271,7 +1286,7 @@ function renderResults(){
   const order=res.per.map((r,i)=>({r,g:G[i],i})).sort((a,b)=>b.r.delta-a.r.delta);
   $("#perGarage").innerHTML=`<tr><th>Garage</th><th class="r">Überschuss Jahr 1</th><th class="r">Stunden/Jahr</th><th class="r">Wert behalten</th><th class="r">Verkauf heute</th><th class="r">Vorsprung</th><th>Tendenz</th></tr>`+
    order.map(({r,g,i})=>{const[cc,t]=tendency(r.delta,r.sell);const pc={g:"p-g",y:"p-y",r:"p-r"}[cc];
-    return `<tr><td><span class="gdot" style="background:${COLORS[i%COLORS.length]};width:22px;height:22px;display:inline-grid;font-size:.75rem">${i+1}</span> ${esc(g.name)}</td><td class="r">${eur(r.y1.cash)}</td><td class="r">${num(r.y1.hours,1)} h</td><td class="r">${eur(r.npv)}</td><td class="r">${eur(r.sell)}</td><td class="r"><b>${seur(r.delta)}</b></td><td><span class="pill ${pc}">${t.replace(" – andere Gründe entscheiden","")}</span></td></tr>`;}).join("")+
+    return `<tr><td><span class="gn"><span class="gdot" style="background:${COLORS[i%COLORS.length]};color:${onCol(COLORS[i%COLORS.length])}">${i+1}</span><span>${esc(g.name)}</span></span></td><td class="r">${eur(r.y1.cash)}</td><td class="r">${num(r.y1.hours,1)} h</td><td class="r">${eur(r.npv)}</td><td class="r">${eur(r.sell)}</td><td class="r"><b>${seur(r.delta)}</b></td><td><span class="pill ${pc}">${t.replace(" – andere Gründe entscheiden","")}</span></td></tr>`;}).join("")+
    (res.tax>0?`<tr><td colspan="7" class="small muted">Bei Verkauf aller Garagen fällt geschätzt ${eur(res.tax)} Steuer auf den Gewinn an (Spekulationsfrist). Sie ist in der Summe oben enthalten.</td></tr>`:"");
   document.querySelectorAll(".gr").forEach(el=>{const i=+el.dataset.i,r=res.per[i];if(!r)return;const[cc,t]=tendency(r.delta,r.sell);el.innerHTML=`Jahr 1: <b>${seur(r.y1.cash)}</b> · <span class="pill ${{g:"p-g",y:"p-y",r:"p-r"}[cc]}">${t.split(" –")[0]}</span>`;});
   drawCompare(res);drawPath(mc,ep);drawHist(mc);drawTornado();drawWaterfall();drawRent();drawPrices();drawMoney(res);
