@@ -211,7 +211,7 @@ section.alt .col{background:var(--page)}
 @media (max-width:760px){.levels,.locks{grid-template-columns:minmax(0,1fr)}}
 .note{margin-top:28px;background:var(--accent-bg);border-radius:20px;padding:20px 22px}
 .note b{font:600 1.15rem var(--serif);display:block;margin-bottom:4px}
-.note p{margin:0}
+.note p{margin:0}.note p+p{margin-top:10px}
 .state{display:inline-block;margin-top:14px;font-weight:600;font-size:.88rem;padding:.25rem .7rem;border-radius:999px;background:var(--accent-bg);color:var(--accent)}
 .state.test{background:var(--warn-bg);color:var(--warn)}
 .stationpic{width:100%;max-width:300px;margin:0 auto;background:var(--page);border:1px solid var(--border);border-radius:28px;padding:16px}
@@ -324,7 +324,7 @@ html[data-mode="light"] .d{display:none}
     <div>
       <span class="eyebrow">Unsere eigene Gesundheitsplattform · Stand Dezember 2026</span>
       <h1>Gesundheit, die <em>bei dir bleibt.</em></h1>
-      <p class="lead">HealthHub bringt Fitnessband, Messwerte, Arztbriefe, Essen und Training an einen Ort – auf dem eigenen Server zu Hause statt in fremden Clouds. Ein KI-Agent hilft beim Ordnen und Verstehen. Diese Seite zeigt, was es heute schon kann, wie man es bedient und wohin wir damit wollen.</p>
+      <p class="lead">HealthHub bringt Fitnessband, Messwerte, Arztbriefe, Essen und Training an einen Ort – auf dem eigenen Server zu Hause statt in fremden Clouds. Wer möchte, lässt sich von einer KI beim Ordnen und Verstehen helfen. Diese Seite zeigt, was es heute schon kann, wie man es bedient und wohin wir damit wollen.</p>
       <div class="cta">
         <a class="btn primary" href="#film"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Film ansehen (20 Sek.)</a>
         <a class="btn" href="#agent">Der Hub-Agent</a>
@@ -368,7 +368,7 @@ html[data-mode="light"] .d{display:none}
     </div>
     <div class="cards3">
       <div class="card t1 reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
-        <h3>Deine Daten bleiben zu Hause</h3><p>Das Band wird direkt ausgelesen, ohne Hersteller-Cloud. Alles liegt auf dem eigenen Server – unverändert im Original und jederzeit exportierbar.</p></div>
+        <h3>Deine Daten bleiben zu Hause</h3><p>Das Band wird direkt ausgelesen, ohne Hersteller-Cloud. Alles liegt auf dem eigenen Server – unverändert im Original und jederzeit exportierbar. Nur wer die KI nutzt, schickt dafür Ausgewähltes nach draußen: <a href="#datenweg">so läuft das</a>.</p></div>
       <div class="card t2 reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
         <h3>Ohne Druck, ohne Strafen</h3><p>Keine Mahnungen, keine roten Kreuze. HealthHub zählt das Gute – alkoholfreie Tage, Comebacks – und bietet Alternativen statt Belehrungen. Kranktage pausieren einfach.</p></div>
       <div class="card t3 reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div>
@@ -460,7 +460,10 @@ html[data-mode="light"] .d{display:none}
       <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M9 14l6 4M15 14l-6 4"/></svg><div><b>Kein Weg ins Heimnetz</b><span>Er läuft abgeschottet und erreicht zu Hause nur HealthHub, keine anderen Geräte.</span></div></li>
       <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 9l6 6M15 9l-6 6"/></svg><div><b>Keine Diagnosen</b><span>Er erklärt und bereitet Fragen für die Praxis vor. Bei Warnzeichen steht der Hinweis auf 112 ganz oben.</span></div></li>
     </ul>
-    <div class="note reveal"><b>Ehrlich gesagt: Hier verlassen Daten das Haus</b><p>Gestartet wird der Agent auf dem eigenen Server, gerechnet wird aber bei Anthropic, dem Anbieter der KI „Claude“. Was du für eine Frage freigibst, wird dafür dorthin übertragen. Vorgesehen ist dafür ein eigener KI-Zugang je Person. Wer das nicht möchte, lässt die KI aus. Alles andere funktioniert auch ohne sie.</p></div>
+    <div class="note reveal" id="datenweg"><b>Ehrlich gesagt: Hier verlassen Daten das Haus</b>
+      <p><strong>Warum?</strong> Eine KI, die Arztbriefe versteht und gute Antworten schreibt, braucht heute sehr viel Rechenleistung. Der kleine Server zu Hause schafft das noch nicht. Deshalb rechnet derzeit ein großes KI-Modell bei einem Anbieter im Ausland, in einem Rechenzentrum, das man über das Internet erreicht („Cloud“).</p>
+      <p><strong>Was heißt das für dich?</strong> Deine Frage und alles, was du dafür freigibst, wird dorthin geschickt, zum Beispiel ein Laborwert oder ein Foto vom Essen. Die Antwort kommt zurück und wird zu Hause gespeichert. Deine übrige Akte bleibt auf dem eigenen Server. Vorgesehen ist ein eigener KI-Zugang je Person. Wer das alles nicht möchte, lässt die KI aus: Der Rest funktioniert auch ohne sie.</p>
+      <p><strong>Wohin wir wollen:</strong> Möglichst viel, am Ende am liebsten alles, soll eine KI erledigen, die zu Hause läuft oder bei einem europäischen Anbieter. Einfache Aufgaben zuerst, schwierige, sobald die Modelle gut genug sind. So weit ist es noch nicht.</p></div>
   </div>
 </section>
 
@@ -816,9 +819,9 @@ html[data-mode="light"] .d{display:none}
       <div class="col reveal"><span class="tag">Als Nächstes</span><ul>
         <li>Messstation und Zifferblätter fertig erproben</li><li>Zuschauen, ob die Familie ohne Hilfe zurechtkommt</li><li>Gründlichkeit selbst wählen – mit Verbrauch vorab</li><li>Medikationsplan per Code scannen</li><li>Impfpass aus Zertifikaten füllen</li><li>Anträge &amp; Fristen: Bescheide erkennen, Widerspruch vorbereiten</li></ul></div>
       <div class="col reveal"><span class="tag">Später</span><ul>
-        <li>Fragen direkt an die Hausarztpraxis</li><li>Spracherkennung und KI zu Hause, ohne fremde Firmen</li><li>Team-Challenges im Haushalt</li><li>Familiengeschichte: Gesundheit und Stammbaum verbinden – nur mit Einwilligung</li></ul></div>
+        <li>Fragen direkt an die Hausarztpraxis</li><li>KI Schritt für Schritt nach Hause holen oder zu europäischen Anbietern, einfache Aufgaben zuerst</li><li>Spracherkennung zu Hause</li><li>Team-Challenges im Haushalt</li><li>Familiengeschichte: Gesundheit und Stammbaum verbinden – nur mit Einwilligung</li></ul></div>
       <div class="col reveal"><span class="tag">Die Vision</span><ul>
-        <li>„Mein Weg“: Fallakte und Briefing für die Ärzte</li><li>Hub-Team sucht Studien und Fachleute</li><li>Sequenzier-Befunde einlesen und einordnen</li><li>Persönlicher Krebsimpfstoff mit Ärzten und Laboren</li><li>Auch für Familien ohne Technikwissen</li></ul></div>
+        <li>„Mein Weg“: Fallakte und Briefing für die Ärzte</li><li>Hub-Team sucht Studien und Fachleute</li><li>Sequenzier-Befunde einlesen und einordnen</li><li>Persönlicher Krebsimpfstoff mit Ärzten und Laboren</li><li>Alle KI-Aufgaben laufen zu Hause oder in Europa</li><li>Auch für Familien ohne Technikwissen</li></ul></div>
     </div>
 
     <div class="rails">
