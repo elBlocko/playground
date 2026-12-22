@@ -189,6 +189,10 @@ section.alt .col{background:var(--page)}
 @media (max-width:600px){.road{grid-template-columns:minmax(0,1fr)}}
 /* Hub-Agent und Neues */
 .private{margin:20px 0 0;color:var(--text2)}
+.markt{background:var(--violet-bg);border-bottom:1px solid var(--border)}
+.markt .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px;color:var(--violet)}
+.markt span{flex:1 1 15rem;font-size:.98rem}
+.markt .btn{min-height:44px;color:var(--violet);border-color:currentColor;background:transparent}
 .pipe.five{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:1100px){.pipe.five{grid-template-columns:minmax(0,1fr)}.pipe.five li{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:14px}.pipe.five li::before{grid-row:1/4;margin:0}.pipe.five li:not(:last-child)::after{display:block;top:auto;bottom:-13px;left:34px;right:auto;width:2px;height:14px}}
 .levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
@@ -303,6 +307,14 @@ html[data-mode="light"] .d{display:none}
     </div>
   </div>
 </header>
+
+<!-- Getrennter Bereich: eigene Seite -->
+<aside class="markt" aria-label="Eigene Seite zu Markt und Verkauf">
+  <div class="wrap">
+    <span>Könnte man so etwas verkaufen? Ein Gedankenspiel auf einer eigenen Seite.</span>
+    <a class="btn" href="markt.html">Markt und Verkauf</a>
+  </div>
+</aside>
 
 <main id="inhalt">
 
@@ -448,7 +460,7 @@ html[data-mode="light"] .d{display:none}
       <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M9 14l6 4M15 14l-6 4"/></svg><div><b>Kein Weg ins Heimnetz</b><span>Er läuft abgeschottet und erreicht zu Hause nur HealthHub, keine anderen Geräte.</span></div></li>
       <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 9l6 6M15 9l-6 6"/></svg><div><b>Keine Diagnosen</b><span>Er erklärt und bereitet Fragen für die Praxis vor. Bei Warnzeichen steht der Hinweis auf 112 ganz oben.</span></div></li>
     </ul>
-    <div class="note reveal"><b>Ehrlich gesagt: Hier verlassen Daten das Haus</b><p>Gestartet wird der Agent auf dem eigenen Server, gerechnet wird aber bei Anthropic, dem Anbieter der KI „Claude“. Was du für eine Frage freigibst, wird dafür dorthin übertragen. Wer das nicht möchte, lässt die KI aus. Alles andere funktioniert auch ohne sie.</p></div>
+    <div class="note reveal"><b>Ehrlich gesagt: Hier verlassen Daten das Haus</b><p>Gestartet wird der Agent auf dem eigenen Server, gerechnet wird aber bei Anthropic, dem Anbieter der KI „Claude“. Was du für eine Frage freigibst, wird dafür dorthin übertragen. Vorgesehen ist dafür ein eigener KI-Zugang je Person. Wer das nicht möchte, lässt die KI aus. Alles andere funktioniert auch ohne sie.</p></div>
   </div>
 </section>
 
@@ -528,7 +540,7 @@ html[data-mode="light"] .d{display:none}
         <ul class="can">
           <li>Arztbriefe, Laborwerte, Impfpass, Bonusheft: viele Fotos oder PDFs auf einmal hochladen.</li>
           <li>Alles landet erst im <strong>Eingang</strong>; der Hub-Agent schlägt Art, Datum und Praxis vor und liest Laborwerte aus – du bestätigst.</li>
-          <li>Steht ein anderer Name aus der Familie darauf, weist er dich darauf hin.</li>
+          <li>Steht ein anderer Name darauf, bekommst du einen Hinweis.</li>
           <li>Röntgen-CDs: einfach den ganzen Ordner wählen, die Bilder lassen sich ansehen.</li>
           <li>Nach dem Termin: einsprechen, was in der Praxis gesagt wurde, und es einordnen lassen.</li>
           <li><strong>Arzt-Mappe:</strong> Fragen, Befunde und Werte für den Termin zusammenstellen – als PDF oder Text.</li>
@@ -837,6 +849,7 @@ html[data-mode="light"] .d{display:none}
       <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><div><b>Nachweis im Alltag</b><span>Viele Menschen müssten es sicher und ohne Hilfe bedienen können. Dazu kommen Haftung und Betreuung.</span></div></li>
     </ul>
     <p class="honest reveal">Ausgelesen werden nur eigene Geräte mit den eigenen Messwerten. Es besteht keine Verbindung zu den Herstellern der Geräte. HealthHub ersetzt keine ärztliche Beratung.</p>
+    <p class="reveal"><a href="markt.html">Ausführlich: Was es für Freunde, Bekannte oder einen echten Verkauf bräuchte</a></p>
   </div>
 </section>
 

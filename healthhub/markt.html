@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="system">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Könnte man HealthHub verkaufen? Ein Gedankenspiel</title>
+<meta name="description" content="Was es bräuchte, um ein privates Gesundheitsprojekt an Freunde, Bekannte oder offiziell weiterzugeben. Kein Angebot, keine Rechtsberatung.">
+<link rel="icon" href="bilder/icon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Thema vor dem ersten Zeichnen setzen (kein Aufblitzen)
+  (function(){var t="system";try{t=localStorage.getItem("hh-praes-theme")||"system"}catch(e){}
+  var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme=t;document.documentElement.dataset.mode=d?"dark":"light"})();
+</script>
+<style>
+:root{
+  --page:#f4f1eb;--surface:#fbfaf6;--neutral:#ece8df;--text:#2e2c29;--text2:#5f5a51;--border:rgba(80,66,44,.13);--border2:rgba(80,66,44,.26);
+  --accent:#0b7a6c;--accent-bg:#e1f2ef;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--violet:#534ab7;--violet-bg:#eeedfe;--coral:#993c1d;--coral-bg:#faece7;
+  --warn-bg:#faeeda;--warn:#854f0b;--primary:#2e2c29;--on-primary:#fff;--shadow:0 18px 40px -24px rgba(60,45,20,.35);
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:20px;--max:1120px;
+}
+html[data-mode="dark"]{
+  --page:#1c1a17;--surface:#24221e;--neutral:#312e28;--text:#e9e4dc;--text2:#b3ab9e;--border:rgba(231,225,215,.09);--border2:rgba(231,225,215,.18);
+  --accent:#5ed3c1;--accent-bg:#163b36;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--violet:#cbc7f2;--violet-bg:#2d2a45;--coral:#f5c4b3;--coral-bg:#47291f;
+  --warn-bg:#44361c;--warn:#fac775;--primary:#e9e4dc;--on-primary:#1c1a17;--shadow:0 18px 44px -22px rgba(0,0,0,.75);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--page);color:var(--text);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4.2vw,2.6rem)}
+h3{font-size:1.35rem}
+p{margin:0 0 1em;text-wrap:pretty}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.eyebrow{display:inline-block;font:700 .78rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem}
+.lead{font-size:1.15rem;color:var(--text2);max-width:46rem}
+.skip{position:absolute;left:-999px;top:8px;background:var(--primary);color:var(--on-primary);padding:.6rem 1rem;border-radius:10px;z-index:50}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* Kopfleiste */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--page) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:600 1.15rem var(--serif);color:var(--text);text-decoration:none;white-space:nowrap}
+.brand img{width:32px;height:32px}
+.top nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{color:var(--text);text-decoration:none;font-size:.95rem;padding:.5rem .75rem;border-radius:999px;white-space:nowrap}
+.top nav a:hover{background:var(--neutral)}
+.theme{display:flex;background:var(--neutral);border-radius:999px;padding:3px;gap:2px;flex:none}
+.theme button{border:0;background:transparent;color:var(--text2);font:500 .85rem var(--sans);padding:.42rem .7rem;border-radius:999px;cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px}
+.theme button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.theme svg{width:16px;height:16px}
+@media (max-width:860px){.top nav{display:none}.theme{margin-left:auto}.theme .lbl{display:none}}
+
+/* Hero */
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .img{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:7/4;background:var(--neutral)}
+.hero .img img{width:100%;height:100%;object-fit:cover}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 1.3rem;border-radius:999px;font:600 1rem var(--sans);text-decoration:none;border:1px solid var(--border2);color:var(--text);background:var(--surface)}
+.btn.primary{background:var(--primary);color:var(--on-primary);border-color:transparent}
+.btn svg{width:18px;height:18px}
+.caption{font-size:.8rem;color:var(--text2);margin-top:.5rem}
+@media (max-width:860px){.hero{padding:32px 0 24px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}}
+
+section{padding:72px 0}
+section.alt{background:var(--surface);border-block:1px solid var(--border)}
+@media (max-width:700px){section{padding:52px 0}}
+
+/* Film */
+.film{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:center}
+.player{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);background:#111;aspect-ratio:16/9}
+.player video{width:100%;height:100%;display:block}
+@media (max-width:860px){.film{grid-template-columns:minmax(0,1fr);gap:24px}}
+
+/* Grundsätze */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+section.alt .card{background:var(--page)}
+.card .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px}
+.card .ico svg{width:26px;height:26px}
+.card h3{margin-bottom:.35em}
+.card p{color:var(--text2);margin:0}
+.t1 .ico{background:var(--accent-bg);color:var(--accent)}
+.t2 .ico{background:var(--coral-bg);color:var(--coral)}
+.t3 .ico{background:var(--violet-bg);color:var(--violet)}
+@media (max-width:860px){.cards3{grid-template-columns:minmax(0,1fr)}}
+
+/* Datenfluss */
+.flow{margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:18px;box-shadow:var(--shadow)}
+section.alt .flow{background:var(--page)}
+.flow svg{width:100%;height:auto;display:block}
+.flow .n rect{fill:var(--page);stroke:var(--border2)}
+section.alt .flow .n rect{fill:var(--surface)}
+.flow .n.home rect{fill:var(--accent-bg);stroke:var(--accent)}
+.flow .n text{fill:var(--text);font:600 17px var(--sans)}
+.flow .n text.sub{fill:var(--text2);font:400 13.5px var(--sans)}
+.flow .line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:7 9;animation:flow 1.4s linear infinite}
+.flow .line.soft{stroke:var(--violet)}
+.flow .house{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:3 6;opacity:.7}
+.flow .lbl{fill:var(--accent);font:700 12px var(--sans);letter-spacing:.1em}
+.flow .ic{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.flow .flow-m{display:none}
+@media (max-width:700px){.flow .flow-d{display:none}.flow .flow-m{display:block}}
+
+/* Zahlen */
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:36px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px 16px;text-align:center}
+.stat b{display:block;font:600 2rem/1.1 var(--serif);color:var(--accent)}
+.stat span{font-size:.9rem;color:var(--text2)}
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:18px 10px;hyphens:auto}.stats .stat:last-child{grid-column:1/-1}}
+
+/* Anleitung */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+.chips a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 .95rem;border-radius:999px;background:var(--page);border:1px solid var(--border2);color:var(--text);text-decoration:none;font-size:.95rem}
+.chips a:hover{border-color:var(--accent);color:var(--accent)}
+.chapter{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center;padding:56px 0;border-top:1px solid var(--border)}
+.chapter:first-of-type{border-top:0}
+.chapter.flip{grid-template-columns:1fr 300px}
+.chapter.flip .phone{order:2}
+.phone{position:relative;border-radius:40px;padding:10px;background:#141311;box-shadow:var(--shadow),inset 0 0 0 1.5px #3a3833;max-width:300px;width:100%;margin:0 auto}
+.phone .scr{border-radius:31px;overflow:hidden;aspect-ratio:412/892;background:var(--neutral)}
+.phone .scr img{width:100%}
+.phone.two{display:flex;gap:14px;max-width:none;background:none;box-shadow:none;padding:0}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent-bg);color:var(--accent);font:700 .95rem var(--sans);margin-right:10px;vertical-align:middle}
+.chapter h3{font-size:clamp(1.5rem,3vw,2rem);display:flex;align-items:center}
+.can{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}
+.can li{position:relative;padding-left:28px;color:var(--text)}
+.can li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:7px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+.howto{background:var(--page);border:1px solid var(--border);border-radius:18px;padding:18px 20px}
+section.alt .howto{background:var(--page)}
+.howto h4{margin:0 0 10px;font:700 .8rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--text2)}
+.howto ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}
+.howto li{counter-increment:s;position:relative;padding-left:38px;min-height:26px}
+.howto li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font:700 .8rem var(--sans)}
+.k{display:inline-block;font-weight:600;background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:0 .45em;font-size:.93em;white-space:nowrap}
+.tip{margin-top:14px;font-size:.95rem;color:var(--text2)}
+@media (max-width:860px){
+  .chapter,.chapter.flip{grid-template-columns:minmax(0,1fr);gap:28px;padding:44px 0}
+  .chapter.flip .phone{order:0}
+  .phone{max-width:260px}
+}
+
+/* Browser-Ansicht */
+.browser{margin-top:28px;border-radius:18px;overflow:hidden;border:1px solid var(--border2);box-shadow:var(--shadow);background:var(--surface)}
+.browser .bar{display:flex;gap:7px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--border);background:var(--neutral)}
+.browser .bar i{width:11px;height:11px;border-radius:50%;background:var(--border2)}
+.browser .bar span{margin-left:12px;font-size:.8rem;color:var(--text2);background:var(--surface);border-radius:999px;padding:.15rem .8rem}
+
+/* Tag */
+.day{position:relative;margin-top:32px;display:grid;gap:16px}
+.day::before{content:"";position:absolute;left:27px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--s1),var(--s2),var(--s3),var(--violet))}
+.slot{position:relative;display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start}
+.slot .dot{width:56px;height:56px;border-radius:50%;background:var(--surface);border:2px solid var(--border2);display:grid;place-items:center;font:700 .85rem var(--sans);color:var(--text);z-index:1}
+.slot .body{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px 20px}
+.slot .body b{display:block;font-family:var(--serif);font-size:1.15rem;margin-bottom:2px}
+.slot .body p{margin:0;color:var(--text2)}
+
+/* Vision */
+.story{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:28px;overflow:hidden;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);margin-top:28px}
+.story .img{min-height:320px;background:#111}
+.story .img img{width:100%;height:100%;object-fit:cover}
+.story .txt{padding:32px}
+.story blockquote{margin:0 0 1em;font:italic 1.2rem/1.5 var(--serif);color:var(--text)}
+.src{font-size:.85rem;color:var(--text2)}
+@media (max-width:860px){.story{grid-template-columns:minmax(0,1fr)}.story .img{min-height:0;aspect-ratio:7/4}.story .txt{padding:24px}}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.col{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px}
+section.alt .col{background:var(--page)}
+.col .tag{display:inline-block;font:700 .75rem var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:.3rem .65rem;border-radius:999px;margin-bottom:12px}
+.col:nth-child(1) .tag{background:var(--accent-bg);color:var(--accent)}
+.col:nth-child(2) .tag{background:var(--warn-bg);color:var(--warn)}
+.col:nth-child(3) .tag{background:var(--coral-bg);color:var(--coral)}
+.col:nth-child(4) .tag{background:var(--violet-bg);color:var(--violet)}
+.col ul{margin:0;padding-left:1.1em;display:grid;gap:8px;color:var(--text)}
+.col li::marker{color:var(--text2)}
+@media (max-width:980px){.road{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.road{grid-template-columns:minmax(0,1fr)}}
+/* Hub-Agent und Neues */
+.private{margin:20px 0 0;color:var(--text2)}
+.markt{background:var(--violet-bg);border-bottom:1px solid var(--border)}
+.markt .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px;color:var(--violet)}
+.markt span{flex:1 1 15rem;font-size:.98rem}
+.markt .btn{min-height:44px;color:var(--violet);border-color:currentColor;background:transparent}
+.pipe.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1100px){.pipe.five{grid-template-columns:minmax(0,1fr)}.pipe.five li{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:14px}.pipe.five li::before{grid-row:1/4;margin:0}.pipe.five li:not(:last-child)::after{display:block;top:auto;bottom:-13px;left:34px;right:auto;width:2px;height:14px}}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.level{background:var(--page);border:1px solid var(--border);border-radius:var(--r);padding:20px}
+.level b{display:block;font:600 1.2rem var(--serif);margin:10px 0 4px}
+.level p{margin:0;color:var(--text2)}
+.level .q{color:var(--text);font-style:italic;margin-bottom:6px}
+.bars{display:flex;gap:5px}
+.bars i{width:34px;height:8px;border-radius:9px;background:var(--border2)}
+.bars i.on{background:var(--accent)}
+.locks{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+.locks li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.locks svg{width:34px;height:34px;padding:7px;border-radius:10px;background:var(--violet-bg);color:var(--violet)}
+.locks b{display:block}
+.locks span{color:var(--text2)}
+@media (max-width:760px){.levels,.locks{grid-template-columns:minmax(0,1fr)}}
+.note{margin-top:28px;background:var(--accent-bg);border-radius:20px;padding:20px 22px}
+.note b{font:600 1.15rem var(--serif);display:block;margin-bottom:4px}
+.note p{margin:0}
+.state{display:inline-block;margin-top:14px;font-weight:600;font-size:.88rem;padding:.25rem .7rem;border-radius:999px;background:var(--accent-bg);color:var(--accent)}
+.state.test{background:var(--warn-bg);color:var(--warn)}
+.stationpic{width:100%;max-width:300px;margin:0 auto;background:var(--page);border:1px solid var(--border);border-radius:28px;padding:16px}
+.stationpic svg{display:block;width:100%;height:auto}
+.stationpic rect{fill:var(--surface);stroke:var(--border2)}
+.stationpic .mid rect{fill:var(--accent-bg);stroke:var(--accent)}
+.stationpic text{fill:var(--text);font:600 16px var(--sans);text-anchor:middle}
+.stationpic text.sub{fill:var(--text2);font:400 14px var(--sans)}
+.stationpic path{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 7}
+/* Mein Weg */
+.weg-lead{max-width:860px}
+.hope{margin-top:22px;display:flex;gap:14px;align-items:flex-start;background:var(--accent-bg);border-radius:20px;padding:18px 20px;color:var(--text)}
+.hope b{font-family:var(--serif);font-size:1.25rem}
+.vorbilder{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:28px}
+.vorbilder .story{margin-top:0}
+.mini{background:var(--surface);border:1px solid var(--border);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1fr 1.6fr}
+.mini img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}
+@media (max-width:860px){.mini{grid-template-columns:minmax(0,1fr)}.mini img{min-height:0;aspect-ratio:7/4;height:auto}}
+.mini .txt{padding:22px}
+.mini p{font-size:.97rem}
+.sub-h{margin-top:56px}
+.pipe{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;position:relative;counter-reset:p}
+.pipe li{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px 16px 18px;box-shadow:var(--shadow)}
+section.alt .pipe li{background:var(--page)}
+.pipe li::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--page);font:700 1.05rem var(--sans);margin-bottom:12px}
+.pipe li:not(:last-child)::after{content:"";position:absolute;top:36px;right:-13px;width:14px;height:2px;background:var(--accent);opacity:.6}
+.pipe b{display:block;font-family:var(--serif);font-size:1.12rem;margin-bottom:4px}
+.pipe span{display:block;color:var(--text2);font-size:.93rem;line-height:1.45}
+.who{display:inline-block;margin-top:10px;font:700 .7rem var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:.28rem .6rem;border-radius:999px;background:var(--accent-bg);color:var(--accent)}
+.who.doc{background:var(--violet-bg);color:var(--violet)}
+.pipe .who{justify-self:start}
+.who.lb{background:var(--coral-bg);color:var(--coral)}
+@media (max-width:1100px){.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}.pipe li:nth-child(3)::after{display:none}}
+@media (max-width:640px){.pipe{grid-template-columns:minmax(0,1fr)}.pipe li{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:14px}.pipe li::before{grid-row:1/4;margin:0}.pipe li:not(:last-child)::after{display:block;top:auto;bottom:-13px;left:34px;right:auto;width:2px;height:14px}}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.agent{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px}
+section.alt .agent{background:var(--page)}
+.agent .ah{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.agent .ai{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--accent-bg);color:var(--accent)}
+.agent .ai svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.agent b{font-size:1rem}
+.agent p{margin:0;font-size:.9rem;color:var(--text2);line-height:1.45}
+.agent small{display:block;margin-top:8px;font-size:.78rem;color:var(--text2);opacity:.85}
+.agent.key{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.agent.check .ai{background:var(--violet-bg);color:var(--violet)}
+@media (max-width:1100px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.team{grid-template-columns:minmax(0,1fr)}}
+.lab{display:grid;grid-template-columns:1fr 1.15fr;gap:0;margin-top:24px;border-radius:28px;overflow:hidden;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow)}
+section.alt .lab{background:var(--page)}
+.lab .img{min-height:300px;background:#111}.lab .img img{width:100%;height:100%;object-fit:cover;display:block}
+.lab .txt{padding:28px}
+.lab ol{margin:0;padding:0;list-style:none}
+.lab li{padding:12px 0;border-bottom:1px solid var(--border)}
+.lab li:last-child{border-bottom:0}
+.lab li b{display:block}
+.lab li span{color:var(--text2);font-size:.95rem}
+@media (max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}.lab .img{min-height:0;aspect-ratio:7/4}.lab .txt{padding:22px}}
+.ill{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+@media (max-width:760px){.ill{grid-template-columns:minmax(0,1fr)}}
+.ill .card ul{margin:.4em 0 0;padding-left:1.15em}.ill .card li{margin:.3em 0}
+.honest{margin-top:22px;font-size:.95rem;color:var(--text2);border-left:3px solid var(--border2);padding-left:14px}
+.rails{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rail{border-left:3px solid var(--accent);padding:4px 0 4px 14px}
+.rail b{display:block}
+.rail span{color:var(--text2);font-size:.95rem}
+@media (max-width:860px){.rails{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.rails{grid-template-columns:1fr}}
+
+footer{padding:40px 0 60px;color:var(--text2);font-size:.9rem;border-top:1px solid var(--border)}
+footer ul{padding-left:1.1em;margin:.4em 0 1em}
+
+/* Hell/Dunkel-Bilder */
+html[data-mode="dark"] .l{display:none}
+html[data-mode="light"] .d{display:none}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* Nur Marktseite */
+.kopf{padding:56px 0 48px}.kopf h1{font-size:clamp(2.1rem,5.4vw,3.6rem)}
+.top .back{margin-left:auto;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.top .back+.theme{margin-left:0}
+@media (max-width:520px){.top .wrap{gap:10px}.theme button{padding:.42rem .55rem}.brand{font-size:0;gap:0}}
+.wege{align-items:start}
+.wege .state{margin:0 0 14px}
+.wege h4{margin:18px 0 10px;font:700 1rem var(--sans)}
+.wege dl{margin:16px 0 0;display:grid;gap:10px}
+.wege dt{font-size:.9rem;color:var(--text2)}
+.wege dd{margin:0;font-weight:600}
+.wege dd i{font-weight:400;font-size:.9rem;color:var(--text2)}
+@media (max-width:1000px){.wege{grid-template-columns:minmax(0,1fr)}}
+.pf,.rat{font-style:normal;font-size:.78rem;font-weight:600;white-space:nowrap;border-radius:6px;padding:.1em .5em;margin-left:.2em}
+.pf{background:var(--accent-bg);color:var(--accent)}
+.rat{border:1px solid var(--border2);color:var(--text2)}
+details{border-top:1px solid var(--border2);padding:4px 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--accent);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";flex:none;width:1em;font-weight:700;text-align:center}
+details[open] summary::before{content:"–"}
+details p,.wege details p{margin:0 0 12px;color:var(--text)}
+details ul,details ol{margin:0 0 14px;padding-left:1.6em;display:grid;gap:8px}
+.ql a{overflow-wrap:anywhere}
+.ql li:target{background:var(--accent-bg);border-radius:6px}
+.q,.level p .q{font-style:normal;color:var(--accent)}
+.q{font-size:.72em;vertical-align:super;line-height:0;text-decoration:none;padding:.6em .3em}
+.road.drei{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.road.drei{grid-template-columns:minmax(0,1fr)}}
+.stats.vier{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:860px){.stats.vier{grid-template-columns:repeat(2,minmax(0,1fr))}.stats.vier .stat:last-child{grid-column:auto}}
+@media (max-width:420px){.stats.vier{grid-template-columns:minmax(0,1fr)}}
+.preise{display:grid;gap:14px;margin:20px 0 14px;max-width:760px}
+.preise div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}
+.preise i{grid-column:1/-1;grid-row:2;height:10px;border-radius:9px;background:linear-gradient(var(--accent),var(--accent)) 0/var(--w) 100% no-repeat var(--neutral)}
+.rechner{max-width:680px;margin-top:24px;background:var(--surface)}
+.rechner label{display:block;margin-top:8px}
+.rechner input{width:100%;height:44px;accent-color:var(--accent)}
+.erg{margin:12px 0;display:flex;flex-wrap:wrap;gap:4px 22px}
+.erg b{font:600 1.6rem var(--serif);color:var(--accent)}
+.erg span{flex-basis:100%}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="bilder/icon.svg" alt="" width="32" height="32">HealthHub</a>
+    <a class="back" href="index.html">Zurück</a>
+    <div class="theme" role="group" aria-label="Darstellung">
+      <button type="button" data-t="light" aria-pressed="false" title="Hell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">Hell</span></button>
+      <button type="button" data-t="dark" aria-pressed="false" title="Dunkel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl">Dunkel</span></button>
+      <button type="button" data-t="system" aria-pressed="false" title="Wie das Gerät"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="lbl">Auto</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<section class="kopf">
+  <div class="wrap">
+    <span class="eyebrow">Gedankenspiel, Stand Dezember 2026</span>
+    <h1>Könnte man HealthHub verkaufen?</h1>
+    <p class="lead">Kurz gesagt: An Freunde <strong>verschenken</strong> geht am ehesten. <strong>Gegen Geld an Bekannte</strong> bringt viele Pflichten und kaum Einnahmen. <strong>Ganz offiziell</strong> ginge nur eine abgespeckte Fassung, mit Firma, Anwalt und Versicherung.</p>
+    <div class="note"><b>Das hier ist kein Angebot</b><p>HealthHub ist ein privates Projekt. Es gibt nichts zu kaufen, zu bestellen oder zu testen. Diese Seite ist auch keine Rechts- oder Steuerberatung: Sie sammelt, was wir gelesen haben, und nennt, was offen ist.</p></div>
+    <div class="cta"><a class="btn primary" href="#wege">Die drei Wege</a><a class="btn" href="#teile">Was dürfte mit?</a><a class="btn" href="#markt">Der Markt</a><a class="btn" href="#rechnen">Rechnet es sich?</a></div>
+  </div>
+</section>
+
+<section id="wege" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">Drei Wege</span>
+    <h2>Was es jeweils bräuchte</h2>
+    <p class="lead">Wie viele Leute es nutzen, ist weniger wichtig. Entscheidend ist, ob es <strong>geschäftlich</strong> wird und wer die Gesundheitsdaten speichert.</p>
+    <div class="cards3 wege">
+      <article class="card">
+        <span class="state">Am ehesten machbar</span>
+        <h3>An Freunde verschenken</h3>
+        <p>Kostenlos, ohne Werbung, im engen Kreis. Jeder betreibt es bei sich zu Hause.</p>
+        <dl><div><dt>Erlaubt?</dt><dd>Wahrscheinlich ja, wenn privat, kostenlos und ohne Medizin-Funktionen. Nicht abschließend geklärt.</dd></div><div><dt>Kosten</dt><dd>Technik je Haushalt und einmal Anwalt, keine Firmenkosten</dd></div><div><dt>Vorbereitung</dt><dd>einige Wochen <i>geschätzt</i></dd></div><div><dt>Größtes Risiko</dt><dd>Jemand verlässt sich auf einen falschen Wert. Für vermeidbare Fehler kann man auch beim Verschenken haften.</dd></div></dl>
+        <h4>Das braucht es</h4>
+        <ul class="can">
+          <li>Ohne KI-Einordnung von Befunden und ohne Warnungen (siehe <a href="#teile">Was dürfte mit?</a>)</li>
+          <li>Eigenes Gerät bei jedem Freund, kein Zugriff von uns auf seine Daten</li>
+          <li>Eigener KI-Zugang je Person, oder ganz ohne KI</li>
+          <li>Klarer Hinweis: Hobbyprojekt, ohne Garantie. Der Hinweis allein schützt nicht: Es zählt, was die Software tut und was über sie gesagt wird</li>
+          <li>Einrichtung und Updates, die ohne Hilfe klappen</li>
+          <li>Datensicherung und ein einfacher Weg, alles zu löschen</li>
+          <li>Für die Android-App ab 2027 ein kostenloses Entwicklerkonto, höchstens 50 Geräte<a class="q" href="#q19">19</a></li>
+        </ul>
+        <details><summary>Und wenn wir die Daten mit speichern?</summary><p>Dann wird es deutlich heikler. Ob die Ausnahme für rein private Datenverarbeitung noch gilt, wenn man Gesundheitsdaten von Freunden speichert, ist nicht geklärt.<a class="q" href="#q20">20</a> Vorsichtig wäre: so handeln, als gelte das Datenschutzrecht voll. Also schriftliche Einwilligung, Auskunft, Löschen und strenger Zugriffsschutz.</p></details>
+        <details><summary>Was ist rechtlich noch offen?</summary><p>Das Medizinprodukte-Recht zielt auf geschäftliche Abgabe, auch auf kostenlose. Ob schon das private Verschenken als „Inbetriebnahme“ zählen kann, ist nicht eindeutig. Vor dem ersten Freund wäre das eine Frage für einen Anwalt.<a class="q" href="#q1">1</a></p></details>
+      </article>
+      <article class="card">
+        <span class="state test">Lohnt sich nicht</span>
+        <h3>An Bekannte gegen Geld</h3>
+        <p>Zum Beispiel 5 € im Monat von zehn Haushalten. Klingt klein, ist rechtlich aber kein Sonderfall.</p>
+        <dl><div><dt>Erlaubt?</dt><dd>Ja, aber nur als angemeldetes Gewerbe und ohne Medizin-Funktionen</dd></div><div><dt>Kosten</dt><dd>etwa 1.500 bis 5.000 € im ersten Jahr <i>geschätzt</i></dd></div><div><dt>Vorbereitung</dt><dd>zwei bis vier Monate <i>geschätzt</i></dd></div><div><dt>Einnahmen</dt><dd>600 € im Jahr bei zehn Haushalten</dd></div><div><dt>Größtes Risiko</dt><dd>Privat haften, wenn etwas schiefgeht</dd></div></dl>
+        <h4>Das braucht es zusätzlich</h4>
+        <ul class="can">
+          <li>Gewerbe anmelden (etwa 20 bis 65 €<a class="q" href="#q5">5</a>) und Impressum <i class="pf">Pflicht</i></li>
+          <li>Produkthaftung: gilt für alles, was seit 9. Dezember 2026 geschäftlich abgegeben wird, ausdrücklich auch für Software. Ausschließen lässt sie sich nicht<a class="q" href="#q2">2</a> <i class="pf">Pflicht</i></li>
+          <li>Haftpflichtversicherung, die Gesundheitssoftware wirklich abdeckt <i class="rat">ratsam</i></li>
+          <li>Datenschutzerklärung schon für Namen und Zahlungen. Viel mehr, sobald Gesundheitsdaten bei uns liegen <i class="pf">Pflicht</i></li>
+          <li>Ausgenutzte Sicherheitslücken melden, seit September 2026 auch für Kleinstanbieter<a class="q" href="#q6">6</a> <i class="pf">Pflicht</i></li>
+          <li>KI nur mit eigenem Zugang je Person oder über einen Geschäftszugang<a class="q" href="#q3">3</a> <i class="rat">Bedingung des Anbieters</i></li>
+          <li>Verzicht auf alles, was als Medizinprodukt gilt <i class="pf">Pflicht</i></li>
+        </ul>
+        <details><summary>Und nur ein Unkostenbeitrag?</summary><p>Einmal die Kosten für ein Gerät teilen ist etwas anderes als jeden Monat kassieren. Eine feste Euro-Grenze, unter der nichts gilt, haben wir nicht gefunden. Ein laufender Beitrag spricht eher für ein Gewerbe.</p></details>
+      </article>
+      <article class="card">
+        <span class="state test">Nur abgespeckt</span>
+        <h3>Ganz offiziell verkaufen</h3>
+        <p>Mit Firma, eigenem Namen und Kunden, die man nicht kennt.</p>
+        <dl><div><dt>Erlaubt?</dt><dd>Ohne Medizin-Funktionen ja. Mit ihnen erst nach einer Prüfung und mit CE-Zeichen.</dd></div><div><dt>Ohne Medizin-Funktionen</dt><dd>etwa 10.000 bis 30.000 € und 6 bis 12 Monate bis zum Start <i>geschätzt</i></dd></div><div><dt>Mit Medizin-Funktionen</dt><dd>30.000 bis 70.000 € und 9 bis 18 Monate allein für die Prüfstelle<a class="q" href="#q4">4</a>, insgesamt eher sechsstellig <i>geschätzt</i></dd></div><div><dt>Größtes Risiko</dt><dd>Viel Geld ausgeben, bevor jemand kauft</dd></div></dl>
+        <h4>Das braucht es zusätzlich</h4>
+        <ul class="can">
+          <li>Kleine Firma (UG): Gründung ab etwa 465 € (2026)<a class="q" href="#q5">5</a> <i class="rat">ratsam</i>. Dann sind Buchhaltung und Jahresabschluss Pflicht</li>
+          <li>Anwaltliche Prüfung: Zweck, Verträge, Datenschutz, Werbung <i class="rat">ratsam</i></li>
+          <li>Unabhängiger Sicherheitstest <i class="rat">ratsam</i></li>
+          <li>Ab Dezember 2027 alle EU-Regeln für sichere Software (Cyber Resilience Act)<a class="q" href="#q6">6</a> <i class="pf">Pflicht</i></li>
+          <li>Bilder, Daten, Stimmen und Gerätezugänge für den Verkauf lizenzieren oder ersetzen <i class="pf">Pflicht</i></li>
+          <li>Eigener, geschützter Name und Betreuung für Kunden <i class="rat">ratsam</i></li>
+        </ul>
+        <details><summary>Und mit eigener Hardware?</summary><p>Eine Box oder Messstation bringt weitere Pflichten ab dem ersten Stück: CE-Zeichen mit Funkprüfung, Elektrogeräte-Register und Verpackungsregister. Für Bluetooth kann eine Zulassung beim Bluetooth-Verband nötig sein, laut Preisliste 2026 12.000 US-Dollar.<a class="q" href="#q7">7</a> Ein fertig geprüftes Funkmodul spart vermutlich Tests, aber nicht unbedingt diese Gebühr. Einfacher wäre: nur Software, dazu eine Bauanleitung.</p></details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="teile">
+  <div class="wrap">
+    <span class="eyebrow">Welche Teile dürften mit?</span>
+    <h2>Nicht alles, was zu Hause hilft, darf man verkaufen</h2>
+    <p class="lead">Sobald eine Software Messwerte für Diagnose oder Behandlung <strong>deutet</strong>, wird sie meist zum Medizinprodukt. Nur speichern und anzeigen zählt in der Regel noch nicht dazu.<a class="q" href="#q8">8</a></p>
+    <div class="road drei">
+      <div class="col"><span class="tag">Kann eher bleiben</span><ul><li>Essensplan, Rezepte, Einkauf</li><li>Training und Fitness</li><li>Dokumente ablegen und suchen</li><li>Werte eintragen und als Verlauf zeigen</li><li>Termine</li><li>Einfacher Modus</li></ul></div>
+      <div class="col"><span class="tag">Erst umbauen</span><ul><li>Farbampeln: nur mit selbst gesetzten Grenzen</li><li>Erinnerungen an Tabletten: ohne Hinweise zur Dosis</li><li>KI-Fragen: allgemein erklären statt persönlich einordnen</li><li>Geräte: über offene Schnittstellen des Handys</li><li>Bilder und Stimmen: für einen Verkauf neu lizenzieren oder ersetzen</li></ul></div>
+      <div class="col"><span class="tag">Weglassen oder prüfen lassen</span><ul><li>KI ordnet Befunde und Laborwerte ein</li><li>Warnungen aus Messwerten</li><li>Vorschläge, was bei einem Wert zu tun ist</li><li>Eigene Messstation für Blutdruck</li></ul></div>
+    </div>
+    <p class="honest">Diese Aufteilung ist unsere Einschätzung nach dem EU-Leitfaden für Medizin-Software. Verbindlich klären müsste sie ein Fachanwalt. Ausgerechnet die KI-Einordnung, die HealthHub zu Hause so nützlich macht, wäre beim Verkauf der schwierigste Teil.</p>
+  </div>
+</section>
+
+<section id="markt" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">Der Markt</span>
+    <h2>Interesse ist da, gezahlt wird wenig</h2>
+    <div class="stats vier">
+      <div class="stat"><b>36 %</b><span>nutzen eine Smartwatch (2024)<a class="q" href="#q9">9</a></span></div>
+      <div class="stat"><b>&gt; 50 %</b><span>würden für Gesundheits-Apps gar nichts zahlen (2026)<a class="q" href="#q10">10</a></span></div>
+      <div class="stat"><b>77 %</b><span>finden einfache Bedienung entscheidend (2026)<a class="q" href="#q10">10</a></span></div>
+      <div class="stat"><b>8 %</b><span>der gesetzlich Versicherten mit elektronischer Patientenakte nutzen sie aktiv (2026)<a class="q" href="#q11">11</a></span></div>
+    </div>
+    <h3 class="sub-h">Wer macht schon etwas Ähnliches?</h3>
+    <div class="levels">
+      <div class="level"><b>Die Großen</b><p>Google bietet seinen KI-Gesundheitscoach seit 2026 auch in Deutschland an.<a class="q" href="#q12">12</a> ChatGPT Health gibt es bisher nur in den USA.<a class="q" href="#q13">13</a> Das kann sich schnell ändern.</p></div>
+      <div class="level"><b>Die Ähnlichsten</b><p>HealthLog und OwnHealth laufen ebenfalls zu Hause und können Familie, Messwerte und Dokumente.<a class="q" href="#q14">14</a> OpenFamily hat Essensplan und Gesundheitsangaben: kostenlos zum Selbstbetreiben, sonst 3,90 € im Monat.<a class="q" href="#q15">15</a></p></div>
+      <div class="level"><b>Was übrig bleibt</b><p>Alles zusammen haben wir nirgends gefunden: gemeinsamer Essensplan, einfacher Modus für Ältere und Messen ohne Handy. Das wäre der Unterschied, nicht „KI und Akte“.</p></div>
+    </div>
+    <h3 class="sub-h">Was andere im Monat verlangen</h3>
+    <div class="preise" role="list">
+      <div role="listitem"><span>OpenFamily, je Familie</span><i style="--w:39%"></i><b>3,90 €</b></div>
+      <div role="listitem"><span>FamilyWall Premium</span><i style="--w:50%"></i><b>4,99 €</b></div>
+      <div role="listitem"><span>Home-Assistant-Dienst, ohne Steuer</span><i style="--w:75%"></i><b>7,50 €</b></div>
+      <div role="listitem"><span>Google Health Premium</span><i style="--w:90%"></i><b>knapp 9 €</b></div>
+    </div>
+    <p class="src">Preise abgerufen im Dezember 2026, Google nach einem Bericht vom Mai 2026.<a class="q" href="#q15">15</a> Für eine Familie wären 4 bis 6 € im Monat realistisch (unsere Schätzung).</p>
+  </div>
+</section>
+
+<section id="rechnen">
+  <div class="wrap">
+    <span class="eyebrow">Rechnet es sich?</span>
+    <h2>Von 1.000, die es installieren, zahlen etwa 20</h2>
+    <p class="lead">Bei kostenlosen Apps mit Bezahlteil zahlen innerhalb von fünf Wochen typischerweise rund 2 von 100 (Bericht 2026).<a class="q" href="#q16">16</a> Und die meisten bleiben nicht lange. Für Software zum Selbstbetreiben fanden wir keine verlässliche Zahl.</p>
+    <div class="howto rechner">
+      <label for="n">Leute, die es installieren: <strong id="nv">1.000</strong></label>
+      <input id="n" type="range" min="500" max="20000" step="500" value="1000">
+      <label for="p">Preis im Monat: <strong id="pv">5 €</strong></label>
+      <input id="p" type="range" min="3" max="12" step="1" value="5">
+      <p class="erg" aria-live="polite"><b id="e1">20 Zahlende</b><b id="e2">100 € im Monat</b><span id="e3"></span></p>
+      <p class="src">Grobe Rechnung mit 2 % Zahlenden, als blieben alle dabei. Das ist zu günstig: Bei Monatsabos ist nach einem Jahr typischerweise nur noch etwa jeder Zwölfte dabei.<a class="q" href="#q16">16</a> Steuern, Gebühren, Versicherung und Arbeitszeit gehen noch ab.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reihe" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">Falls es je ernst würde</span>
+    <h2>Die vernünftige Reihenfolge</h2>
+    <ol class="pipe five">
+      <li><b>Zu Hause reif machen</b><span>Alle Kernaufgaben klappen bei Menschen, die es nicht kennen.</span></li>
+      <li><b>Kurz zum Anwalt</b><span>Eine Erstberatung klärt Verschenken, Daten und Zweck, auch was öffentlich über das Projekt steht, bevor der erste Freund es bekommt.</span></li>
+      <li><b>Zwei, drei Freunde</b><span>Kostenlos, auf eigenem Gerät, ohne Einordnung von Befunden.</span></li>
+      <li><b>Nachfrage messen</b><span>Benutzen sie es nach drei Monaten noch? Fragt jemand Fremdes danach?</span></li>
+      <li><b>Erst dann Firma</b><span>Abgespeckte Fassung, eigener Name, Versicherung, Sicherheitstest.</span></li>
+    </ol>
+    <div class="note"><b>Unsere Einschätzung</b><p>Reich wird man damit nicht. Der Schritt „gegen Geld an Bekannte“ sollte ganz ausfallen: entweder verschenken oder richtig.</p></div>
+    <h3 class="sub-h">Was sich gerade ändert</h3>
+    <ul class="can">
+      <li><strong>Medizinprodukte:</strong> Die EU berät über leichtere Regeln für Software (Vorschlag vom Dezember 2025). Das ist noch kein Gesetz, bis dahin gelten die strengen.<a class="q" href="#q17">17</a></li>
+      <li><strong>Künstliche Intelligenz:</strong> Wer mit einer KI spricht, muss das seit August 2026 erfahren. Strengere Pflichten für riskante KI folgen ab Dezember 2027, für KI in geprüften Medizinprodukten ab August 2028.<a class="q" href="#q18">18</a></li>
+      <li><strong>Android-Apps:</strong> Google führt ab 2027 schrittweise eine Prüfung der Entwickler ein. Für Hobby-Apps ist ein kostenloses Konto bis 50 Geräte vorgesehen.<a class="q" href="#q19">19</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="quellen">
+  <div class="wrap">
+    <span class="eyebrow">Zum Nachlesen</span>
+    <h2>Quellen und offene Fragen</h2>
+    <details><summary>Was wir nicht sicher wissen</summary><ul>
+      <li>Ob Verschenken im Freundeskreis ganz außerhalb des Medizinprodukte-Rechts liegt</li>
+      <li>Ob die private Ausnahme im Datenschutz gilt, wenn man Daten von Freunden speichert</li>
+      <li>Ab wann ein Unkostenbeitrag geschäftlich wird</li>
+      <li>Was eine Haftpflicht kostet, die Gesundheitssoftware einschließt</li>
+      <li>Wie viele Nutzer bei Software zum Selbstbetreiben wirklich zahlen</li>
+      <li>Was Nutzer in Foren berichten: Das konnten wir nur zum Teil auswerten</li>
+    </ul><p>Beträge mit „geschätzt“ sind unsere eigenen Schätzungen, keine Angebote.</p></details>
+    <details><summary>Quellen (abgerufen im Dezember 2026)</summary><ol class="ql">
+      <li id="q1"><a href="https://medical-device-regulation.eu/2019/07/10/mdr-article-2-definitions/">Medizinprodukte-Verordnung (EU) 2017/745, Artikel 2</a></li>
+      <li id="q2"><a href="https://www.gesetze-im-internet.de/prodhaftg_2026/BJNR1410B0026.html">Produkthaftungsgesetz 2026</a></li>
+      <li id="q3"><a href="https://code.claude.com/docs/en/legal-and-compliance">Anthropic: Nutzungsregeln</a> (Beispiel eines KI-Anbieters)</li>
+      <li id="q4"><a href="https://www.pureglobal.com/de/devices/samd">Pure Global: Kosten und Dauer für Medizin-Software</a> (Dienstleister, ohne Jahresangabe)</li>
+      <li id="q5"><a href="https://www.firma.de/gruendungskosten/">firma.de: Gründungskosten, Oktober 2026</a> (UG mit Musterprotokoll, ein Gründer)</li>
+      <li id="q6"><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj">Cyber Resilience Act, Verordnung (EU) 2024/2847</a>: Artikel 71 (Fristen), <a href="https://www.european-cyber-resilience-act.com/Cyber_Resilience_Act_Preamble_11_to_20.html">Erwägungsgrund 15</a> (was als geschäftlich gilt)</li>
+      <li id="q7"><a href="https://www.bluetooth.com/fee-schedule/">Bluetooth SIG: Gebühren 2026</a></li>
+      <li id="q8">EU-Leitfaden MDCG 2019-11 Rev. 1 zur Einstufung von Software (Juni 2025)</li>
+      <li id="q9"><a href="https://www.bitkom.org/Presse/Presseinformation/Consumer-Technology-2024-Wearables-als-neuer-Trendmarkt">Bitkom 2024</a></li>
+      <li id="q10"><a href="https://www.deloitte.com/de/de/Industries/tmt/research/mobile-health-consumer-trends.html">Deloitte 2026, 2.000 Befragte</a></li>
+      <li id="q11"><a href="https://www.zm-online.de/news/detail/rund-acht-prozent-der-gkv-versicherten-nutzt-die-epa-aktiv">zm-online, Oktober 2026</a> (5,85 von rund 73 Millionen Akten)</li>
+      <li id="q12"><a href="https://heise.de/-11304770">heise: Google Health Coach, Mai 2026</a></li>
+      <li id="q13"><a href="https://openai.com/de-DE/index/health-in-chatgpt/">OpenAI: Health in ChatGPT</a></li>
+      <li id="q14"><a href="https://github.com/MBombeck/HealthLog">HealthLog</a>, <a href="https://hub.docker.com/r/drumsergio/ownhealth">OwnHealth</a></li>
+      <li id="q15"><a href="https://openfamily.fr/">OpenFamily</a>, <a href="https://apps.apple.com/de/app/id496889629">FamilyWall</a>, <a href="https://www.nabucasa.com/pricing/">Nabu Casa</a>, Google wie 12</li>
+      <li id="q16"><a href="https://www.revenuecat.com/state-of-subscription-apps/">RevenueCat: State of Subscription Apps 2026</a> (Mittelwert: Median)</li>
+      <li id="q17">EU-Kommission, Vorschlag COM(2025) 1023 zur Reform der Medizinprodukte-Regeln</li>
+      <li id="q18">EU-KI-Verordnung, geändert durch Verordnung (EU) 2026/1744</li>
+      <li id="q19"><a href="https://developer.android.com/blog/posts/android-developer-verification-2027">Android: Entwicklerprüfung 2027</a></li>
+      <li id="q20"><a href="https://dsgvo-gesetz.de/erwaegungsgruende/nr-18/">Datenschutz-Grundverordnung, Erwägungsgrund 18</a> und Artikel 2 Absatz 2</li>
+    </ol></details>
+    <div class="cta"><a class="btn primary" href="index.html">Zurück zu HealthHub</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>HealthHub</strong> ist ein privates Familienprojekt: kein Medizinprodukt, kein Angebot, nicht zu kaufen. Diese Seite ist keine Rechts- oder Steuerberatung. Genannte Namen und Marken gehören ihren Inhabern; es besteht keine Verbindung zu ihnen.</p>
+    <p>Stand: 22. Dezember 2026</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
+  function apply(t){
+    root.dataset.theme=t;
+    root.dataset.mode=(t==="dark"||(t==="system"&&mq.matches))?"dark":"light";
+    document.querySelectorAll(".theme button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===t?"true":"false")});
+  }
+  document.querySelectorAll(".theme button").forEach(function(b){
+    b.addEventListener("click",function(){try{localStorage.setItem("hh-praes-theme",b.dataset.t)}catch(e){}apply(b.dataset.t)});
+  });
+  mq.addEventListener&&mq.addEventListener("change",function(){if(root.dataset.theme==="system")apply("system")});
+  apply(root.dataset.theme||"system");
+})();
+(function(){
+  function g(i){return document.getElementById(i)}
+  function f(x){return x.toLocaleString("de-DE")}
+  var n=g("n"),p=g("p");
+  function r(){
+    var z=Math.round(n.value*.02),m=z*p.value;
+    g("nv").textContent=f(+n.value);g("pv").textContent=p.value+" €";
+    g("e1").textContent=f(z)+" Zahlende";g("e2").textContent=f(m)+" € im Monat";
+    var k=Math.ceil(10000/m);g("e3").textContent="Startkosten von mindestens 10.000 € wären damit frühestens nach etwa "+(k>24?f(Math.round(k/12))+" Jahren":f(k)+(k===1?" Monat":" Monaten"))+" wieder drin, laufende Kosten nicht mitgerechnet.";
+  }
+  n.addEventListener("input",r);p.addEventListener("input",r);r();
+  // Quellenhinweis öffnet die Liste
+  function o(){var e=location.hash&&g(location.hash.slice(1)),d=e&&e.closest("details");if(d){d.open=true;e.scrollIntoView({block:"center"})}}
+  document.querySelectorAll(".q").forEach(function(a){a.setAttribute("aria-label","Quelle "+a.textContent);a.addEventListener("click",function(){setTimeout(o,0)})});
+  addEventListener("hashchange",o);o();
+})();
+</script>
+</body>
+</html>
